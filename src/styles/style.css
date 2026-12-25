@@ -146,24 +146,6 @@ mdui-tab-panel[value="settings"] {
     padding-bottom: 100px;
 }
 
-mdui-dialog:not([fullscreen]) {
-    padding: 16px;
-    --mdui-shape-corner-extra-large: var(--app-border-radius);
-}
-
-mdui-dialog:not([fullscreen])::part(panel) {
-    width: min(420px, 100%);
-    min-width: 0;
-    max-width: 100%;
-    border-radius: var(--app-border-radius);
-    box-sizing: border-box;
-}
-
-mdui-dialog [slot="description"],
-mdui-dialog [slot="headline"] {
-    overflow-wrap: anywhere;
-}
-
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }

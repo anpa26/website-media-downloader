@@ -18,13 +18,6 @@
 
 
 
-function rampungnoAnimasiDialog(dialog) {
-  setTimeout(() => {
-    if (!dialog.open || typeof dialog.getAnimations !== 'function') return;
-    dialog.getAnimations({ subtree: true }).forEach(animasi => animasi.cancel());
-  }, 80);
-}
-
 function showConfirmDialog(message, title = null) {
   return new Promise((resolve) => {
     const dialog = document.createElement('mdui-dialog');
@@ -68,7 +61,6 @@ function showConfirmDialog(message, title = null) {
 
     document.body.appendChild(dialog);
     dialog.open = true;
-    rampungnoAnimasiDialog(dialog);
 
     dialog.addEventListener('closed', () => {
       dialog.remove();
@@ -114,7 +106,6 @@ function showDialog(message, title = null, extraActions = [], isHtml = false) {
 
   document.body.appendChild(dialog);
   dialog.open = true;
-  rampungnoAnimasiDialog(dialog);
 
   dialog.addEventListener('closed', () => {
     dialog.remove();
@@ -221,7 +212,6 @@ async function showQRCode(url) {
     iframeDialog.appendChild(closeBtn);
     document.body.appendChild(iframeDialog);
     iframeDialog.open = true;
-    rampungnoAnimasiDialog(iframeDialog);
 
     iframeDialog.addEventListener('closed', () => {
       iframeDialog.remove();
