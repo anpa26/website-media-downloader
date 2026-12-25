@@ -87,11 +87,20 @@ async function getM3u8BlobUrlFromMpd(mpdUrl, headers) {
 
       const substituteVars = (path, extra = {}) => {
         if (!path) return "";
-        return path
-          .replace(/\$RepresentationID\$/g, repId)
-          .replace(/\$Bandwidth\$/g, bandwidth)
-          .replace(/\$Number\$/g, extra.number !== undefined ? String(extra.number) : "$Number$")
-          .replace(/\$Time\$/g, extra.time !== undefined ? String(extra.time) : "$Time$");
+        const nilaiVariabel = {
+          RepresentationID: repId,
+          Bandwidth: bandwidth,
+          Number: extra.number,
+          Time: extra.time
+        };
+        return path.replace(/\$(RepresentationID|Bandwidth|Number|Time)(%0?(\d+)d)?\$|\$\$/g, (kabeh, jeneng, format, jembar) => {
+          if (kabeh === "$$") return "$";
+          const nilai = nilaiVariabel[jeneng];
+          if (nilai === undefined) return kabeh;
+          const teks = String(nilai);
+          if (!format) return teks;
+          return teks.padStart(parseInt(jembar, 10), "0");
+        });
       };
 
       if (tmplNode) {

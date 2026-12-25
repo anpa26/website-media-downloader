@@ -389,11 +389,20 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
     : browser.i18n.getMessage("mpdDownloadExplainSnackbar"), { durasi: 10000 });
 
   function substituteVars(path, rep, extra = {}) {
-    return path
-      .replace(/\$RepresentationID\$/g, rep.id)
-      .replace(/\$Bandwidth\$/g, rep.bandwidth)
-      .replace(/\$Number\$/g, extra.number !== undefined ? String(extra.number) : "$Number$")
-      .replace(/\$Time\$/g, extra.time !== undefined ? String(extra.time) : "$Time$");
+    const nilaiVariabel = {
+      RepresentationID: rep.id,
+      Bandwidth: rep.bandwidth,
+      Number: extra.number,
+      Time: extra.time
+    };
+    return path.replace(/\$(RepresentationID|Bandwidth|Number|Time)(%0?(\d+)d)?\$|\$\$/g, (kabeh, jeneng, format, jembar) => {
+      if (kabeh === "$$") return "$";
+      const nilai = nilaiVariabel[jeneng];
+      if (nilai === undefined) return kabeh;
+      const teks = String(nilai);
+      if (!format) return teks;
+      return teks.padStart(parseInt(jembar, 10), "0");
+    });
   }
 
   function buildSegmentUrlsForTemplate(rep) {
@@ -434,7 +443,7 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
       }
     }
 
-    const usesTimeVar = tmpl.media && tmpl.media.indexOf("$Time$") !== -1;
+    const usesTimeVar = tmpl.media && /\$Time(%0?\d+d)?\$/.test(tmpl.media);
     const mediaPaths = [];
     const mediaZipPaths = [];
     const segmentUrls = [];
