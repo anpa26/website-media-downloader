@@ -32,7 +32,7 @@ function getCodec(mimeType) {
     return 'unknown';
 }
 
-const getLabel = height => height ? (height >= 2160 ? '4K' : height >= 1440 ? '1440p' : `${height}p`) : '';
+const getLabel = (height, width) => { const sisi = width && height ? Math.min(width, height) : height; return sisi ? (sisi >= 2160 ? '4K' : sisi >= 1440 ? '1440p' : `${sisi}p`) : ''; };
 
 function taggedAudioUrl(audio) {
     let url = audio.url;
@@ -62,7 +62,7 @@ function mapYoutubeStreams(data) {
         if (!videoUrl.includes('.mp4') && !videoUrl.includes('.webm')) videoUrl += `#video.${demuxer}`;
         ytFormats.push({ videoUrl, audioUrl: null, width: item.width || 0, height: item.height || 0,
             bitrate: item.bitrate || 0, contentLength: item.contentLength || 0, demuxer,
-            codec: getCodec(item.mimeType), label: getLabel(item.height), hasAudio: true, audioTrack: null });
+            codec: getCodec(item.mimeType), label: getLabel(item.height, item.width), hasAudio: true, audioTrack: null });
         addUrl(videoUrl);
     }
 
@@ -76,7 +76,7 @@ function mapYoutubeStreams(data) {
                 ytFormats.push({ videoUrl, audioUrl: taggedAudioUrl(audio), width: video.width || 0,
                     height: video.height || 0, bitrate: (video.bitrate || 0) + (audio.bitrate || 0),
                     contentLength: video.contentLength || 0, demuxer, codec: getCodec(video.mimeType),
-                    label: getLabel(video.height), hasAudio: true,
+                    label: getLabel(video.height, video.width), hasAudio: true,
                     audioTrack: audio.trackId ? { id: audio.trackId, displayName: audio.displayName,
                         display_name: audio.displayName, language: audio.language || 'und', lang: audio.language || 'und',
                         audioIsDefault: audio.isDefault, audio_is_default: audio.isDefault } : null });
@@ -84,7 +84,7 @@ function mapYoutubeStreams(data) {
         } else {
             ytFormats.push({ videoUrl, audioUrl: null, width: video.width || 0, height: video.height || 0,
                 bitrate: video.bitrate || 0, contentLength: video.contentLength || 0, demuxer,
-                codec: getCodec(video.mimeType), label: getLabel(video.height), hasAudio: false, audioTrack: null });
+                codec: getCodec(video.mimeType), label: getLabel(video.height, video.width), hasAudio: false, audioTrack: null });
         }
         addUrl(videoUrl);
     }
@@ -95,7 +95,7 @@ function mapYoutubeStreams(data) {
 function getYoutubeVideoId() {
     try {
         const url = new URL(location.href);
-        if (url.hostname.includes('youtube.com')) return url.pathname.startsWith('/embed/') ? url.pathname.split('/')[2] : url.searchParams.get('v');
+        if (url.hostname.includes('youtube.com')) return /^\/(embed|shorts|live)\//.test(url.pathname) ? url.pathname.split('/')[2] : url.searchParams.get('v');
         if (url.hostname.includes('youtu.be')) return url.pathname.slice(1);
     } catch (_) {}
     return null;
