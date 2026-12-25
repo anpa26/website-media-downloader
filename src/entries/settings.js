@@ -23,7 +23,6 @@ if (typeof browser === 'undefined') {
 const URUTAN_MODUL_PENGATURAN = [
     'settings/state.js',
     'settings/notif.js',
-    'settings/tampilan/tema.js',
     'settings/perawatan/ekspor.js',
     'settings/perawatan/debug.js',
     'settings/perawatan/cache-indexeddb.js',

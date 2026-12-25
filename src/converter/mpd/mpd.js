@@ -791,196 +791,98 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
       }
     };
 
-    const gdriveStreamSettings = await browser.storage.local.get(['gdrive-stream', 'gdrive_token']);
-    const isGdriveStream = gdriveStreamSettings['gdrive-stream'] === '1' && gdriveStreamSettings['gdrive_token'];
-    let gdriveSessionUri = null;
     const zipName = `${baseName}.zip`;
 
-    if (isGdriveStream) {
-        try {
-            gdriveSessionUri = await startGDriveStreamUpload(zipName, null, 'application/zip');
-            if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(browser.i18n.getMessage("uploadingToGDrive", [zipName]) || `Uploading ${zipName} to Google Drive...`);
-            }
-            if (loadingBar) {
-              const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-              if (statusInfo) {
-                statusInfo.textContent = browser.i18n.getMessage("uploadingToGDriveShort") || "Uploading to Cloud...";
-              }
-            }
-        } catch (e) {
-            console.error("Failed to start GDrive stream upload for MPD ZIP:", e);
-        }
-    }
+    const mpdToMp4Settings = await browser.storage.local.get(["gabung-stream", "mpd-to-mp4"]);
+    const mpdToMp4Enabled = audioOnly || (mpdToMp4Settings["gabung-stream"] !== "0");
 
-    if (gdriveSessionUri) {
-        const response = downloadZip(zipEntriesGenerator());
-        const reader = response.body.getReader();
-        let offset = 0;
-        let dashBuffer = [];
-        let dashBufferSize = 0;
-        try {
-            while (true) {
+    if (mpdToMp4Enabled) {
+        const concatenateChunks = async (dbInstance, sessId, indices) => {
+            const blobs = [];
+            for (const idx of indices) {
                 throwIfCancelled();
-                const { done, value } = await reader.read();
-                if (done) break;
-
-                dashBuffer.push(value);
-                dashBufferSize += value.byteLength;
-
-                if (dashBufferSize >= GDRIVE_CHUNK_UNIT) {
-                    const fullData = new Uint8Array(dashBufferSize);
-                    let pos = 0;
-                    for (const b of dashBuffer) {
-                        fullData.set(b, pos);
-                        pos += b.byteLength;
-                    }
-
-                    const uploadSize = Math.floor(dashBufferSize / GDRIVE_CHUNK_UNIT) * GDRIVE_CHUNK_UNIT;
-                    const dataToUpload = fullData.slice(0, uploadSize);
-                    const remainder = fullData.slice(uploadSize);
-
-                    let retries = 3;
-                    let success = false;
-                    while (retries > 0 && !success) {
-                        try {
-                            await uploadStreamChunk(gdriveSessionUri, dataToUpload, offset);
-                            offset += uploadSize;
-                            success = true;
-                        } catch (e) {
-                            retries--;
-                            if (retries === 0) throw e;
-                            await new Promise(r => setTimeout(r, 2000));
-                        }
-                    }
-
-                    dashBuffer = [remainder];
-                    dashBufferSize = remainder.byteLength;
-                }
-
-                if (loadingBar) {
-                    const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-                    if (statusInfo) {
-                        statusInfo.textContent = (browser.i18n.getMessage("uploadingToGDriveShort") || "Uploading to Cloud...") + ` (${getHumanReadableSize(offset)})`;
-                    }
+                const chunk = await new Promise((resolve, reject) => {
+                    const tx = dbInstance.transaction([CHUNK_STORE_NAME], "readonly");
+                    const store = tx.objectStore(CHUNK_STORE_NAME);
+                    const req = store.get([sessId, idx]);
+                    req.onsuccess = () => resolve(req.result?.data);
+                    req.onerror = () => reject(req.error);
+                });
+                if (chunk) {
+                    blobs.push(chunk);
                 }
             }
+            return new Blob(blobs);
+        };
 
-            // Final flush for DASH
-            if (dashBufferSize > 0) {
-                const finalData = new Uint8Array(dashBufferSize);
-                let pos = 0;
-                for (const b of dashBuffer) {
-                    finalData.set(b, pos);
-                    pos += b.byteLength;
-                }
-                await uploadStreamChunk(gdriveSessionUri, finalData, offset);
-                offset += dashBufferSize;
-            }
 
-            await uploadStreamChunk(gdriveSessionUri, new Uint8Array(0), offset, offset);
-            if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(browser.i18n.getMessage("uploadSuccessGDrive", [zipName]) || `Successfully saved ${zipName} to Google Drive!`);
-            }
-            await finalizeDownload(null, zipName, downloadMethod, loadingBar, true);
-        } catch (e) {
-            console.error("GDrive stream ZIP upload failed, falling back to local:", e);
-            const zipBlob = await downloadZip(zipEntriesGenerator()).blob();
-            throwIfCancelled();
-            await finalizeDownload(zipBlob, zipName, downloadMethod, loadingBar);
+        if (loadingBar) {
+            const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
+            if (statusInfo) statusInfo.textContent = "Merging video and audio...";
         }
-    } else {
-        const mpdToMp4Settings = await browser.storage.local.get(["gabung-stream", "mpd-to-mp4"]);
-        const mpdToMp4Enabled = audioOnly || (mpdToMp4Settings["gabung-stream"] !== "0");
 
-        if (mpdToMp4Enabled) {
-            const concatenateChunks = async (dbInstance, sessId, indices) => {
-                const blobs = [];
-                for (const idx of indices) {
-                    throwIfCancelled();
-                    const chunk = await new Promise((resolve, reject) => {
-                        const tx = dbInstance.transaction([CHUNK_STORE_NAME], "readonly");
-                        const store = tx.objectStore(CHUNK_STORE_NAME);
-                        const req = store.get([sessId, idx]);
-                        req.onsuccess = () => resolve(req.result?.data);
-                        req.onerror = () => reject(req.error);
-                    });
-                    if (chunk) {
-                        blobs.push(chunk);
-                    }
-                }
-                return new Blob(blobs);
-            };
+        let videoBlob = null;
+        let audioBlob = null;
 
+        if (videoIndices.length > 0) {
+            videoBlob = await concatenateChunks(db, sessionId, videoIndices);
+        }
+        if (audioIndices.length > 0) {
+            audioBlob = await concatenateChunks(db, sessionId, audioIndices);
+        }
 
-            if (loadingBar) {
-                const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-                if (statusInfo) statusInfo.textContent = "Merging video and audio...";
+        if (!videoBlob && !audioBlob) {
+            throw new Error("No video or audio tracks downloaded.");
+        }
+
+        let finalBlob;
+        let finalFilename = baseName + ".mp4";
+
+        if (videoBlob && audioBlob) {
+            try {
+                finalBlob = await gabungkanVideoAudioKeMp4(videoBlob, audioBlob, '.mp4', '.mp4');
+                throwIfCancelled();
+            } catch (muxErr) {
+                console.error("Failed to mux MPD tracks, falling back to ZIP:", muxErr);
+                const zipBlob = await downloadZip(zipEntriesGenerator()).blob();
+                throwIfCancelled();
+                await finalizeDownload(zipBlob, zipName, downloadMethod, loadingBar);
+                return;
             }
-
-            let videoBlob = null;
-            let audioBlob = null;
-
-            if (videoIndices.length > 0) {
-                videoBlob = await concatenateChunks(db, sessionId, videoIndices);
-            }
-            if (audioIndices.length > 0) {
-                audioBlob = await concatenateChunks(db, sessionId, audioIndices);
-            }
-
-            if (!videoBlob && !audioBlob) {
-                throw new Error("No video or audio tracks downloaded.");
-            }
-
-            let finalBlob;
-            let finalFilename = baseName + ".mp4";
-
-            if (videoBlob && audioBlob) {
-                try {
-                    finalBlob = await gabungkanVideoAudioKeMp4(videoBlob, audioBlob, '.mp4', '.mp4');
-                    throwIfCancelled();
-                } catch (muxErr) {
-                    console.error("Failed to mux MPD tracks, falling back to ZIP:", muxErr);
-                    const zipBlob = await downloadZip(zipEntriesGenerator()).blob();
-                    throwIfCancelled();
-                    await finalizeDownload(zipBlob, zipName, downloadMethod, loadingBar);
-                    return;
-                }
-            } else if (videoBlob) {
-                finalBlob = videoBlob;
-            } else {
-                finalBlob = audioBlob;
-                finalFilename = baseName + ".m4a";
-                if (audioOnly) {
-                    const mp3Enabled = (await browser.storage.local.get('audio-to-mp3'))['audio-to-mp3'] === '1';
-                    if (mp3Enabled) {
-                        const converted = await convertM4aToMp3Direct(audioBlob, customFilename || (baseName + ".mp3"), loadingBar, throwIfCancelled);
-                        finalBlob = converted.blob;
-                        finalFilename = converted.filename;
-                    } else {
-                        finalFilename = (customFilename || baseName).replace(/\.[a-zA-Z0-9]+$/, '') + ".m4a";
-                    }
-                }
-            }
-
-            throwIfCancelled();
-            await finalizeDownload(finalBlob, finalFilename, downloadMethod, loadingBar);
-            mdui.alert({
-                headline: browser.i18n.getMessage("streamDownloadCompleteTitle") || "Download Complete",
-                description: browser.i18n.getMessage("streamDownloadSaved") || "File has been saved.",
-                confirmText: "OK"
-            });
+        } else if (videoBlob) {
+            finalBlob = videoBlob;
         } else {
-            const zipBlob = await downloadZip(zipEntriesGenerator()).blob();
-            throwIfCancelled();
-            await finalizeDownload(zipBlob, zipName, downloadMethod, loadingBar);
+            finalBlob = audioBlob;
+            finalFilename = baseName + ".m4a";
+            if (audioOnly) {
+                const mp3Enabled = (await browser.storage.local.get('audio-to-mp3'))['audio-to-mp3'] === '1';
+                if (mp3Enabled) {
+                    const converted = await convertM4aToMp3Direct(audioBlob, customFilename || (baseName + ".mp3"), loadingBar, throwIfCancelled);
+                    finalBlob = converted.blob;
+                    finalFilename = converted.filename;
+                } else {
+                    finalFilename = (customFilename || baseName).replace(/\.[a-zA-Z0-9]+$/, '') + ".m4a";
+                }
+            }
         }
+
+        throwIfCancelled();
+        await finalizeDownload(finalBlob, finalFilename, downloadMethod, loadingBar);
+        mdui.alert({
+            headline: browser.i18n.getMessage("streamDownloadCompleteTitle") || "Download Complete",
+            description: browser.i18n.getMessage("streamDownloadSaved") || "File has been saved.",
+            confirmText: "OK"
+        });
+    } else {
+        const zipBlob = await downloadZip(zipEntriesGenerator()).blob();
+        throwIfCancelled();
+        await finalizeDownload(zipBlob, zipName, downloadMethod, loadingBar);
     }
 
     throwIfCancelled();
     showDialog(browser.i18n.getMessage("mpdDownloadCompleteMessage", [baseName]), browser.i18n.getMessage("mpdDownloadCompleteTitle"), {
       error: browser.i18n.getMessage("mpdDownloadCompleteSuccess", [zipName]),
-      urls: { zip: isGdriveStream ? null : URL.createObjectURL(await downloadZip(zipEntriesGenerator()).blob()), mpd: mpdUrl },
+      urls: { zip: URL.createObjectURL(await downloadZip(zipEntriesGenerator()).blob()), mpd: mpdUrl },
       request,
       downloadMethod
     });

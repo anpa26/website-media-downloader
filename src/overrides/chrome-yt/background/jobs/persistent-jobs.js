@@ -53,7 +53,6 @@ async function saveDownloadState(downloadId, data) {
         timestamp: Date.now(),
         isParallel: !!data.isParallel,
         isPaused: data.isPaused === true || data.isPaused === 'true',
-        dropboxSessionId: data.dropboxSessionId,
         mediaType: data.mediaType || getMediaType(data.url, [])
     };
     await browser.storage.local.set({ 'pending-downloads': pending });

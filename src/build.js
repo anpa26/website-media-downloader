@@ -48,8 +48,7 @@ const MEDIABUNNY_FILES = ['mediabunny.min.js', 'MEDIABUNNY-LICENSE.txt'];
 const LIGHT_MP3_FILES = ['lame.min.js', 'mp3_worker.js'];
 const LIGHT_STREAM_CONVERSION_FILES = ['mux.js', 'mp4_duration.js'];
 
-const FIREFOX_EXCLUDES = new Set(['chrome_audio_jobs.js', 'offscreen.html', 'offscreen.js']);
-const BERKAS_KHUSUS_YOUTUBE = ['yt_core.js', 'wymd.js', 'youtube-mux.js', 'youtube-chunk.js', 'youtube-vtt.js', 'youtube-subtitle.js'];
+const FIREFOX_EXCLUDES = new Set(['chrome_audio_jobs.js', 'offscreen.html']);
 const BERKAS_KHUSUS_FIREFOX = ['audio-base.js', 'cache.js'];
 const BERKAS_CADANGAN_FIREFOX = ['download_recovery.js', 'audio_processor.html'];
 const BERKAS_RINGAN_BERSAMA = ['libav.js', ...LIGHT_MP3_FILES, ...LIGHT_STREAM_CONVERSION_FILES];
@@ -97,8 +96,6 @@ const LIGHT_SPEED_TEST_MESSAGES = [
     'downloadSpeedBoost',
     'uploadNormal',
     'uploadSpeedBoost',
-    'downloadSpeed',
-    'uploadSpeed',
     'speedTestStatusTestingDownload',
     'speedTestStatusTestingUpload',
     'speedTestStatusCompleted',
@@ -115,17 +112,7 @@ const LIGHT_DEAD_MESSAGES = [
     'streamDownloadCompleteTitle',
     'streamDownloadSaved'
 ];
-const LIGHT_DEAD_MESSAGE_PATTERN = /^(?:qualityModal|ytModal)/i;
-const LIGHT_CLOUD_SETTING_KEYS = [
-    'save-to-gdrive',
-    'gdrive-stream',
-    'gdrive_token',
-    'gdrive_user',
-    'save-to-dropbox',
-    'dropbox-stream',
-    'dropbox_token',
-    'dropbox_user'
-];
+const LIGHT_DEAD_MESSAGE_PATTERN = /^ytModal/i;
 
 function cleanDir(dir) {
     if (fs.existsSync(dir)) {
@@ -317,32 +304,11 @@ function stripDisabledFunctionBodies(filePath, replacements) {
     fs.writeFileSync(filePath, source, 'utf8');
 }
 
-function replaceSection(filePath, startText, endText, replacement) {
-    let source = fs.readFileSync(filePath, 'utf8');
-    const end = source.indexOf(endText);
-    const start = end === -1 ? -1 : source.lastIndexOf(startText, end);
-    if (start === -1 || end === -1) {
-        throw new Error(`[light] Missing section boundary in ${path.relative(SRC_DIR, filePath)}`);
-    }
-    source = source.slice(0, start) + replacement.trim() + '\n\n' + source.slice(end);
-    fs.writeFileSync(filePath, source, 'utf8');
-}
-
-function gantiSeksiNgantiAkhir(filePath, startText, replacement) {
-    let source = fs.readFileSync(filePath, 'utf8');
-    const start = source.indexOf(startText);
-    if (start === -1) {
-        throw new Error(`[light] Missing section boundary in ${path.relative(SRC_DIR, filePath)}`);
-    }
-    source = source.slice(0, start) + replacement.trim() + '\n';
-    fs.writeFileSync(filePath, source, 'utf8');
-}
-
 const URUTAN_MODUL_LATAR = [
     'boot.js', 'detection/m3u8-youtube.js', 'jobs/persistent-jobs.js', 'cache/cache-db.js', 'detection/media-types.js',
     'detection/headers.js', 'settings.js', 'ui/toast.js', 'ui/notifikasi.js', 'jobs/history.js', 'jobs/autodownload.js',
-    'detection/listeners.js', 'audio/audio.js', 'audio/audio-base.js', 'router.js', 'download/zip.js',
-    'download/fetch-core.js', 'cloud/cloud-upload.js', 'cloud/cloud-save.js', 'cloud/cloud-paralel.js', 'cloud/cloud-auth.js', 'cloud/cloud-stream.js', 'download/fetch-download.js', 'init.js', 'cache/cache.js'
+    'detection/listeners.js', 'audio/audio.js', 'audio/audio-base.js', 'router.js',
+    'download/fetch-core.js', 'download/save-queue.js', 'download/fetch-download.js', 'init.js', 'cache/cache.js'
 ];
 
 function dhaftarJsRekursif(dir, awalan = '') {
@@ -376,7 +342,7 @@ function wocoGabunganLatar(outDir) {
 }
 
 const URUTAN_MODUL_UNDUHAN = [
-    'cache-db.js', 'cloud/cloud-auth.js', 'cloud/cloud-upload.js', 'nama-file.js',
+    'cache-db.js', 'nama-file.js',
     'unduhan.js', 'init.js'
 ];
 
@@ -397,7 +363,7 @@ function wocoGabunganUnduhan(outDir) {
 }
 
 const URUTAN_MODUL_PENGATURAN = [
-    'state.js', 'notif.js', 'tampilan/tema.js', 'perawatan/ekspor.js', 'perawatan/debug.js', 'perawatan/cache-indexeddb.js', 'perawatan/download-manager.js',
+    'state.js', 'notif.js', 'perawatan/ekspor.js', 'perawatan/debug.js', 'perawatan/cache-indexeddb.js', 'perawatan/download-manager.js',
     'alat/ts-converter.js', 'tampilan/konfirmasi.js', 'pengaturan.js', 'tampilan/tata-letak.js',
     'alat/speedtest.js', 'boot.js'
 ];
@@ -420,7 +386,7 @@ function wocoGabunganPengaturan(outDir) {
 
 const URUTAN_MODUL_KONVERTER = [
     'util.js', 'cache/cache-db.js', 'segmen.js', 'mux/transmux.js', 'spoof.js',
-    'cache/cache-media.js', 'antrean.js', 'cloud/cloud-stream.js', 'cloud/cloud-auth.js', 'cloud/cloud-upload.js', 'media-types.js',
+    'cache/cache-media.js', 'antrean.js', 'media-types.js',
     'finalize.js', 'audio.js', 'm3u8/m3u8-varian.js', 'm3u8/m3u8-unduh.js', 'mux/gabung-mp4.js', 'mpd/mpd.js',
     'mpd/pilih-mpd.js', 'progress.js', 'youtube/youtube-mux.js', 'youtube/youtube-chunk.js', 'youtube/youtube-vtt.js', 'youtube/youtube-subtitle.js'
 ];
@@ -557,36 +523,7 @@ function stripMp3Conversion(outDir) {
 
 function stripDisabledIntegrations(outDir) {
     const unavailable = `throw new Error('This integration is not available in the Light edition.');`;
-    const stubKelasCloud = `class CloudUploadController { pause() {} resume() {} cancel() {} }`;
-    const cloudStreamStubs = [
-        'startDropboxStreamUpload', 'appendDropboxStream', 'finishDropboxStream',
-        'startGDriveStreamUpload', 'uploadStreamChunk'
-    ].map(name => `async function ${name}() { ${unavailable} }`).join('\n') + '\n' + stubKelasCloud;
-    const cloudAuthStubs = [
-        'reauthDropbox', 'reauthGDrive'
-    ].map(name => `async function ${name}() { ${unavailable} }`).join('\n');
-    const cloudUploadStubs = [
-        'uploadToDropbox', 'uploadToGDrive', 'uploadChunks'
-    ].map(name => `async function ${name}() { ${unavailable} }`).join('\n');
-    const backgroundCloudStreamStubs = [
-        'startDropboxStreamUpload', 'appendDropboxStream', 'finishDropboxStream',
-        'startGDriveStreamUpload', 'uploadStreamChunk',
-        'uploadToGDrive', 'uploadChunks'
-    ].map(name => `async function ${name}() { ${unavailable} }`).join('\n') + '\n' + stubKelasCloud;
-    const backgroundCloudAuthStubs = [
-        'reauthDropbox', 'reauthGDrive'
-    ].map(name => `async function ${name}() { ${unavailable} }`).join('\n');
-
     const konverterDir = path.join(outDir, 'converter');
-    gantiSeksiNgantiAkhir(path.join(konverterDir, 'cloud', 'cloud-stream.js'), 'class CloudUploadController', cloudStreamStubs);
-    gantiSeksiNgantiAkhir(path.join(konverterDir, 'cloud', 'cloud-auth.js'), 'async function reauthDropbox', cloudAuthStubs);
-    gantiSeksiNgantiAkhir(path.join(konverterDir, 'cloud', 'cloud-upload.js'), 'function uploadToDropbox', cloudUploadStubs);
-    replaceSection(
-        path.join(konverterDir, 'm3u8', 'm3u8-unduh.js'),
-        '    let transmuxer = null;',
-        '    let nextUploadIndex = 0;',
-        '    let transmuxer = null;\n    const transmuxedOutputQueue = [];'
-    );
     stripDisabledFunctionBodies(path.join(konverterDir, 'mux', 'transmux.js'), {
         transmuxToMp4: unavailable
     });
@@ -595,40 +532,10 @@ function stripDisabledIntegrations(outDir) {
     fs.writeFileSync(path.join(konverterDir, 'util.js'), utilKonverter, 'utf8');
 
     const latarDir = path.join(outDir, 'background');
-    replaceSection(
-        path.join(latarDir, 'cloud', 'cloud-upload.js'),
-        'function uploadToDropbox',
-        'async function assembleBlobFromCache',
-        `async function uploadToDropbox() { ${unavailable} }\nasync function uploadFromCacheToDropbox() { ${unavailable} }\nasync function uploadFromCacheToGDrive() { ${unavailable} }`
-    );
-    gantiSeksiNgantiAkhir(path.join(latarDir, 'cloud', 'cloud-stream.js'), 'class CloudUploadController', backgroundCloudStreamStubs);
-    gantiSeksiNgantiAkhir(path.join(latarDir, 'cloud', 'cloud-auth.js'), 'async function reauthDropbox', backgroundCloudAuthStubs);
     stripDisabledFunctionBodies(path.join(latarDir, 'jobs', 'autodownload.js'), {
         maybeAutoDownloadMedia: 'return false;',
         scheduleExistingMediaAutoDownload: 'return;'
     });
-
-    const stubAuthUnduhan = ['reauthDropbox', 'reauthGDrive']
-        .map(name => `async function ${name}() { ${unavailable} }`).join('\n');
-    const stubUnggahUnduhan = [
-        'startDropboxStreamUpload', 'appendDropboxStream', 'finishDropboxStream',
-        'startGDriveStreamUpload', 'uploadStreamChunk',
-        'uploadToDropbox', 'uploadToGDrive', 'uploadChunks'
-    ].map(name => `async function ${name}() { ${unavailable} }`).join('\n') + '\n' + stubKelasCloud;
-    const tulisStubUnduhan = (namaModul, stub) => {
-        const berkasModul = path.join(outDir, 'download', namaModul);
-        const isiLawas = fs.readFileSync(berkasModul, 'utf8');
-        const header = isiLawas.split('\n').slice(0, 19).join('\n');
-        fs.writeFileSync(berkasModul, `${header}\n${stub}\n`, 'utf8');
-    };
-    tulisStubUnduhan('cloud/cloud-auth.js', stubAuthUnduhan);
-    tulisStubUnduhan('cloud/cloud-upload.js', stubUnggahUnduhan);
-    replaceSection(
-        path.join(outDir, 'settings', 'pengaturan.js'),
-        "    const gdriveBtn = document.getElementById('gdrive-login-btn');\n    const gdriveText = document.getElementById('gdrive-login-text');",
-        "    if (!kanggoSeksi) {\n        const layoutVal = await bacaTataLetakTersimpen();",
-        ''
-    );
 
     const removeIfPresent = (filePath, functionNames) => {
         let source = fs.readFileSync(filePath, 'utf8');
@@ -648,13 +555,11 @@ function stripDisabledIntegrations(outDir) {
     removeIfPresent(path.join(latarDir, 'ui', 'toast.js'), ['showSimpleToast']);
     removeIfPresent(path.join(latarDir, 'jobs', 'history.js'), ['autoUpdateHistoryLink']);
     removeIfPresent(path.join(latarDir, 'jobs', 'autodownload.js'), ['normalizeAutoDownloadDomain']);
-    removeIfPresent(path.join(latarDir, 'cloud', 'cloud-upload.js'), ['assembleBlobFromCache']);
 }
 
 function stripLightFeatures(outDir) {
     const jalurFragmentPengaturan = path.join(outDir, 'pages', 'settings-fragment.html');
     removeMarkedSections(jalurFragmentPengaturan, 'SPEED_TEST');
-    removeMarkedSections(jalurFragmentPengaturan, 'CLOUD_SETTINGS');
     removeMarkedSections(jalurFragmentPengaturan, 'DEVICE_NOTIFICATIONS');
     removeMarkedSections(jalurFragmentPengaturan, 'AUTO_DOWNLOAD');
     removeMarkedSections(jalurFragmentPengaturan, 'MEDIA_PROCESSING_OPTIONS');
@@ -692,12 +597,8 @@ function stripLightFeatures(outDir) {
 
     const backgroundPath = path.join(outDir, 'network_detector.js');
     const background = fs.readFileSync(backgroundPath, 'utf8');
-    const disabledCloudSettings = Object.fromEntries(
-        LIGHT_CLOUD_SETTING_KEYS.filter(key => !key.endsWith('_token') && !key.endsWith('_user')).map(key => [key, '0'])
-    );
-    const cloudTokens = LIGHT_CLOUD_SETTING_KEYS.filter(key => key.endsWith('_token') || key.endsWith('_user'));
-    const cloudGuard = `\n// Light edition: removed integrations and optional background features stay disabled.\nbrowser.storage.local.set(${JSON.stringify({ ...disabledCloudSettings, 'media-system-notification': '0', 'fetch-notification': '0', 'auto-download-media': '0', 'auto-download-all-domains': '0', 'mpd-to-mp4': '0', 'mux-all-audios': '0', 'stream-to-mp4': '0', 'audio-to-mp3': '0' })});\nbrowser.storage.local.remove(${JSON.stringify([...cloudTokens, 'mp3-bitrate'])});\n`;
-    fs.writeFileSync(backgroundPath, background + cloudGuard, 'utf8');
+    const jogoRingan = `\nbrowser.storage.local.set(${JSON.stringify({ 'media-system-notification': '0', 'fetch-notification': '0', 'auto-download-media': '0', 'auto-download-all-domains': '0', 'mpd-to-mp4': '0', 'mux-all-audios': '0', 'stream-to-mp4': '0', 'audio-to-mp3': '0' })});\nbrowser.storage.local.remove(${JSON.stringify(['mp3-bitrate'])});\n`;
+    fs.writeFileSync(backgroundPath, background + jogoRingan, 'utf8');
 
     const localesDir = path.join(outDir, '_locales');
     for (const locale of fs.readdirSync(localesDir)) {
@@ -709,7 +610,6 @@ function stripLightFeatures(outDir) {
         for (const key of LIGHT_DEAD_MESSAGES) delete messages[key];
         for (const key of Object.keys(messages)) {
             if (LIGHT_DEAD_MESSAGE_PATTERN.test(key)) delete messages[key];
-            if (/gdrive|dropbox|cloudsave|settingscloud/i.test(key)) delete messages[key];
             if (/^(?:autoDownload|autoSkipDownload|autoIgnoreExcludedMedia|settingsAutoSectionTitle$)/i.test(key)) delete messages[key];
         if (/^(?:mpdToMp4|muxAllAudios)/i.test(key)) delete messages[key];
             if (/^(?:streamToMp4|manualTs)/i.test(key)) delete messages[key];
@@ -840,11 +740,6 @@ function finalizeManifest(target, outDir, isDebug = false) {
         const parts = String(manifest.version || '').split('.');
         if (parts.length === 3) manifest.version = manifest.version + '.1';
     }
-    if (LIGHT_TARGETS.has(target)) {
-        manifest.permissions = (manifest.permissions || []).filter(permission => permission !== 'identity');
-        delete manifest.oauth2;
-    }
-
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 4) + '\n', 'utf8');
 }
 
@@ -898,8 +793,7 @@ function validasiFungsiDibusak(berkas, target) {
         'injectNotificationScript',
         'autoUpdateHistoryLink',
         'showSimpleToast',
-        'normalizeAutoDownloadDomain',
-        'assembleBlobFromCache'
+        'normalizeAutoDownloadDomain'
     ];
     for (const nama of calonDibusak) {
         const dipakai = new RegExp(`\\b${nama}\\b`).test(berkas.latar);
@@ -977,15 +871,6 @@ function validasiRingan(berkas, outDir, target) {
     }
     if (popup.includes('start-speed-test') || pengaturan.includes('setupSpeedTest') || pengaturan.includes('speed.cloudflare.com')) {
         throw new Error(`[${target}] Speed Test code leaked into build`);
-    }
-    if (popup.includes('cloud-save-location') || popup.includes('gdrive-login-btn') || popup.includes('dropbox-login-btn')) {
-        throw new Error(`[${target}] Cloud settings UI leaked into build`);
-    }
-    if (berkas.manifes.permissions?.includes('identity') || berkas.manifes.oauth2) {
-        throw new Error(`[${target}] Cloud authentication capability leaked into manifest`);
-    }
-    if (/googleapis\.com|dropboxapi\.com|launchWebAuthFlow/.test(sumberRingan)) {
-        throw new Error(`[${target}] Disabled cloud integration code leaked into Light build`);
     }
     if (/libraries\/mux\.js|mp4_duration\.js/.test(sumberRingan)) {
         throw new Error(`[${target}] Disabled stream conversion references leaked into Light build`);

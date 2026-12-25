@@ -375,7 +375,7 @@ async function downloadAndMuxYoutube(videoUrl, audioUrl, filename, downloadMetho
         if (returnBlob) {
             return blob;
         }
-        await finalizeDownload(blob, finalFilename, downloadMethod, loadingBar, false, false);
+        await finalizeDownload(blob, finalFilename, downloadMethod, loadingBar);
     } catch (e) {
         if (e.message === "Cancelled") {
             console.log("Download cancelled by user.");

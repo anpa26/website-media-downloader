@@ -29,8 +29,8 @@ const SETTINGS_KEYS = [
     'media-notification', 'audio-process-notification', 'media-system-notification', 'stack-notifications', 'download-method', 'fetch-notification', 'skip-http-errors', 'media-cache', 'speed-boost', 'speed-boost-resume', 'connections', 'stream-download',
     'stream-quality', 'subtitle-conversion', 'mpd-fix', 'background-download', 'audio-to-mp3', 'mp3-bitrate', 'open-preference', 'mux-all-audios', 'gabung-stream', 'mpd-to-mp4',
     'embed-subtitles-mkv', 'embed-subtitles-container', 'embed-subtitles-nonyt', 'block-incoming-popups', 'redirect-guard-clicks', 'redirect-guard-hide-content',
-    'ignore-excluded-media', 'skip-detection-names', 'skip-detection-names-only', 'skip-detection-domains', 'filename-template', 'disable-rename-dialog', 'history-page', 'settings-layout', 'top-header-design', 'bottom-bar-design', 'theme-mode', 'theme-color', 'group-by-type', 'group-download-progress', 'save-to-gdrive', 'gdrive-stream', 'media-sort-order',
-    'save-to-dropbox', 'dropbox-stream', 'auto-check-update', 'badge-counter', 'ui-scale', 'ui-scale-custom'
+    'ignore-excluded-media', 'skip-detection-names', 'skip-detection-names-only', 'skip-detection-domains', 'filename-template', 'disable-rename-dialog', 'history-page', 'settings-layout', 'top-header-design', 'bottom-bar-design', 'theme-mode', 'theme-color', 'group-by-type', 'group-download-progress', 'media-sort-order',
+    'auto-check-update', 'badge-counter', 'ui-scale', 'ui-scale-custom'
 ];
 
 const DAFTAR_BAWAAN_AKTIF = [
@@ -42,7 +42,7 @@ const DAFTAR_BAWAAN_AKTIF = [
     'detect-download-links', 'disable-deduplication', 'fetch-notification', 'group-by-type', 'group-download-progress'
 ];
 const DAFTAR_BAWAAN_MATI = [
-    'auto-download-media', 'auto-download-all-domains', 'manual-scan', 'manual-scan-keep-tabs', 'remove-on-tab-close', 'ignore-disabled-types', 'hide-image-without-size', 'history-page', 'save-to-gdrive', 'gdrive-stream', 'save-to-dropbox', 'dropbox-stream', 'stack-notifications', 'mux-all-audios', 'embed-subtitles-mkv', 'embed-subtitles-nonyt', 'mpd-to-mp4', 'block-incoming-popups', 'redirect-guard-hide-content', 'audio-to-mp3'
+    'auto-download-media', 'auto-download-all-domains', 'manual-scan', 'manual-scan-keep-tabs', 'remove-on-tab-close', 'ignore-disabled-types', 'hide-image-without-size', 'history-page', 'stack-notifications', 'mux-all-audios', 'embed-subtitles-mkv', 'embed-subtitles-nonyt', 'mpd-to-mp4', 'block-incoming-popups', 'redirect-guard-hide-content', 'audio-to-mp3'
 ];
 const NILAI_BAWAAN_LAIN = {
     'speed-boost': '0', 'speed-boost-resume': '0', 'disable-rename-dialog': '0',
@@ -107,15 +107,6 @@ function terapnoNilaiAwalSetelan(nilaiSimpenan, akar) {
             continue;
         }
     }
-    const pilihLokasi = akar ? akar.querySelector('#cloud-save-location') : document.getElementById('cloud-save-location');
-    let lokasi = 'local';
-    if (nilaiSimpenan['save-to-gdrive'] === '1') lokasi = 'gdrive';
-    if (nilaiSimpenan['save-to-dropbox'] === '1') lokasi = 'dropbox';
-    if (pilihLokasi && pilihLokasi.value !== lokasi) pilihLokasi.value = lokasi;
-    const rincianGdrive = akar ? akar.querySelector('#gdrive-details-container') : document.getElementById('gdrive-details-container');
-    const rincianDropbox = akar ? akar.querySelector('#dropbox-details-container') : document.getElementById('dropbox-details-container');
-    if (rincianGdrive) rincianGdrive.style.display = lokasi === 'gdrive' ? 'flex' : 'none';
-    if (rincianDropbox) rincianDropbox.style.display = lokasi === 'dropbox' ? 'flex' : 'none';
 }
 
 let settingsPageInitPromise = null;

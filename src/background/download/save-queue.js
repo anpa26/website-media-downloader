@@ -19,7 +19,9 @@
 async function processSaveQueue() {
     if (pendingSaveQueue.length === 0) return;
 
-    if (activeBridgeTabId !== null) {
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
+    if (activeBridgeTabId !== null && isAndroid) {
         const nextDownload = pendingSaveQueue.shift();
         try {
             await browser.tabs.sendMessage(activeBridgeTabId, {
@@ -38,61 +40,7 @@ async function processSaveQueue() {
     }
 
     const nextDownload = pendingSaveQueue.shift();
-    const { id, url, filename, isStreamUploaded, cloud } = nextDownload;
-
-    const settings = await browser.storage.local.get(['save-to-gdrive', 'save-to-dropbox']);
-    if (settings['save-to-gdrive'] === '1' || settings['save-to-dropbox'] === '1' || cloud) {
-        if (isStreamUploaded) {
-            browser.runtime.sendMessage({
-                action: 'downloadComplete',
-                id: id,
-                url: url,
-                filename: filename,
-                cloud: true
-            }).catch(() => {});
-
-            activeDownloads.delete(id);
-            removeDownloadState(id);
-            removeMediaRequest(url);
-
-            setTimeout(processSaveQueue, 1000);
-            return;
-        }
-
-        try {
-            const activeItem = activeDownloads.get(id);
-            if (activeItem) {
-                activeItem.status = 'uploading';
-            }
-
-            browser.runtime.sendMessage({
-                action: 'downloadProgress',
-                id: id,
-                loaded: 0,
-                percent: 0,
-                status: 'uploading'
-            }).catch(() => {});
-
-            if (settings['save-to-gdrive'] === '1') { await uploadFromCacheToGDrive(id, filename); } else if (settings['save-to-dropbox'] === '1') { await uploadFromCacheToDropbox(id, filename); } else { throw new Error('Cloud save not enabled'); }
-
-            browser.runtime.sendMessage({
-                action: 'downloadComplete',
-                id: id,
-                url: url,
-                filename: filename,
-                cloud: true
-            }).catch(() => {});
-
-            activeDownloads.delete(id);
-            removeDownloadState(id);
-            removeMediaRequest(url);
-
-            setTimeout(processSaveQueue, 1000);
-            return;
-        } catch (error) {
-            console.error("GDrive upload failed, falling back to local download:", error);
-        }
-    }
+    const { id, url, filename } = nextDownload;
 
     const hiddenSuccess = await triggerHiddenDownload(id, filename);
     if (hiddenSuccess) {
@@ -105,7 +53,6 @@ async function processSaveQueue() {
         return;
     }
 
-    const isAndroid = /Android/i.test(navigator.userAgent);
     const tab = await browser.tabs.create({
         url: browser.runtime.getURL(`pages/download.html?id=${id}&url=${encodeURIComponent(url)}&filename=${encodeURIComponent(filename)}`),
         active: isAndroid

@@ -97,7 +97,6 @@ function allowOrBlockNavigation(event, url) {
         }
     }
     showRedirectBlockedNotice(redirectGuardClicks - attempt);
-    browser.runtime.sendMessage({ action: 'redirectGuardBlocked', url: key }).catch(() => {});
     return false;
 }
 
@@ -168,10 +167,6 @@ document.addEventListener('auxclick', reportPopupIntent, true);
 window.addEventListener('__wmdRedirectGuardBlocked', event => {
     if (!redirectGuardEnabled) return;
     showRedirectBlockedNotice(redirectGuardClicks);
-    browser.runtime.sendMessage({
-        action: 'redirectGuardBlocked',
-        url: typeof event.detail === 'string' ? event.detail : ''
-    }).catch(() => {});
 });
 document.addEventListener('submit', event => {
     if (!event.isTrusted) return;

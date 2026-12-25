@@ -16,15 +16,12 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-async function handleFetchDownload(url, filename, originalRequest = null, providedId = null, isResuming = false, isManualResume = false, providedResumeOffset = null, providedMediaType = null, providedDropboxSessionId = null) {
+async function handleFetchDownload(url, filename, originalRequest = null, providedId = null, isResuming = false, isManualResume = false, providedResumeOffset = null, providedMediaType = null) {
     providedResumeOffset = parseInt(providedResumeOffset) || 0;
-    const settings = await browser.storage.local.get(['speed-boost', 'speed-boost-resume', 'connections', 'save-to-gdrive', 'gdrive-stream', 'gdrive_token', 'save-to-dropbox', 'dropbox-stream', 'dropbox_token', 'fetch-notification']);
+    const settings = await browser.storage.local.get(['speed-boost', 'speed-boost-resume', 'connections', 'fetch-notification']);
     const speedBoostEnabled = settings['speed-boost'] === '1';
     const speedBoostResumeEnabled = settings['speed-boost-resume'] === '1';
     const connections = parseInt(settings['connections'] || '4', 10);
-    const gdriveEnabled = settings['save-to-gdrive'] === '1';
-    const gdriveStreamEnabled = settings['save-to-gdrive'] === '1' && settings['gdrive-stream'] === '1' && settings['gdrive_token'] && !isResuming;
-    const dropboxStreamEnabled = settings['save-to-dropbox'] === '1' && settings['dropbox-stream'] === '1' && settings['dropbox_token']; // Allowed during resume!
 
 
     const abortController = new AbortController();
@@ -54,15 +51,13 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             isParallel: false,
             isManualResume: isManualResume,
             isPaused: false,
-            mediaType: providedMediaType || getMediaType(url, []),
-            dropboxSessionId: providedDropboxSessionId
+            mediaType: providedMediaType || getMediaType(url, [])
         });
     } else {
         const item = activeDownloads.get(downloadId);
         item.abortController = abortController;
         item.isPaused = false;
         updateActiveDownloadsBadge().catch(() => {});
-        if (providedDropboxSessionId) item.dropboxSessionId = providedDropboxSessionId;
     }
 
     let resumeOffset = providedResumeOffset || 0;
@@ -128,7 +123,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
 
         if (resumeOffset > 0) {
             fetchOptions.headers['Range'] = `bytes=${resumeOffset}-`;
-        } else if (speedBoostEnabled && connections > 1 && !gdriveStreamEnabled && !dropboxStreamEnabled) {
+        } else if (speedBoostEnabled && connections > 1) {
             fetchOptions.headers['Range'] = `bytes=0-`;
         }
 
@@ -245,7 +240,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         const supportsRanges = acceptRanges === 'bytes' || response.status === 206;
         const contentType = response.headers.get('content-type');
 
-        const canUseSpeedBoost = speedBoostEnabled && supportsRanges && total > 2 * 1024 * 1024 && connections > 1 && !gdriveStreamEnabled && !dropboxStreamEnabled;
+        const canUseSpeedBoost = speedBoostEnabled && supportsRanges && total > 2 * 1024 * 1024 && connections > 1;
 
         const speedBoostAllowed = isManualResume ? speedBoostResumeEnabled : true;
 
@@ -293,30 +288,10 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
                 isManualResume: isManualResume,
                 isPaused: false,
                 chunkIndex: activeChunkIndex,
-                mediaType: providedMediaType || getMediaType(url, contentType),
-                dropboxSessionId: dropboxSessionId
+                mediaType: providedMediaType || getMediaType(url, contentType)
             });
         }
         await saveDownloadState(downloadId, activeDownloads.get(downloadId));
-
-        let gdriveSessionUri = null;
-        let dropboxSessionId = providedDropboxSessionId || null;
-        if (dropboxStreamEnabled && !dropboxSessionId) {
-            try {
-                dropboxSessionId = await startDropboxStreamUpload(filename || getFileName(url));
-                if (activeDownloads.has(downloadId)) activeDownloads.get(downloadId).dropboxSessionId = dropboxSessionId;
-            } catch (e) {
-                console.error("Failed to start Dropbox stream upload:", e);
-            }
-        }
-        if (gdriveStreamEnabled) {
-            try {
-                gdriveSessionUri = await startGDriveStreamUpload(filename || getFileName(url), total, contentType);
-            } catch (e) {
-                console.error("Failed to start GDrive stream upload:", e);
-
-            }
-        }
 
         const infoBeforeLoop = activeDownloads.get(downloadId);
         const reader = response.body.getReader();
@@ -325,19 +300,12 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
 
         const writeQueue = [];
         const MAX_WRITE_QUEUE = 10;
-        let lastUploadPromise = Promise.resolve();
-        if (infoBeforeLoop) infoBeforeLoop.lastUploadPromise = lastUploadPromise;
-
         let currentBuffer = [];
         let currentBufferSize = 0;
-        const GDRIVE_CHUNK_UNIT = 256 * 1024; // GDrive requirement
-        const BUFFER_THRESHOLD = 1024 * 1024; // 1MB buffer
+        const BUFFER_THRESHOLD = 1024 * 1024;
 
-        async function flushBuffer(isFinal = false) {
-            if (currentBufferSize === 0 && (!isFinal || !gdriveSessionUri)) return;
-
-            let dataToUpload = null;
-            let uploadSize = 0;
+        async function flushBuffer() {
+            if (currentBufferSize === 0) return;
 
             const fullData = new Uint8Array(currentBufferSize);
             let pos = 0;
@@ -346,94 +314,14 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
                 pos += b.length;
             }
 
-            if (isFinal || !gdriveSessionUri) {
-                dataToUpload = fullData;
-                uploadSize = currentBufferSize;
-                currentBuffer = [];
-                currentBufferSize = 0;
-            } else {
+            const uploadSize = currentBufferSize;
+            currentBuffer = [];
+            currentBufferSize = 0;
 
-                uploadSize = Math.floor(currentBufferSize / GDRIVE_CHUNK_UNIT) * GDRIVE_CHUNK_UNIT;
-                if (uploadSize === 0) return; // Not enough data yet
+            const byteOffset = loaded - uploadSize;
 
-                dataToUpload = fullData.slice(0, uploadSize);
-                const remainder = fullData.slice(uploadSize);
-                currentBuffer = [remainder];
-                currentBufferSize = remainder.length;
-            }
-
-            let usedIndex;
-            if (activeByteOffsetMode) {
-                usedIndex = loaded - (fullData.length - (fullData.length - uploadSize)); // Corrected below
-
-            }
-            
-
-            const byteOffset = loaded - currentBufferSize - uploadSize;
-            
-            if (dataToUpload.length > 0) {
-                const writePromise = storeChunkInCache(downloadId, activeByteOffsetMode ? byteOffset : activeChunkIndex++, dataToUpload);
-                writeQueue.push(writePromise);
-            }
-
-            if (dropboxSessionId && dataToUpload.length > 0) {
-                const currentDbxSessionId = dropboxSessionId;
-                const chunkData = dataToUpload;
-                const currentOffset = byteOffset;
-                
-                lastUploadPromise = lastUploadPromise.then(async () => {
-                    if (!dropboxSessionId) return;
-                    
-                    let retries = 3;
-                    while (retries > 0) {
-                        try {
-                            await appendDropboxStream(currentDbxSessionId, currentOffset, chunkData);
-                            return;
-                        } catch (e) {
-                            retries--;
-                            console.warn(`Dropbox chunk upload retry (${3-retries}):`, e);
-                            if (retries === 0) {
-                                console.error("Dropbox stream upload failed after retries.");
-                                dropboxSessionId = null;
-                            } else {
-                                await new Promise(r => setTimeout(r, 2000));
-                            }
-                        }
-                    }
-                });
-                writeQueue.push(lastUploadPromise);
-                if (activeDownloads.has(downloadId)) activeDownloads.get(downloadId).lastUploadPromise = lastUploadPromise;
-            }
-
-            if (gdriveSessionUri && (dataToUpload.length > 0 || isFinal)) {
-                const currentSessionUri = gdriveSessionUri;
-                const chunkData = dataToUpload;
-                const currentOffset = byteOffset;
-                const currentTotal = isFinal ? loaded : total;
-                
-                lastUploadPromise = lastUploadPromise.then(async () => {
-                    if (!gdriveSessionUri) return;
-                    
-                    let retries = 3;
-                    while (retries > 0) {
-                        try {
-                            await uploadStreamChunk(currentSessionUri, chunkData, currentOffset, currentTotal);
-                            return;
-                        } catch (e) {
-                            retries--;
-                            console.warn(`GDrive chunk upload retry (${3-retries}):`, e);
-                            if (retries === 0) {
-                                console.error("GDrive stream upload failed after retries.");
-                                gdriveSessionUri = null;
-                            } else {
-                                await new Promise(r => setTimeout(r, 2000));
-                            }
-                        }
-                    }
-                });
-                writeQueue.push(lastUploadPromise);
-                if (activeDownloads.has(downloadId)) activeDownloads.get(downloadId).lastUploadPromise = lastUploadPromise;
-            }
+            const writePromise = storeChunkInCache(downloadId, activeByteOffsetMode ? byteOffset : activeChunkIndex++, fullData);
+            writeQueue.push(writePromise);
 
             while (writeQueue.length >= MAX_WRITE_QUEUE) {
                 await writeQueue.shift();
@@ -467,13 +355,13 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
                     total: parseInt(total) || 0,
                     isParallel: false,
                     isPaused: false,
-                    status: (gdriveSessionUri || dropboxSessionId) ? 'uploading' : 'downloading'
+                    status: 'downloading'
                 }).catch(() => {});
                 broadcastAudioJob({
                     action: 'audioJobUpdate',
                     jobId: downloadId,
                     filename: filename || getFileName(url),
-                    text: (gdriveSessionUri || dropboxSessionId) ? 'Uploading...' : 'Downloading...',
+                    text: 'Downloading...',
                     percent: total > 0 ? Math.round((loaded / total) * 100) : undefined,
                     loaded: parseInt(loaded) || 0,
                     total: parseInt(total) || 0,
@@ -489,26 +377,12 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
 
         if (total <= 0) total = loaded;
         
-        await flushBuffer(true);
+        await flushBuffer();
 
         await Promise.all(writeQueue);
 
 
         
-        if (dropboxSessionId) {
-            try {
-                await finishDropboxStream(dropboxSessionId, loaded, filename || getFileName(url));
-                const currentItem = activeDownloads.get(downloadId);
-                if (currentItem) currentItem.isStreamUploaded = true;
-            } catch (e) {
-                console.error("Dropbox finish failed", e);
-            }
-        }
-        if (gdriveSessionUri) {
-            const currentItem = activeDownloads.get(downloadId);
-            if (currentItem) currentItem.isStreamUploaded = true;
-        }
-
         browser.runtime.sendMessage({
             action: 'downloadProgress',
             id: downloadId,
@@ -517,7 +391,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             total: parseInt(total) || 0,
             isParallel: false,
             percent: 100,
-            status: ((gdriveSessionUri || dropboxSessionId) && activeDownloads.get(downloadId)?.isStreamUploaded) ? 'uploading' : 'downloading'
+            status: 'downloading'
         }).catch(() => {});
         broadcastAudioJob({
             action: 'audioJobUpdate',
@@ -543,16 +417,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
 
         await storeInCache(downloadId, null, contentTypeToStore);
 
-        const currentItemAfterCache = activeDownloads.get(downloadId);
-        const gdriveFallBack = (settings['save-to-gdrive'] === '1' && !gdriveStreamEnabled) || (settings['save-to-dropbox'] === '1' && !dropboxStreamEnabled);
-
-        pendingSaveQueue.push({
-            id: downloadId,
-            url,
-            filename: finalFilename,
-            isStreamUploaded: currentItemAfterCache ? !!currentItemAfterCache.isStreamUploaded : false,
-            cloud: gdriveFallBack
-        });
+        pendingSaveQueue.push({ id: downloadId, url, filename: finalFilename });
         processSaveQueue();
 
         if (showNotif) {

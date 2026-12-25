@@ -214,160 +214,13 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
       }
     }
 
-    const settings = await browser.storage.local.get(['speed-boost', 'connections', 'gdrive-stream', 'gdrive_token', 'stream-to-mp4', 'save-to-dropbox', 'dropbox-stream', 'dropbox_token']);
+    const settings = await browser.storage.local.get(['speed-boost', 'connections', 'stream-to-mp4']);
     const isParallel = settings['speed-boost'] === '1';
     const concurrency = isParallel ? parseInt(settings['connections'] || '4', 10) : 1;
     const queue = new ParallelQueue(concurrency);
 
-    const gdriveStreamSettings = await browser.storage.local.get('save-to-gdrive');
-    const isGdriveStream = gdriveStreamSettings['save-to-gdrive'] === '1' && settings['gdrive-stream'] === '1' && settings['gdrive_token'];
-    const isDropboxStream = settings['save-to-dropbox'] === '1' && settings['dropbox-stream'] === '1' && settings['dropbox_token'];
-    let gdriveSessionUri = null;
-    let dropboxSessionId = null;
-    let dropboxOffset = 0;
-    let currentUploadOffset = 0;
-
-    if (isDropboxStream) {
-        try {
-            const baseFileName = customFilename ? (customFilename.substring(0, customFilename.lastIndexOf('.')) || customFilename) : getFileName(m3u8Url);
-            const streamExt = settings['stream-to-mp4'] !== '0' ? '.mp4' : '.ts';
-            const uploadFilename = isAudio ? `${baseFileName}_audio.mp4` : `${baseFileName}${streamExt}`;
-            dropboxSessionId = await startDropboxStreamUpload(uploadFilename);
-            if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(browser.i18n.getMessage("uploadingToDropbox", [uploadFilename]) || `Uploading ${uploadFilename} to Dropbox...`);
-            }
-        } catch(e) { console.error("Failed to start Dropbox stream upload for M3U8:", e); }
-    }
-    if (isGdriveStream) {
-        try {
-            const baseFileName = customFilename ? (customFilename.substring(0, customFilename.lastIndexOf('.')) || customFilename) : getFileName(m3u8Url);
-            const streamExt = settings['stream-to-mp4'] !== '0' ? '.mp4' : '.ts';
-            const uploadFilename = isAudio ? `${baseFileName}_audio.mp4` : `${baseFileName}${streamExt}`;
-            const mimeType = isAudio ? 'audio/mp4' : (streamExt === '.mp4' ? 'video/mp4' : 'video/mp2t');
-
-            gdriveSessionUri = await startGDriveStreamUpload(uploadFilename, null, mimeType);
-            if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(browser.i18n.getMessage("uploadingToGDrive", [uploadFilename]) || `Uploading ${uploadFilename} to Google Drive...`);
-            }
-        } catch (e) {
-            console.error("Failed to start GDrive stream upload for M3U8:", e);
-        }
-    }
-
-    let transmuxer = null;
-    const transmuxedOutputQueue = [];
-    if (settings['stream-to-mp4'] !== '0') {
+    if (settings['stream-to-mp4'] !== '0' && typeof ensureMuxJsLoaded === 'function') {
         await ensureMuxJsLoaded();
-    }
-    if ((gdriveSessionUri || dropboxSessionId) && settings['stream-to-mp4'] !== '0' && typeof muxjs !== 'undefined') {
-        await ensureOptionalLibraryLoaded('workers/mp4_duration.js', 'mp4Duration');
-        // Cloud uploads cannot rewrite their first bytes after they have been sent.
-        // The selected media playlist describes the segments this download uploads.
-        const playlistDuration = rawLines.reduce((sum, line) => {
-            const match = line.trim().match(/^#EXTINF:([0-9.]+)/i);
-            return sum + (match ? Number(match[1]) || 0 : 0);
-        }, 0);
-        let uploadedInitSegment = false;
-        transmuxer = new muxjs.mp4.Transmuxer();
-        transmuxer.on('data', (event) => {
-            if (event.initSegment && !uploadedInitSegment) {
-                transmuxedOutputQueue.push(mp4Duration.setDuration(event.initSegment, playlistDuration));
-                uploadedInitSegment = true;
-            }
-            if (event.data) transmuxedOutputQueue.push(event.data);
-        });
-    }
-
-    let nextUploadIndex = 0;
-    const pendingUploads = new Map();
-    let isUploadingInProgress = false;
-    let uploadBuffer = [];
-    let uploadBufferSize = 0;
-    const GDRIVE_CHUNK_UNIT = 256 * 1024;
-
-    async function tryUploadNext(isFinal = false) {
-        if (isUploadingInProgress || (!gdriveSessionUri && !dropboxSessionId)) return;
-        isUploadingInProgress = true;
-
-        while (pendingUploads.has(nextUploadIndex) || (isFinal && uploadBufferSize > 0)) {
-            if (pendingUploads.has(nextUploadIndex)) {
-                const data = pendingUploads.get(nextUploadIndex);
-                pendingUploads.delete(nextUploadIndex);
-
-                if (transmuxer) {
-                    transmuxer.push(data);
-                    transmuxer.flush();
-                    while (transmuxedOutputQueue.length > 0) {
-                        const chunk = transmuxedOutputQueue.shift();
-                        uploadBuffer.push(chunk);
-                        uploadBufferSize += chunk.byteLength;
-                    }
-                } else {
-                    uploadBuffer.push(data);
-                    uploadBufferSize += data.byteLength;
-                }
-                nextUploadIndex++;
-            }
-
-            // Flush logic
-            if (uploadBufferSize >= GDRIVE_CHUNK_UNIT || (isFinal && uploadBufferSize > 0)) {
-                let dataToUpload;
-                let uploadSize;
-
-                const fullData = new Uint8Array(uploadBufferSize);
-                let pos = 0;
-                for (const b of uploadBuffer) {
-                    fullData.set(b, pos);
-                    pos += b.byteLength;
-                }
-
-                if (isFinal) {
-                    dataToUpload = fullData;
-                    uploadSize = uploadBufferSize;
-                    uploadBuffer = [];
-                    uploadBufferSize = 0;
-                } else {
-                    uploadSize = Math.floor(uploadBufferSize / GDRIVE_CHUNK_UNIT) * GDRIVE_CHUNK_UNIT;
-                    if (uploadSize === 0) {
-                        if (!pendingUploads.has(nextUploadIndex)) break;
-                        continue;
-                    }
-                    dataToUpload = fullData.slice(0, uploadSize);
-                    const remainder = fullData.slice(uploadSize);
-                    uploadBuffer = [remainder];
-                    uploadBufferSize = remainder.byteLength;
-                }
-
-                let retries = 3;
-                let success = false;
-                while (retries > 0 && !success) {
-                    try {
-                        if (gdriveSessionUri) {
-                            await uploadStreamChunk(gdriveSessionUri, dataToUpload, currentUploadOffset, isFinal ? (currentUploadOffset + dataToUpload.byteLength) : undefined);
-                        }
-                        if (dropboxSessionId) {
-                            await appendDropboxStream(dropboxSessionId, dropboxOffset, dataToUpload);
-                        }
-                        if (gdriveSessionUri) currentUploadOffset += uploadSize;
-                        if (dropboxSessionId) dropboxOffset += uploadSize;
-                        success = true;
-                    } catch (e) {
-                        retries--;
-                        console.warn(`Cloud HLS chunk upload retry (${3-retries}):`, e);
-                        if (retries === 0) {
-                            gdriveSessionUri = null;
-                            dropboxSessionId = null;
-                            isUploadingInProgress = false;
-                            return;
-                        }
-                        await new Promise(r => setTimeout(r, 2000));
-                    }
-                }
-            } else {
-                break;
-            }
-        }
-        isUploadingInProgress = false;
     }
 
     let currentMap = null;
@@ -455,11 +308,6 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
           arr = combined;
         }
 
-        if (gdriveSessionUri || dropboxSessionId) {
-            pendingUploads.set(seg.index, arr);
-            await tryUploadNext();
-        }
-
         await storeConversionChunk(sessionId, seg.index, new Blob([arr]));
 
         if (loadingBar) {
@@ -468,14 +316,6 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
           const progressPercent = (globalProcessedSegments / globalTotalSegments) * 100;
           loadingBar.value = progressPercent;
           updateSegmentProgressStatus(loadingBar, globalProcessedSegments, globalTotalSegments);
-
-          if (gdriveSessionUri || dropboxSessionId) {
-             const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-             if (statusInfo) {
-               const percent = Math.round(progressPercent);
-               statusInfo.textContent = (browser.i18n.getMessage("uploadingToGDriveShort") || "Uploading to Cloud...") + ` (${percent}%)`;
-             }
-          }
         }
       } catch (e) {
         console.error(`Segment download failed: ${seg.uri}`, e);
@@ -486,35 +326,6 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
     const tasks = segmentsToDownload.map(seg => queue.add(() => downloadTask(seg)));
     try {
       await Promise.all(tasks);
-
-      // Flush any remaining data in the buffer and finalize
-      if (gdriveSessionUri || dropboxSessionId) {
-          await tryUploadNext(true);
-      }
-
-      // Finalize GDrive/Dropbox upload if active
-      if (gdriveSessionUri || dropboxSessionId) {
-          try {
-              const baseFileName = customFilename ? (customFilename.substring(0, customFilename.lastIndexOf('.')) || customFilename) : getFileName(m3u8Url);
-              const streamExt = settings['stream-to-mp4'] !== '0' ? '.mp4' : '.ts';
-              const uploadFilename = isAudio ? `${baseFileName}_audio.mp4` : `${baseFileName}${streamExt}`;
-
-              if (gdriveSessionUri) {
-                  await uploadStreamChunk(gdriveSessionUri, new Uint8Array(0), currentUploadOffset, currentUploadOffset);
-                  if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                      tampilnoNotif(browser.i18n.getMessage("uploadSuccessGDrive", [uploadFilename]) || `Successfully saved ${uploadFilename} to Google Drive!`);
-                  }
-              }
-              if (dropboxSessionId) {
-                  await finishDropboxStream(dropboxSessionId, dropboxOffset, uploadFilename);
-                  if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                      tampilnoNotif(browser.i18n.getMessage("uploadSuccessDropbox", [uploadFilename]) || `Successfully saved ${uploadFilename} to Dropbox!`);
-                  }
-              }
-          } catch (e) {
-              console.error("Failed to finalize Cloud stream upload:", e);
-          }
-      }
 
       const filteredChunks = await getConversionChunks(sessionId);
 
@@ -538,7 +349,7 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
         if (shouldConvert) {
           if (loadingBar) {
             const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-            if (statusInfo && !gdriveSessionUri) {
+            if (statusInfo) {
               statusInfo.textContent = browser.i18n.getMessage("downloadTransmuxing") || "Converting to MP4...";
             }
           }
@@ -553,7 +364,7 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
             finalResult = { blob: new Blob(filteredChunks, { type: "video/mp2t" }), ext: '.ts' };
             if (loadingBar) {
               const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-              if (statusInfo && !gdriveSessionUri) {
+              if (statusInfo) {
                 statusInfo.textContent = browser.i18n.getMessage('streamConversionFallbackTs') || 'MP4 conversion failed. Saving as TS...';
               }
             }
@@ -566,12 +377,10 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
         loadingBar.value = 100;
         const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
         if (statusInfo) {
-          statusInfo.textContent = (gdriveSessionUri || dropboxSessionId)
-            ? (browser.i18n.getMessage("uploadSuccessGDriveTitle") || "Upload Complete!")
-            : (browser.i18n.getMessage("downloadComplete") || "Download Complete!");
+          statusInfo.textContent = browser.i18n.getMessage("downloadComplete") || "Download Complete!";
         }
       }
-      return { ...finalResult, streamed: !!gdriveSessionUri || !!dropboxSessionId, streamedToGDrive: !!gdriveSessionUri, streamedToDropbox: !!dropboxSessionId };
+      return finalResult;
     } finally {
       await clearConversionChunks(sessionId);
     }
@@ -589,7 +398,7 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
     if (!audioUrl) {
 
        globalTotalSegments = await countSegments(videoUrl);
-       const { blob, streamed } = await downloadSegments(videoUrl, true, customFilename);
+       const { blob } = await downloadSegments(videoUrl, true, customFilename);
 
        const baseFileName = customFilename ? (customFilename.substring(0, customFilename.lastIndexOf('.')) || customFilename) : getFileName(videoUrl);
        let finalAudioBlob = blob;
@@ -607,10 +416,9 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
        finalAudioBlob = converted.blob;
        finalAudioFileName = converted.filename;
 
-       // Extracted audio is a new file (WAV/MP3), so we must upload it if GDrive is enabled.
-       await finalizeDownload(finalAudioBlob, finalAudioFileName, downloadMethod, loadingBar, false, false);
+       await finalizeDownload(finalAudioBlob, finalAudioFileName, downloadMethod, loadingBar);
 
-       return { blob: finalAudioBlob, streamed: false };
+       return { blob: finalAudioBlob };
     }
     globalTotalSegments = await countSegments(audioUrl);
   } else {
@@ -623,21 +431,18 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
 
   const pengaturanGabungAwal = await browser.storage.local.get("mpd-to-mp4");
   const akanGabung = !audioOnly && audioUrl && pengaturanGabungAwal["mpd-to-mp4"] === "1";
-  let videoBlob, ext, videoStreamed, videoStreamedToGDrive, videoStreamedToDropbox;
+  let videoBlob, ext;
   if (!audioOnly) {
     const videoResult = await downloadSegments(videoUrl, false, customFilename, akanGabung);
     videoBlob = videoResult.blob;
     ext = videoResult.ext;
-    videoStreamed = videoResult.streamed;
-    videoStreamedToGDrive = videoResult.streamedToGDrive;
-    videoStreamedToDropbox = videoResult.streamedToDropbox;
   }
 
   if (audioUrl) {
     const baseFileName = customFilename ? (customFilename.substring(0, customFilename.lastIndexOf('.')) || customFilename) : getFileName(m3u8Url);
     loadingBar.setAttribute('aria-label', browser.i18n.getMessage("downloadingAudioSnackbar"));
     tampilnoNotif(browser.i18n.getMessage("downloadingAudioSnackbar"), { durasi: 10000 });
-    const { blob: audioBlob, ext: extAudio, streamed: audioStreamed, streamedToGDrive: audioStreamedToGDrive, streamedToDropbox: audioStreamedToDropbox } = await downloadSegments(audioUrl, true, customFilename, akanGabung);
+    const { blob: audioBlob, ext: extAudio } = await downloadSegments(audioUrl, true, customFilename, akanGabung);
 
     let finalAudioBlob = audioBlob;
     let finalAudioFileName = audioOnly ? (customFilename || `${baseFileName}.mp3`) : `${baseFileName}_audio${extAudio}`;
@@ -658,7 +463,7 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
     }
 
 
-    if (!audioOnly && videoBlob && audioBlob && !videoStreamedToGDrive && !videoStreamedToDropbox && !audioStreamedToGDrive && !audioStreamedToDropbox) {
+    if (!audioOnly && videoBlob && audioBlob) {
         const pengaturanGabung = await browser.storage.local.get("mpd-to-mp4");
         if (pengaturanGabung["mpd-to-mp4"] === "1") {
             try {
@@ -668,13 +473,13 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
                 }
                 const blobGabung = await gabungkanVideoAudioKeMp4(videoBlob, audioBlob, ext, extAudio);
                 if (checkCancel()) throw new Error("Cancelled");
-                await finalizeDownload(blobGabung, `${baseFileName}.mp4`, downloadMethod, loadingBar, false, false);
+                await finalizeDownload(blobGabung, `${baseFileName}.mp4`, downloadMethod, loadingBar);
                 mdui.alert({
                     headline: browser.i18n.getMessage("streamDownloadCompleteTitle") || "Download Complete",
                     description: browser.i18n.getMessage("streamDownloadSaved") || "File has been saved.",
                     confirmText: "OK"
                 });
-                return { blob: blobGabung, streamed: false };
+                return { blob: blobGabung };
             } catch (e) {
                 if (e.message === "Cancelled") throw e;
                 console.error("Failed to mux HLS tracks, falling back to ZIP:", e);
@@ -682,7 +487,7 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
         }
     }
 
-    if (!audioOnly && videoBlob && audioBlob && !videoStreamedToGDrive && !videoStreamedToDropbox && !audioStreamedToGDrive && !audioStreamedToDropbox) {
+    if (!audioOnly && videoBlob && audioBlob) {
         try {
             if (loadingBar) {
                 const infoZip = loadingBar.parentNode.querySelector('.download-status-info');
@@ -698,13 +503,13 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
             };
             const blobZip = await downloadZip(entriZip()).blob();
             if (checkCancel()) throw new Error("Cancelled");
-            await finalizeDownload(blobZip, namaZip, downloadMethod, loadingBar, false, false);
+            await finalizeDownload(blobZip, namaZip, downloadMethod, loadingBar);
             mdui.alert({
                 headline: browser.i18n.getMessage("streamDownloadCompleteTitle") || "Download Complete",
                 description: browser.i18n.getMessage("streamDownloadSaved") || "File has been saved.",
                 confirmText: "OK"
             });
-            return { blob: blobZip, streamed: false };
+            return { blob: blobZip };
         } catch (e) {
             if (e.message === "Cancelled") throw e;
             console.error("Failed to create HLS ZIP, falling back to separate files:", e);
@@ -713,15 +518,15 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
 
     if (!audioOnly) {
         const videoBlobUrl = URL.createObjectURL(videoBlob);
-        await finalizeDownload(videoBlob, `${baseFileName}_video${ext}`, downloadMethod, loadingBar, videoStreamedToGDrive, videoStreamedToDropbox);
+        await finalizeDownload(videoBlob, `${baseFileName}_video${ext}`, downloadMethod, loadingBar);
         URL.revokeObjectURL(videoBlobUrl);
     }
 
-    await finalizeDownload(finalAudioBlob, finalAudioFileName, downloadMethod, loadingBar, audioConverted ? false : audioStreamedToGDrive, audioConverted ? false : audioStreamedToDropbox);
+    await finalizeDownload(finalAudioBlob, finalAudioFileName, downloadMethod, loadingBar);
 
     if (audioOnly) {
         showDialog(browser.i18n.getMessage("audioExtractionSuccess", [finalAudioFileName]), browser.i18n.getMessage("successTitle"));
-        return { blob: finalAudioBlob, streamed: audioConverted ? false : audioStreamed };
+        return { blob: finalAudioBlob };
     } else {
         const audioBlobUrl = URL.createObjectURL(audioBlob);
         showDialog(browser.i18n.getMessage("splitAudioVideoDownloadCompleteDescription", [new Option(baseFileName).innerHTML, ext]), browser.i18n.getMessage("splitAudioVideoDownloadCompleteTitle"), { error: browser.i18n.getMessage("splitAudioVideoDownloadCompleteSuccess", [baseFileName]), urls: { video: URL.createObjectURL(videoBlob), audio: audioBlobUrl, m3u8: m3u8Url }, request: request, downloadMethod: downloadMethod });
@@ -732,7 +537,7 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
   if (!audioOnly) {
     const baseFileName = customFilename ? (customFilename.substring(0, customFilename.lastIndexOf('.')) || customFilename) : getFileName(m3u8Url);
     const videoBlobUrl = URL.createObjectURL(videoBlob);
-    await finalizeDownload(videoBlob, `${baseFileName}${ext}`, downloadMethod, loadingBar, videoStreamedToGDrive, videoStreamedToDropbox);
+    await finalizeDownload(videoBlob, `${baseFileName}${ext}`, downloadMethod, loadingBar);
     URL.revokeObjectURL(videoBlobUrl);
   }
 }

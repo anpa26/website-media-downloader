@@ -18,30 +18,17 @@
 
 
 
-async function finalizeDownload(blob, filename, downloadMethod, loadingBar = null, streamedToGDrive = false, streamedToDropbox = false) {
+async function finalizeDownload(blob, filename, downloadMethod, loadingBar = null) {
     if (blob) {
         filename = ensureFileExtension(filename, blob.type);
     }
     filename = sanitizeFilename(filename);
     if (!blob) {
-        if (streamedToGDrive) {
-            if (loadingBar) {
-                loadingBar.value = 100;
-                loadingBar.removeAttribute('indeterminate');
-                const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-                if (statusInfo) {
-                    statusInfo.textContent = browser.i18n.getMessage("uploadSuccessGDriveTitle") || `Upload Complete!`;
-                }
-            }
-        }
         return;
     }
 
-    const settings = await browser.storage.local.get(['save-to-gdrive', 'gdrive_token', 'save-to-dropbox', 'dropbox_token']);
-    const gdriveEnabled = settings['save-to-gdrive'] === '1' && settings['gdrive_token'];
-    const dropboxEnabled = settings['save-to-dropbox'] === '1' && settings['dropbox_token'];
     const isAndroid = /Android/i.test(navigator.userAgent);
-    if (isAndroid && !gdriveEnabled && !dropboxEnabled && typeof storeCompletedDownloadBlob === 'function' && typeof browser !== 'undefined' && browser.runtime) {
+    if (isAndroid && typeof storeCompletedDownloadBlob === 'function' && typeof browser !== 'undefined' && browser.runtime) {
         try {
             const cacheId = 'processed_' + Date.now() + '_' + Math.random().toString(36).slice(2);
             await storeCompletedDownloadBlob(cacheId, blob, blob.type);
@@ -118,113 +105,12 @@ async function finalizeDownload(blob, filename, downloadMethod, loadingBar = nul
     };
 
 
-    if (dropboxEnabled && !streamedToDropbox) {
-        const controller = new CloudUploadController();
-        try {
-            if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(`Uploading ${filename} to Dropbox...`, { aksi: { label: "Cancel", lakokno: () => controller.cancel() } });
-            }
-
-            if (loadingBar) {
-                loadingBar.max = 100;
-                loadingBar.removeAttribute('indeterminate');
-            }
-
-            await uploadToDropbox(blob, filename, (percent) => {
-                if (loadingBar) {
-                    loadingBar.value = percent;
-                    loadingBar.classList.add('uploading-phase');
-                    const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-                    if (statusInfo) {
-                        statusInfo.textContent = (browser.i18n.getMessage("uploadingToGDriveShort") || "Uploading to Cloud...") + ` (${percent}%)`;
-                    }
-                }
-            }, controller);
-
-            if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(`Successfully uploaded ${filename} to Dropbox`);
-            }
-            if (loadingBar) {
-                const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-                if (statusInfo) {
-                    statusInfo.textContent = browser.i18n.getMessage("uploadSuccessGDriveTitle") || `Upload Complete!`;
-                }
-            }
-        } catch (e) {
-            console.error("Dropbox fallback upload failed:", e);
-            if (e.message !== "Upload cancelled" && typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(`Dropbox Upload Failed: ${e.message}`);
-            }
-            triggerLocalDownload();
-        }
-        return;
-    }
-
-    if (gdriveEnabled && !streamedToGDrive) {
-        const controller = new CloudUploadController();
-        try {
-            if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(browser.i18n.getMessage("uploadingToGDrive", [filename]) || `Uploading ${filename} to Google Drive...`, { aksi: { label: "Cancel", lakokno: () => controller.cancel() } });
-            }
-
-            if (loadingBar) {
-                loadingBar.max = 100;
-                loadingBar.removeAttribute('indeterminate');
-            }
-
-            await uploadToGDrive(blob, filename, (percent) => {
-                if (loadingBar) {
-                    loadingBar.value = percent;
-                    loadingBar.classList.add('uploading-phase');
-                    const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-                    if (statusInfo) {
-                        statusInfo.textContent = (browser.i18n.getMessage("uploadingToGDriveShort") || "Uploading to Cloud...") + ` (${percent}%)`;
-                    }
-                }
-            }, controller);
-
-            if (loadingBar) {
-                loadingBar.value = 100;
-                const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-                if (statusInfo) {
-                    statusInfo.textContent = browser.i18n.getMessage("uploadSuccessGDrive", [filename]) || `Successfully saved to Google Drive!`;
-                }
-            }
-
-            if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                tampilnoNotif(browser.i18n.getMessage("uploadSuccessGDrive", [filename]) || `Successfully saved ${filename} to Google Drive!`);
-            }
-        } catch (error) {
-            if (error.message === "Upload cancelled") {
-                if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                    tampilnoNotif(browser.i18n.getMessage("uploadCancelledTitle") || "Upload Cancelled");
-                }
-            } else {
-                console.error("GDrive upload failed, falling back to local download:", error);
-                if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                    tampilnoNotif((browser.i18n.getMessage("uploadFailedGDrive") || "Cloud upload failed") + `: ${error.message}. Downloading locally instead.`);
-                }
-                await triggerLocalDownload();
-                if (loadingBar) {
-                    loadingBar.value = 100;
-                    const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-                    if (statusInfo) {
-                        statusInfo.textContent = browser.i18n.getMessage("downloadComplete") || "Download Complete!";
-                    }
-                }
-            }
-        }
-        return;
-    }
-
-    if (!streamedToGDrive && !streamedToDropbox) {
-        await triggerLocalDownload();
-        if (loadingBar) {
-            loadingBar.value = 100;
-            const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
-            if (statusInfo) {
-                statusInfo.textContent = browser.i18n.getMessage("downloadComplete") || "Download Complete!";
-            }
+    await triggerLocalDownload();
+    if (loadingBar) {
+        loadingBar.value = 100;
+        const statusInfo = loadingBar.parentNode.querySelector('.download-status-info');
+        if (statusInfo) {
+            statusInfo.textContent = browser.i18n.getMessage("downloadComplete") || "Download Complete!";
         }
     }
 

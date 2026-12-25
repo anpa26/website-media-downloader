@@ -129,7 +129,7 @@ async function embedSubtitlesWithLibAV(videoBlob, subData, containerFormat, file
         if (returnBlob) return blob;
 
         if (typeof finalizeDownload === 'function') {
-            await finalizeDownload(blob, finalFilename, downloadMethod, loadingBar, false, false);
+            await finalizeDownload(blob, finalFilename, downloadMethod, loadingBar);
         } else {
             const finalBlobUrl = URL.createObjectURL(blob);
             const a = document.createElement('a');

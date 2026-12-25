@@ -294,10 +294,10 @@ try {
           if (window.activeCancellations.has(url)) throw new Error("Cancelled");
           if (directAudioSource) {
               const movBlob = new Blob([blob], { type: 'video/quicktime' });
-              await finalizeDownload(movBlob, newName, downloadMethod, loadingBar, false, false);
+              await finalizeDownload(movBlob, newName, downloadMethod, loadingBar);
           } else if (shouldEncodeDirectMp3) {
               const result = await convertM4aToMp3Direct(blob, newName, loadingBar, checkCancel);
-              await finalizeDownload(result.blob, result.filename, downloadMethod, loadingBar, false, false);
+              await finalizeDownload(result.blob, result.filename, downloadMethod, loadingBar);
           } else {
               await extractAudioFromBlob(blob, newName, downloadMethod, loadingBar, checkCancel);
           }

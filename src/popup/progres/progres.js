@@ -129,22 +129,6 @@ function updateProgressUI(id, loaded, total, isParallel = false, isPaused = fals
         statusInfo.style.opacity = '1';
     }
 
-    if (status === 'uploading') {
-        const pct = percent || (total > 0 ? Math.round((loaded / total) * 100) : 0);
-        loadingBar.classList.add('uploading-phase');
-        const statusText = (browser.i18n.getMessage("uploadingToGDriveShort") || "Uploading to Cloud...");
-        const teksUnggah = (isPaused ? `[${(browser?.i18n?.getMessage?.("pausedStatus") || chrome?.i18n?.getMessage?.("pausedStatus")) || "Paused"}] ` : "") + statusText + ` (${pct}%)`;
-        if (item.persenPungkasan !== 100 || item.teksPungkasan !== teksUnggah || item.jedaPungkasan !== !!isPaused) {
-            loadingBar.value = 100;
-            loadingBar.indeterminate = false;
-            statusInfo.textContent = teksUnggah;
-            item.persenPungkasan = 100;
-            item.teksPungkasan = teksUnggah;
-            item.jedaPungkasan = !!isPaused;
-        }
-        return;
-    }
-
     const now = performance.now();
     if (!item.speedTime || isPaused || loaded < item.speedBytes) {
         item.speedTime = now;
@@ -219,7 +203,6 @@ function updateProgressUI(id, loaded, total, isParallel = false, isPaused = fals
       else gType = 'video';
     }
     let fName = item.element?.querySelector(".media-headline")?.textContent?.trim() ||
-                item.element?.querySelector(".media-title")?.textContent?.trim() ||
                 item.element?.dataset?.filename?.trim();
     if (!fName && id) {
       try {

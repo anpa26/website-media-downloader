@@ -578,78 +578,6 @@
             </div>
           </div>
 
-          <!-- LIGHT_EXCLUDE_CLOUD_SETTINGS_START -->
-          <div class="settings-group">
-            <h2 class="settings-section-title collapsible-header">
-              <mdui-icon>
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.35 10.04C18.67 6.59 15.64 4 12 4C9.11 4 6.6 5.64 5.35 8.04C2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5c0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-              </mdui-icon>
-              <span data-translate="settingsCloudSectionTitle">Cloud Integration</span>
-              <mdui-icon class="collapse-icon" style="margin-left: auto; display: none;"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></mdui-icon>
-            </h2>
-
-            <div class="settings-items-container">
-              <div class="setting-item" style="padding-top: 10px; padding-bottom: 10px;">
-                <div class="setting-text">
-                  <h3 data-translate="cloudSaveLocation">Save Location</h3>
-                  <p data-translate="cloudSaveLocationDesc">Choose where to save downloads.</p>
-                </div>
-                <div class="pill-select-wrapper" style="flex-shrink: 0;">
-                  <select id="cloud-save-location" class="pill-select">
-                    <option value="local" data-translate="cloudSaveLocal">Local Device Only</option>
-                    <option value="gdrive" data-translate="cloudSaveGDrive">Google Drive</option>
-                    <option value="dropbox" data-translate="cloudSaveDropbox">Dropbox</option>
-                  </select>
-                </div>
-              </div>
-
-              <div id="gdrive-details-container" style="display: none; flex-direction: column;">
-                <div id="gdrive-login-container" class="setting-item" style="padding-top: 10px; padding-bottom: 10px; border-top: 1px solid var(--mdui-color-surface-variant);">
-                  <div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0;">
-                    <h3 data-translate="gdriveAccountTitle" style="margin: 0;">Google Drive Account</h3>
-                    <div id="gdrive-user-info" style="display: none; font-size: 11px; opacity: 0.7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                      <span id="gdrive-user-email"></span>
-                    </div>
-                  </div>
-                  <mdui-button variant="tonal" id="gdrive-login-btn" style="--mdui-shape-corner-extra-small: 16px; height: 32px; flex-shrink: 0; margin-left: 12px; align-self: center;">
-                    <mdui-icon slot="icon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.48 10.92v3.28h4.74c-.2 1.06-.9 1.95-2.04 2.71a6.49 6.49 0 0 1-10.36-4.59 6.49 6.49 0 0 1 10.36-4.59l2.56-2.56A10.003 10.003 0 0 0 2.48 12c0 5.52 4.48 10 10 10 5.52 0 10-4.48 10-10 0-.68-.08-1.34-.23-1.98h-9.77z"/></svg></mdui-icon>
-                    <span id="gdrive-login-text" data-translate="gdriveLoginButton">Login</span>
-                  </mdui-button>
-                </div>
-                <div id="gdrive-stream-container" class="setting-item" style="display: none;">
-                  <div class="setting-text">
-                    <h3 data-translate="gdriveStreamTitle">Stream upload</h3>
-                    <p data-translate="gdriveStreamExplain">Upload chunks while downloading.</p>
-                  </div>
-                  <mdui-switch id="gdrive-stream"></mdui-switch>
-                </div>
-              </div>
-
-              <div id="dropbox-details-container" style="display: none; flex-direction: column;">
-                <div id="dropbox-login-container" class="setting-item" style="padding-top: 10px; padding-bottom: 10px; border-top: 1px solid var(--mdui-color-surface-variant);">
-                  <div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0;">
-                    <h3 data-translate="dropboxAccountTitle" style="margin: 0;">Dropbox Account</h3>
-                    <div id="dropbox-user-info" style="display: none; font-size: 11px; opacity: 0.7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                      <span id="dropbox-user-email"></span>
-                    </div>
-                  </div>
-                  <mdui-button variant="tonal" id="dropbox-login-btn" style="--mdui-shape-corner-extra-small: 16px; height: 32px; flex-shrink: 0; margin-left: 12px; align-self: center;">
-                    <mdui-icon slot="icon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.01 2.375l-7.07 4.545l7.07 4.41l7.07-4.41l-7.07-4.545zm-7.07 13.5l7.07-4.545l-7.07-4.41l-7.07 4.41l7.07 4.545zm14.14 0l-7.07-4.41l7.07-4.545l7.07 4.41l-7.07 4.545zm-7.07 1.055l-7.07-4.545l-2.93 1.95v1.205L12.01 21.63l10-6.095v-1.205l-2.93-1.95l-7.07 4.545z"/></svg></mdui-icon>
-                    <span id="dropbox-login-text" data-translate="dropboxLoginButton">Login</span>
-                  </mdui-button>
-                </div>
-                <div id="dropbox-stream-container" class="setting-item" style="display: none;">
-                  <div class="setting-text">
-                    <h3 data-translate="dropboxStreamTitle">Stream upload to Dropbox</h3>
-                    <p data-translate="dropboxStreamExplain">Upload chunks to Dropbox while downloading.</p>
-                  </div>
-                  <mdui-switch id="dropbox-stream"></mdui-switch>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- LIGHT_EXCLUDE_CLOUD_SETTINGS_END -->
-
           <div class="settings-group">
             <h2 class="settings-section-title collapsible-header">
               <mdui-icon>
@@ -774,7 +702,7 @@
 
             <!-- LIGHT_EXCLUDE_STREAM_MP4_START -->
             <div class="settings-items-container">
-              <div class="setting-item" id="manual-ts-converter" style="align-items: flex-start;">
+              <div class="setting-item" style="align-items: flex-start;">
                 <div class="setting-text" style="min-width: 0; flex: 1;">
                   <h3 data-translate="manualTsConvertTitle">Convert a TS file manually</h3>
                   <p data-translate="manualTsConvertExplain">Select an MPEG-TS file, convert it to MP4, and save it directly to your device.</p>
@@ -819,7 +747,7 @@
                 </div>
               </div>
 
-              <div class="setting-item" id="setting-limit-media-custom" style="display: none;">
+              <div class="setting-item" style="display: none;">
                 <div class="setting-text">
                   <h3 data-translate="limitMediaListCustomTitle">Custom media limit</h3>
                   <p data-translate="limitMediaListCustomExplain">Enter custom limit (0 = all)</p>
@@ -849,7 +777,7 @@
                 </div>
               </div>
 
-              <div class="setting-item" id="setting-min-file-size-custom" style="display: none;">
+              <div class="setting-item" style="display: none;">
                 <div class="setting-text">
                   <h3 data-translate="minFileSizeCustomTitle">Custom minimum size (KB)</h3>
                   <p data-translate="minFileSizeCustomExplain">Enter minimum size in KB (0 = disable)</p>
@@ -1067,7 +995,7 @@
                   </svg>
                   <div style="position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; top: 50%; left: 50%; transform: translate(-50%, -50%);">
                     <span id="speedometer-value" style="font-size: 28px; font-weight: 800; color: rgb(var(--mdui-color-on-surface)); font-family: monospace; letter-spacing: -0.5px; line-height: 1;">0.00</span>
-                    <span id="speedometer-unit" style="font-size: 10px; opacity: 0.6; font-weight: 700; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px;">Mbps</span>
+                    <span style="font-size: 10px; opacity: 0.6; font-weight: 700; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px;">Mbps</span>
                   </div>
                 </div>
 

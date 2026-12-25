@@ -11,8 +11,7 @@
         "webRequest",
         "declarativeNetRequest",
         "scripting",
-        "offscreen",
-        "identity"
+        "offscreen"
     ],
     "background": {
         "service_worker": "network_detector.js"

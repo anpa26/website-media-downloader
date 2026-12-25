@@ -65,7 +65,6 @@ function saveDownloadState(downloadId, data) {
         recoveryState: data.recoveryState || (paused ? "paused" : "running"),
         recoveryJobId: data.recoveryJobId,
         isNative: !!data.isNative, isCachedSave: !!data.isCachedSave, chunkIndexMode: data.chunkIndexMode,
-        dropboxSessionId: data.dropboxSessionId,
         mediaType: data.mediaType || getMediaType(data.url, []),
         status: data.status
     };
@@ -197,7 +196,7 @@ async function resumeSavedDownload(id) {
     item.recoveryState = "running";
     item.isManualResume = true;
     return handleFetchDownload(item.url, item.filename, item.originalRequest, id, true, true,
-        item.loaded, item.mediaType, item.dropboxSessionId);
+        item.loaded, item.mediaType);
 }
 if (sesiAsliKasedhiya()) {
     staleDownloadStateCleanupReady = bersihnoJobSesiWingi().catch(error => console.error("Stale download cleanup failed:", error));

@@ -441,11 +441,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     if (activeNavigationTab === 'settings') {
-      const kunciCloud = ['save-to-gdrive', 'save-to-dropbox', 'gdrive-stream', 'dropbox-stream', 'gdrive_token', 'dropbox_token', 'gdrive_user', 'dropbox_user'];
       let kenaSetelan = true;
       try {
         if (typeof SETTINGS_KEYS !== 'undefined') {
-          kenaSetelan = SETTINGS_KEYS.some(kunci => Object.prototype.hasOwnProperty.call(changes, kunci)) || kunciCloud.some(kunci => Object.prototype.hasOwnProperty.call(changes, kunci));
+          kenaSetelan = SETTINGS_KEYS.some(kunci => Object.prototype.hasOwnProperty.call(changes, kunci));
         }
       } catch (e) {
         kenaSetelan = true;

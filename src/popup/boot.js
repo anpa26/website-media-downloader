@@ -118,14 +118,6 @@ function ensureScriptLoaded(src, globalVarName) {
   return janji;
 }
 
-function muatSkripBerurutan(daftarSkrip) {
-  let rantai = Promise.resolve();
-  for (const [src, jenengGlobal] of daftarSkrip) {
-    rantai = rantai.then(() => ensureScriptLoaded(src, jenengGlobal));
-  }
-  return rantai;
-}
-
 function isFlagEnabled(val, defaultVal = false) {
   if (val === undefined) return defaultVal;
   return val === '1' || val === 1 || val === true || val === 'true';

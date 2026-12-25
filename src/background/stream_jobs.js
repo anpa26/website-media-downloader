@@ -19,7 +19,6 @@
 if (typeof browser === 'undefined') var browser = chrome;
 
 const persistentStreamJobs = new Map();
-const streamZipResolvers = new Map();
 const cancelledPersistentStreamJobs = new Set();
 const persistentZipJobs = new Map();
 let streamOffscreenCreating = null;
@@ -108,37 +107,6 @@ async function ensureStreamOffscreenDocument() {
     await streamOffscreenCreating;
     return true;
 }
-
-async function processStreamItemForZip(item, progressId) {
-    const jobId = 'zip_stream_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-    const job = {
-        jobId, zip: true, url: item.url, filename: item.filename,
-        request: item.request || item.originalRequest || {},
-        quality: item.quality || "highest", downloadMethod: "browser", progressId, recoveryState: "running"
-    };
-    await browser.storage.local.set({ [`streamJob_${jobId}`]: job });
-    const resultPromise = new Promise((resolve, reject) => streamZipResolvers.set(jobId, {
-        resolve, reject, progressId, filename: item.filename, url: item.url
-    }));
-    try {
-        if (await ensureStreamOffscreenDocument()) {
-            await browser.runtime.sendMessage({ action: 'startOffscreenStreamJob', jobId });
-        } else {
-            const processorTab = await browser.tabs.create({
-                url: browser.runtime.getURL(`pages/stream_processor.html?job=${encodeURIComponent(jobId)}`), active: false
-            });
-            const task = streamZipResolvers.get(jobId);
-            if (task) task.processorTabId = processorTab.id;
-        }
-    } catch (error) {
-        streamZipResolvers.delete(jobId);
-        await browser.storage.local.remove(`streamJob_${jobId}`);
-        throw error;
-    }
-    return resultPromise;
-}
-
-globalThis.processStreamItemForZip = processStreamItemForZip;
 
 async function startPersistentStreamJobDirect(message) {
     const jobId = 'stream_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
@@ -304,34 +272,12 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({ success: true });
         return;
     }
-    if (message.action === 'streamZipComplete') {
-        const resolver = streamZipResolvers.get(message.jobId);
-        if (resolver) {
-            streamZipResolvers.delete(message.jobId);
-            finalizeStreamRecovery(`streamJob_${message.jobId}`, message.success ? "completed" : "failed");
-            if (message.success) resolver.resolve(message.files || []);
-            else resolver.reject(new Error(message.error || 'Stream ZIP processing failed'));
-        }
-        sendResponse({ success: true });
-        return;
-    }
     if (message.action === 'startPersistentStreamJob') {
         startPersistentStreamJobDirect(message).then(sendResponse);
         return true;
     }
     if (message.action === 'streamJobProgress') {
         if (cancelledPersistentStreamJobs.has(message.jobId)) {
-            sendResponse({ success: true });
-            return;
-        }
-        const zipTask = streamZipResolvers.get(message.jobId);
-        if (zipTask) {
-            browser.runtime.sendMessage({
-                action: 'zipProgress', id: zipTask.progressId,
-                status: 'processingStream', currentFile: zipTask.filename,
-                text: message.text, percent: message.percent,
-                indeterminate: message.indeterminate
-            }).catch(() => {});
             sendResponse({ success: true });
             return;
         }
@@ -409,15 +355,6 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                 if (typeof activeDownloads !== 'undefined') activeDownloads.delete(jobId);
                 browser.storage.local.remove(`zipJob_${jobId}`).catch(() => {});
                 browser.runtime.sendMessage({ action: 'zipError', id: jobId, error: 'USER_CANCELED' }).catch(() => {});
-            }
-        }
-        for (const [jobId, task] of streamZipResolvers) {
-            if (message.id === task.progressId || message.id === jobId || message.url === task.url) {
-                browser.runtime.sendMessage({ action: 'cancelOffscreenStreamJob', jobId }).catch(() => {});
-                if (task.processorTabId !== undefined) browser.tabs.remove(task.processorTabId).catch(() => {});
-                task.reject(new Error('Cancelled'));
-                streamZipResolvers.delete(jobId);
-                browser.storage.local.remove(`streamJob_${jobId}`).catch(() => {});
             }
         }
         for (const [jobId, job] of persistentStreamJobs) {

@@ -160,12 +160,6 @@ function enforceUIConstraints() {
         if (limitSelect) limitSelect.disabled = true;
         if (limitCustom) limitCustom.disabled = true;
     }
-    const gdriveStream = document.getElementById('gdrive-stream');
-    const dropboxStream = document.getElementById('dropbox-stream');
-    const speedBoost = document.getElementById('speed-boost');
-    if (((gdriveStream && gdriveStream.checked) || (dropboxStream && dropboxStream.checked)) && speedBoost) {
-        speedBoost.disabled = true;
-    }
 }
 
 function setupCollapsibleLogic() {

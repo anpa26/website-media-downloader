@@ -1212,7 +1212,7 @@
                 const val = allData[key];
                 if (/token|authorization|password|secret/i.test(key)) {
                     snapshot.settings[key] = val ? '[REDACTED_PRESENT]' : null;
-                } else if (key === 'gdrive_user' || key === 'dropbox_user') {
+                } else if (key.endsWith('_user')) {
                     snapshot.settings[key] = val ? { connected: true } : null;
                 } else if (key === 'download_history') {
                     snapshot.storageSummary.historyEntriesCount = Array.isArray(val) ? val.length : 0;

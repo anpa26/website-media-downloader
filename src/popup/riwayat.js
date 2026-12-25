@@ -119,12 +119,8 @@ function gaweKartuRiwayat(item, indeksAsli) {
   downloadBtn.title = browser.i18n.getMessage("downloadMedia") || "Download";
   downloadBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    browser.storage.local.get(['download-method', 'gdrive-stream', 'save-to-gdrive', 'gdrive_token', 'save-to-dropbox', 'dropbox-stream', 'dropbox_token'], (res) => {
+    browser.storage.local.get(['download-method'], (res) => {
       let method = res['download-method'] || 'browser';
-      const isGdriveStream = res['save-to-gdrive'] === '1' && res['gdrive-stream'] === '1' && res['gdrive_token'];
-      const isDropboxStream = res['save-to-dropbox'] === '1' && res['dropbox-stream'] === '1' && res['dropbox_token'];
-
-      if (isGdriveStream || isDropboxStream) method = 'fetch';
 
       if (method === 'fetch') {
         browser.runtime.sendMessage({

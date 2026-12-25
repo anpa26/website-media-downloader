@@ -231,13 +231,3 @@ async function performUpdateCheck() {
 
   return { updateAvailable: false, latestVersion: currentVersion, updateUrl: '' };
 }
-
-function getUpdateSourceInfo(url) {
-  if (url.includes('addons.mozilla.org')) {
-    return { label: 'Firefox Add-ons', short: 'addons.mozilla.org' };
-  }
-  if (url.includes('github.com')) {
-    return { label: 'GitHub Releases', short: 'github.com' };
-  }
-  return { label: url, short: url };
-}

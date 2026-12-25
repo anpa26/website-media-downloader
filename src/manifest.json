@@ -33,15 +33,8 @@
         "webRequestBlocking",
         "webRequestFilterResponse",
         "scripting",
-        "offscreen",
-        "identity"
+        "offscreen"
     ],
-    "oauth2": {
-        "client_id": "1042907477337-c8h27qniercjia05jqqafgvjao514n28.apps.googleusercontent.com",
-        "scopes": [
-            "https://www.googleapis.com/auth/drive.file"
-        ]
-    },
     "optional_permissions": [],
     "host_permissions": [
         "<all_urls>"
@@ -72,13 +65,8 @@
             "background/audio/audio.js",
             "background/audio/audio-base.js",
             "background/router.js",
-            "background/download/zip.js",
             "background/download/fetch-core.js",
-            "background/cloud/cloud-upload.js",
-            "background/cloud/cloud-save.js",
-            "background/cloud/cloud-paralel.js",
-            "background/cloud/cloud-auth.js",
-            "background/cloud/cloud-stream.js",
+            "background/download/save-queue.js",
             "background/download/fetch-download.js",
             "background/init.js",
             "background/cache/cache.js",
@@ -122,9 +110,6 @@
                 "converter/spoof.js",
                 "converter/cache/cache-media.js",
                 "converter/antrean.js",
-                "converter/cloud/cloud-stream.js",
-                "converter/cloud/cloud-auth.js",
-                "converter/cloud/cloud-upload.js",
                 "converter/media-types.js",
                 "converter/finalize.js",
                 "converter/audio.js",

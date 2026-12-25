@@ -176,7 +176,7 @@ async function downloadAllAsZip(items) {
 
         if (typeof finalizeDownload === 'function') {
             const downloadMethod = await browser.storage.local.get('download-method').then(res => res['download-method'] || 'browser');
-            await finalizeDownload(zipBlob, zipName, downloadMethod, progressBar, false, false);
+            await finalizeDownload(zipBlob, zipName, downloadMethod, progressBar);
             progressContainer.style.display = 'none'; clearZipProgressFromGroupCards(zipJobId);
         } else {
             const blobUrl = URL.createObjectURL(zipBlob);

@@ -50,7 +50,7 @@
 
 ## About the Project
 
-The project aims to put useful detection, download, filtering, stream, and page-protection tools in one extension while giving users control over which features are enabled. Media processing runs in your browser; optional integrations such as cloud saving communicate with the service you choose.
+The project aims to put useful detection, download, filtering, stream, and page-protection tools in one extension while giving users control over which features are enabled. Media processing runs in your browser.
 
 ## User Control and Resource Use
 
@@ -235,7 +235,7 @@ node src/build.js firefox-light
 node src/build.js clean
 ```
 
-Each build output is written to its matching directory under `build/`. The three Light editions exclude the Network Speed Test and cloud integrations, and share customizations from `src/overrides/light/`. Firefox Light has its own add-on UUID; Chrome-YT Light receives its own extension ID when published as a separate Web Store listing.
+Each build output is written to its matching directory under `build/`. The three Light editions exclude the Network Speed Test and other optional integrations, and share customizations from `src/overrides/light/`. Firefox Light has its own add-on UUID; Chrome-YT Light receives its own extension ID when published as a separate Web Store listing.
 
 ---
 
@@ -299,7 +299,7 @@ If you want to develop this project further, please don't forget to include me i
 
 - **Local Media Processing**: Detection, stream handling, and conversions run in the browser. The project does not use a remote server to process media.
 - **No Analytics Telemetry**: The extension does not send browsing history or media lists to an analytics service.
-- **User-Selected Integrations**: Update checks contact the relevant store or project release source. If you enable Google Drive or Dropbox features, files are sent to the account and service you selected.
+- **User-Selected Integrations**: Update checks contact the relevant store or project release source.
 - **Permissions**: Access to websites is used for media detection and page features. Storage keeps settings and session data, while the downloads permission saves files through the browser.
 
 ---

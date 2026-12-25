@@ -391,43 +391,6 @@
         }
     }
 
-    function finishToast(success, message) {
-        if (!_toastEl) return;
-        _toastEl.classList.remove('wmd-toast--success', 'wmd-toast--error');
-        _toastEl.classList.add(success ? 'wmd-toast--success' : 'wmd-toast--error');
-        if (_toastBarEl) _toastBarEl.style.width = success ? '100%' : _toastBarEl.style.width;
-        if (_toastPctEl) _toastPctEl.textContent = success ? '100%' : _toastPctEl.textContent;
-        if (_toastStatusEl) _toastStatusEl.textContent = message || (success ? 'Done!' : 'Failed');
-
-        if (_toastCurrentTaskId) {
-            _activeDownloads.delete(_toastCurrentTaskId);
-            browser.runtime.sendMessage({
-                action: 'customStatus',
-                id: _toastCurrentTaskId,
-                text: message || (success ? 'Done!' : 'Failed'),
-                percent: success ? 100 : undefined
-            }).catch(() => {});
-
-            if (success) {
-                browser.runtime.sendMessage({
-                    action: 'downloadComplete',
-                    id: _toastCurrentTaskId,
-                    url: _toastCurrentTaskId
-                }).catch(() => {});
-            } else {
-                browser.runtime.sendMessage({
-                    action: 'downloadError',
-                    id: _toastCurrentTaskId,
-                    url: _toastCurrentTaskId,
-                    error: message === 'Cancelled' ? 'USER_CANCELED' : message
-                }).catch(() => {});
-            }
-        }
-
-        _toastCurrentTaskId = null;
-        _toastHideTimer = setTimeout(() => hideToast(false), 4000);
-    }
-
     function hideToast(immediate) {
         if (!_toastEl) return;
         _toastEl.classList.remove('wmd-toast--show');

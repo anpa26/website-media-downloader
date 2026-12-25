@@ -120,7 +120,6 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
           else gType = item.element?.dataset?.type || message.mediaType || 'stream';
         }
         let fName = item.element?.querySelector(".media-headline")?.textContent?.trim() ||
-                    item.element?.querySelector(".media-title")?.textContent?.trim() ||
                     item.element?.dataset?.filename?.trim();
         if (!fName && message.id) {
           try {
@@ -165,7 +164,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     updateGlobalOperationBar({
       id: message.id || message.url,
       url: message.url,
-      text: message.status === 'uploading' ? (browser.i18n.getMessage("uploadingToGDriveShort") || "Uploading to Cloud...") : (browser.i18n.getMessage("downloadingTitle") || "Downloading..."),
+      text: browser.i18n.getMessage("downloadingTitle") || "Downloading...",
       percent: pct,
       indeterminate: !(message.total > 0) && pct === null,
       isPaused: !!message.isPaused
@@ -238,12 +237,6 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
       progressBar.value = 95;
       zipText = (message.isPaused ? `[${(browser?.i18n?.getMessage?.("pausedStatus") || chrome?.i18n?.getMessage?.("pausedStatus")) || "Paused"}] ` : "") + (browser.i18n.getMessage("zipGenerating") || "Generating ZIP archive...");
       progressText.textContent = zipText;
-    } else if (message.status === 'uploading') {
-      progressBar.indeterminate = message.percent === undefined;
-      if (message.percent !== undefined) progressBar.value = message.percent;
-      const statusText = (browser.i18n.getMessage("uploadingToGDriveShort") || "Uploading to Cloud...");
-      zipText = (message.isPaused ? `[${(browser?.i18n?.getMessage?.("pausedStatus") || chrome?.i18n?.getMessage?.("pausedStatus")) || "Paused"}] ` : "") + statusText + (message.percent !== undefined ? ` (${message.percent}%)` : "");
-      progressText.textContent = zipText;
     } else if (message.status === 'processingStream') {
       progressBar.indeterminate = message.percent === undefined || message.indeterminate;
       if (message.percent !== undefined) progressBar.value = message.percent;
@@ -286,18 +279,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     progressBar.value = 1;
     progressBar.indeterminate = false;
 
-    let completeText = '';
-    if (message.cloud) {
-       let successMsg = browser.i18n.getMessage("uploadSuccessGDrive", [message.filename]) || `Successfully saved ${message.filename} to Google Drive!`;
-       if (message.cloud === 'dropbox') {
-           successMsg = successMsg.replace(/Google Drive/g, "Dropbox");
-       }
-       progressText.textContent = successMsg;
-       completeText = successMsg;
-    } else {
-       completeText = browser.i18n.getMessage("zipComplete");
-       progressText.textContent = completeText;
-    }
+    const completeText = browser.i18n.getMessage("zipComplete");
+    progressText.textContent = completeText;
 
     if (isGroupingEnabled && isGroupProgressEnabled && activeGroup === null) {
       syncZipProgressToGroupCards(`📦 ZIP • ${completeText}`, 100, false, null, false, null, zipProgressPerJob.get(String(message.id))?.groupType ?? null, message.id);

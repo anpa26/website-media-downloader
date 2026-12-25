@@ -251,17 +251,6 @@ mdui-card {
     overflow: hidden;
 }
 
-.card-header-title {
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--primary);
-    padding: 12px 20px 4px;
-    opacity: 0.8;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
 .settings-group mdui-divider {
     display: none;
 }
@@ -687,14 +676,6 @@ mdui-bottom-app-bar {
 .speed-dial-container.open .speed-dial-item:nth-child(2) { transition-delay: 0.08s; }
 .speed-dial-container.open .speed-dial-item:nth-child(1) { transition-delay: 0.11s; }
 
-.speed-dial-toggle-icon {
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.speed-dial-container.open .speed-dial-toggle-icon {
-    transform: rotate(180deg);
-}
-
 .history-actions {
     position: relative;
     display: flex;
@@ -726,27 +707,6 @@ mdui-bottom-app-bar {
 #no-media-detected {
     padding: 80px 20px;
     text-align: center;
-}
-
-.no-media-card {
-    margin: 60px 24px;
-    padding: 32px 24px;
-    background: transparent;
-    border: none;
-}
-
-.no-media-icon {
-    font-size: 56px;
-    margin-bottom: 20px;
-    opacity: 0.2;
-    color: var(--on-surface-variant);
-}
-
-.no-media-text {
-    font-size: 0.95rem;
-    color: var(--on-surface-variant);
-    line-height: 1.6;
-    max-width: 320px;
 }
 
 #color-picker-input {
@@ -1311,8 +1271,6 @@ mdui-card {
 .setting-text h3,
 .media-headline,
 .collapsible-header h3,
-.history-title,
-.about-card h3,
 h1, h2, h3, h4 {
     font-weight: 600 !important;
     letter-spacing: 0.018em;
@@ -1327,8 +1285,7 @@ h1, h2, h3, h4 {
 .collapsible-header p,
 #no-media-detected,
 #selected-count,
-#global-progress-text,
-.about-card p {
+#global-progress-text {
     color: rgb(var(--mdui-color-on-surface-variant)) !important;
     text-shadow: none !important;
     line-height: 1.45;
@@ -1339,8 +1296,6 @@ h1, h2, h3, h4 {
     html.mdui-theme-auto .setting-text h3,
     html.mdui-theme-auto .media-headline,
     html.mdui-theme-auto .collapsible-header h3,
-    html.mdui-theme-auto .history-title,
-    html.mdui-theme-auto .about-card h3,
     html.mdui-theme-auto h1, html.mdui-theme-auto h2, html.mdui-theme-auto h3, html.mdui-theme-auto h4 {
         text-shadow: 0 -1.5px 2px #000000, 0 1px 1px rgba(255, 255, 255, 0.4) !important;
         color: rgb(var(--mdui-color-on-surface)) !important;
@@ -1353,8 +1308,7 @@ h1, h2, h3, h4 {
     html.mdui-theme-auto .collapsible-header p,
     html.mdui-theme-auto #no-media-detected,
     html.mdui-theme-auto #selected-count,
-    html.mdui-theme-auto #global-progress-text,
-    html.mdui-theme-auto .about-card p {
+    html.mdui-theme-auto #global-progress-text {
         color: rgba(255, 255, 255, 0.82) !important;
         text-shadow: 0 -1px 2px #000000, 0 1px 1px rgba(255, 255, 255, 0.35) !important;
     }
@@ -1364,8 +1318,6 @@ html.mdui-theme-dark .setting-item h3,
 html.mdui-theme-dark .setting-text h3,
 html.mdui-theme-dark .media-headline,
 html.mdui-theme-dark .collapsible-header h3,
-html.mdui-theme-dark .history-title,
-html.mdui-theme-dark .about-card h3,
 html.mdui-theme-dark h1, html.mdui-theme-dark h2, html.mdui-theme-dark h3, html.mdui-theme-dark h4 {
     text-shadow: 0 -1.5px 2px #000000, 0 1px 1px rgba(255, 255, 255, 0.4) !important;
     color: rgb(var(--mdui-color-on-surface)) !important;
@@ -1378,8 +1330,7 @@ html.mdui-theme-dark .download-status-info,
 html.mdui-theme-dark .collapsible-header p,
 html.mdui-theme-dark #no-media-detected,
 html.mdui-theme-dark #selected-count,
-html.mdui-theme-dark #global-progress-text,
-html.mdui-theme-dark .about-card p {
+html.mdui-theme-dark #global-progress-text {
     color: rgba(255, 255, 255, 0.82) !important;
     text-shadow: 0 -1px 2px #000000, 0 1px 1px rgba(255, 255, 255, 0.35) !important;
 }
@@ -1418,8 +1369,7 @@ html.theme-pitch-black .setting-item {
     --mdui-color-background: 0, 0, 0 !important;
 }
 
-html.theme-pitch-black mdui-card,
-html.theme-pitch-black .media-card {
+html.theme-pitch-black mdui-card {
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 

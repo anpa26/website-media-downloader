@@ -95,7 +95,7 @@ async function downloadAndMuxYoutube(videoUrl, audioUrl, filename, downloadMetho
         const blob = new Blob([buffer], { type: 'video/mp4' });
         if (returnBlob) return blob;
         const finalFilename = filename.replace(/\.[^/.]+$/, '') + '.mp4';
-        await finalizeDownload(blob, finalFilename, downloadMethod, loadingBar, false, false);
+        await finalizeDownload(blob, finalFilename, downloadMethod, loadingBar);
     } catch (error) {
         if (error.message === 'Cancelled') {
             if (statusInfo) statusInfo.textContent = browser.i18n.getMessage('downloadCancelled') || 'Download cancelled';

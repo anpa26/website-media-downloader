@@ -44,22 +44,6 @@ async function resikiOwahanPodoSimpenan() {
     }
 }
 
-function terapnoVisibilitasCloud(nilaiSimpenan) {
-    const pilihLokasi = document.getElementById('cloud-save-location');
-    let lokasi = 'local';
-    if (pendingChanges['save-to-gdrive'] !== undefined) {
-        if (pendingChanges['save-to-gdrive'] === '1') lokasi = 'gdrive';
-    } else if (nilaiSimpenan['save-to-gdrive'] === '1') lokasi = 'gdrive';
-    if (pendingChanges['save-to-dropbox'] !== undefined) {
-        if (pendingChanges['save-to-dropbox'] === '1') lokasi = 'dropbox';
-    } else if (nilaiSimpenan['save-to-dropbox'] === '1') lokasi = 'dropbox';
-    if (pilihLokasi && pilihLokasi.value !== lokasi) pilihLokasi.value = lokasi;
-    const rincianGdrive = document.getElementById('gdrive-details-container');
-    const rincianDropbox = document.getElementById('dropbox-details-container');
-    if (rincianGdrive) rincianGdrive.style.display = lokasi === 'gdrive' ? 'flex' : 'none';
-    if (rincianDropbox) rincianDropbox.style.display = lokasi === 'dropbox' ? 'flex' : 'none';
-}
-
 function sinkronSaklarNotif(bgAktif) {
     const saklarNotif = document.getElementById('media-notification');
     if (!saklarNotif) return;
@@ -89,95 +73,10 @@ async function muatUlangNilaiSetelan() {
                 elemen.value = nilai;
             }
         }
-        terapnoVisibilitasCloud(nilaiSimpenan);
         terapnoConstraintSetelan();
         await resikiOwahanPodoSimpenan();
     } finally {
         lagiMuatUlangSetelan = false;
-    }
-}
-
-async function checkDropboxLogin() {
-    const dropboxBtn = document.getElementById('dropbox-login-btn');
-    const dropboxText = document.getElementById('dropbox-login-text');
-    const dropboxUserInfo = document.getElementById('dropbox-user-info');
-    const dropboxUserEmail = document.getElementById('dropbox-user-email');
-    const res = await browser.storage.local.get('dropbox_token');
-
-    const dropboxSaveContainer = document.getElementById('dropbox-save-container');
-    const dropboxStreamContainer = document.getElementById('dropbox-stream-container');
-
-    if (res.dropbox_token) {
-        if (dropboxSaveContainer) dropboxSaveContainer.style.display = 'flex';
-        if (dropboxStreamContainer) dropboxStreamContainer.style.display = 'flex';
-        dropboxText.textContent = browser.i18n.getMessage("dropboxLogoutButton") || "Logout";
-        if (dropboxBtn) dropboxBtn.variant = "outlined";
-
-        const userRes = await browser.storage.local.get('dropbox_user');
-        if (userRes.dropbox_user) {
-            dropboxUserInfo.style.display = 'block';
-            dropboxUserEmail.textContent = userRes.dropbox_user.email;
-        }
-    } else {
-        dropboxText.textContent = browser.i18n.getMessage("dropboxLoginButton") || "Login";
-        if (dropboxBtn) dropboxBtn.variant = "tonal";
-
-        const current = await browser.storage.local.get('save-to-dropbox');
-        const cloudAktif = current['save-to-dropbox'] === '1' || pendingChanges['save-to-dropbox'] === '1';
-        if (cloudAktif) {
-            if (dropboxSaveContainer) dropboxSaveContainer.style.display = 'flex';
-            if (dropboxStreamContainer) dropboxStreamContainer.style.display = 'flex';
-            if (dropboxUserInfo) {
-                dropboxUserInfo.style.display = 'block';
-                if (dropboxUserEmail) dropboxUserEmail.textContent = browser.i18n.getMessage('cloudLoginExpired') || 'Login kadaluarsa, monggo login maneh';
-            }
-        } else {
-            if (dropboxUserInfo) dropboxUserInfo.style.display = 'none';
-            if (dropboxSaveContainer) dropboxSaveContainer.style.display = 'none';
-            if (dropboxStreamContainer) dropboxStreamContainer.style.display = 'none';
-        }
-    }
-}
-
-async function checkGDriveLogin() {
-    const gdriveBtn = document.getElementById('gdrive-login-btn');
-    const gdriveText = document.getElementById('gdrive-login-text');
-    const gdriveUserInfo = document.getElementById('gdrive-user-info');
-    const gdriveUserEmail = document.getElementById('gdrive-user-email');
-    const res = await browser.storage.local.get('gdrive_token');
-
-    const gdriveSaveContainer = document.getElementById('gdrive-save-container');
-    const gdriveStreamContainer = document.getElementById('gdrive-stream-container');
-
-    if (res.gdrive_token) {
-        if (gdriveSaveContainer) gdriveSaveContainer.style.display = 'flex';
-        if (gdriveStreamContainer) gdriveStreamContainer.style.display = 'flex';
-        gdriveText.textContent = browser.i18n.getMessage("gdriveLogoutButton") || "Logout";
-        gdriveBtn.variant = "outlined";
-
-        const userRes = await browser.storage.local.get('gdrive_user');
-        if (userRes.gdrive_user) {
-            gdriveUserInfo.style.display = 'block';
-            gdriveUserEmail.textContent = userRes.gdrive_user.email;
-        }
-    } else {
-        gdriveText.textContent = browser.i18n.getMessage("gdriveLoginButton") || "Login";
-        gdriveBtn.variant = "tonal";
-
-        const current = await browser.storage.local.get('save-to-gdrive');
-        const cloudAktif = current['save-to-gdrive'] === '1' || pendingChanges['save-to-gdrive'] === '1';
-        if (cloudAktif) {
-            if (gdriveSaveContainer) gdriveSaveContainer.style.display = 'flex';
-            if (gdriveStreamContainer) gdriveStreamContainer.style.display = 'flex';
-            if (gdriveUserInfo) {
-                gdriveUserInfo.style.display = 'block';
-                if (gdriveUserEmail) gdriveUserEmail.textContent = browser.i18n.getMessage('cloudLoginExpired') || 'Login kadaluarsa, monggo login maneh';
-            }
-        } else {
-            if (gdriveUserInfo) gdriveUserInfo.style.display = 'none';
-            if (gdriveSaveContainer) gdriveSaveContainer.style.display = 'none';
-            if (gdriveStreamContainer) gdriveStreamContainer.style.display = 'none';
-        }
     }
 }
 
@@ -357,7 +256,6 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
             const speedBoost = document.getElementById('speed-boost');
             const speedBoostResume = document.getElementById('speed-boost-resume');
             const connections = document.getElementById('connections');
-            const gdriveStream = document.getElementById('gdrive-stream');
             const onlyFile = document.getElementById('only-file');
 
             if (setting === 'document-scan') {
@@ -411,43 +309,6 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
                 }
             }
 
-            if (setting === 'gdrive-stream' || setting === 'dropbox-stream') {
-                if (speedBoost) {
-                    if (element.checked) {
-                        speedBoost.checked = false;
-                        speedBoost.disabled = true;
-                        pendingChanges['speed-boost'] = '0';
-
-                        if (speedBoostResume) {
-                            speedBoostResume.checked = false;
-                            speedBoostResume.disabled = true;
-                            const item = speedBoostResume.closest('.setting-item');
-                            if (item) item.style.display = 'none';
-                            pendingChanges['speed-boost-resume'] = '0';
-                        }
-                        if (connections) {
-                            connections.disabled = true;
-                            const item = connections.closest('.setting-item');
-                            if (item) item.style.display = 'none';
-                        }
-
-                        if (typeof showApplyBar === 'function') showApplyBar();
-                    } else {
-                        speedBoost.disabled = false;
-                        if (speedBoostResume) {
-                            speedBoostResume.disabled = !speedBoost.checked;
-                            const item = speedBoostResume.closest('.setting-item');
-                            if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
-                        }
-                        if (connections) {
-                            connections.disabled = !speedBoost.checked;
-                            const item = connections.closest('.setting-item');
-                            if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
-                        }
-                    }
-                }
-            }
-
             if (setting === 'speed-boost') {
                 if (!element.checked) {
                     if (speedBoostResume) {
@@ -473,74 +334,6 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
                         const item = connections.closest('.setting-item');
                         if (item) item.style.display = 'flex';
                     }
-                }
-            }
-
-            if (setting === 'save-to-gdrive') {
-                if (!element.checked) {
-                    if (gdriveStream) {
-                        gdriveStream.checked = false;
-                        gdriveStream.disabled = true;
-                        pendingChanges['gdrive-stream'] = '0';
-
-                        const dbxStream = document.getElementById('dropbox-stream');
-                        if (speedBoost && (!dbxStream || !dbxStream.checked)) {
-                            speedBoost.disabled = false;
-                            if (speedBoostResume) {
-                                speedBoostResume.disabled = !speedBoost.checked;
-                                const item = speedBoostResume.closest('.setting-item');
-                                if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
-                                if (speedBoostResume.disabled) {
-                                    speedBoostResume.checked = false;
-                                    pendingChanges['speed-boost-resume'] = '0';
-                                }
-                            }
-                            if (connections) {
-                                connections.disabled = !speedBoost.checked;
-                                const item = connections.closest('.setting-item');
-                                if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
-                            }
-                        }
-                    }
-                } else {
-                    if (gdriveStream) gdriveStream.disabled = false;
-                }
-            }
-
-            if (setting === 'save-to-dropbox') {
-                if (!element.checked) {
-                    const dbxStream = document.getElementById('dropbox-stream');
-                    if (dbxStream) {
-                        dbxStream.checked = false;
-                        dbxStream.disabled = true;
-                        pendingChanges['dropbox-stream'] = '0';
-
-                        const gdriveStream = document.getElementById('gdrive-stream');
-                        const speedBoost = document.getElementById('speed-boost');
-                        const speedBoostResume = document.getElementById('speed-boost-resume');
-                        const connections = document.getElementById('connections');
-
-                        if (speedBoost && (!gdriveStream || !gdriveStream.checked)) {
-                            speedBoost.disabled = false;
-                            if (speedBoostResume) {
-                                speedBoostResume.disabled = !speedBoost.checked;
-                                const item = speedBoostResume.closest('.setting-item');
-                                if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
-                                if (speedBoostResume.disabled) {
-                                    speedBoostResume.checked = false;
-                                    pendingChanges['speed-boost-resume'] = '0';
-                                }
-                            }
-                            if (connections) {
-                                connections.disabled = !speedBoost.checked;
-                                const item = connections.closest('.setting-item');
-                                if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
-                            }
-                        }
-                    }
-                } else {
-                    const dbxStream = document.getElementById('dropbox-stream');
-                    if (dbxStream) dbxStream.disabled = false;
                 }
             }
 
@@ -578,11 +371,6 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
                         const item = limitCustom.closest('.setting-item');
                         if (item) item.style.display = 'none';
                     }
-                    const cleanView = document.getElementById('clean-view');
-                    if (cleanView && !cleanView.checked) {
-                        cleanView.checked = true;
-                        cleanView.dispatchEvent(new Event('change'));
-                    }
                     const mediaCache = document.getElementById('media-cache');
                     if (mediaCache) {
                         if (mediaCache.checked) {
@@ -612,14 +400,12 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
         };
         if (!wisDikabel) petaBatasan.set(setting, updateConstraints);
 
-        if (setting === 'auto-download-all-domains' || setting === 'gdrive-stream' || setting === 'speed-boost' || setting === 'background-download' || setting === 'save-to-gdrive' || setting === 'detect-download-links' || setting === 'optimize-low-end' || setting === 'embed-subtitles-mkv' || setting === 'audio-to-mp3' || setting === 'redirect-guard-hide-content') {
+        if (setting === 'auto-download-all-domains' || setting === 'speed-boost' || setting === 'background-download' || setting === 'detect-download-links' || setting === 'optimize-low-end' || setting === 'embed-subtitles-mkv' || setting === 'audio-to-mp3' || setting === 'redirect-guard-hide-content') {
             const checkInitial = () => {
                 const speedBoost = document.getElementById('speed-boost');
                 const speedBoostResume = document.getElementById('speed-boost-resume');
                 const connections = document.getElementById('connections');
-                const gdriveStream = document.getElementById('gdrive-stream');
                 const backgroundDownload = document.getElementById('background-download');
-                const cloudSaveLocation = document.getElementById('cloud-save-location');
                 const detectDownloadLinks = document.getElementById('detect-download-links');
                 const onlyFile = document.getElementById('only-file');
                 const optimizeLowEnd = document.getElementById('optimize-low-end');
@@ -635,45 +421,18 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
                     }
                 }
 
-                if (speedBoost && speedBoostResume && connections && gdriveStream && backgroundDownload && cloudSaveLocation && detectDownloadLinks && onlyFile) {
-                    const dropboxStream = document.getElementById('dropbox-stream');
-
-                    if (gdriveStream) {
-                        gdriveStream.disabled = cloudSaveLocation.value !== 'gdrive';
-                        if (gdriveStream.disabled) gdriveStream.checked = false;
+                if (speedBoost && speedBoostResume && connections && backgroundDownload && detectDownloadLinks && onlyFile) {
+                    speedBoost.disabled = false;
+                    if (speedBoostResume) {
+                        speedBoostResume.disabled = !speedBoost.checked;
+                        if (speedBoostResume.disabled) speedBoostResume.checked = false;
+                        const item = speedBoostResume.closest('.setting-item');
+                        if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
                     }
-                    if (dropboxStream) {
-                        dropboxStream.disabled = cloudSaveLocation.value !== 'dropbox';
-                        if (dropboxStream.disabled) dropboxStream.checked = false;
-                    }
-
-                    if ((gdriveStream && gdriveStream.checked) || (dropboxStream && dropboxStream.checked)) {
-                        speedBoost.checked = false;
-                        speedBoost.disabled = true;
-                        if (speedBoostResume) {
-                            speedBoostResume.checked = false;
-                            speedBoostResume.disabled = true;
-                            const item = speedBoostResume.closest('.setting-item');
-                            if (item) item.style.display = 'none';
-                        }
-                        if (connections) {
-                            connections.disabled = true;
-                            const item = connections.closest('.setting-item');
-                            if (item) item.style.display = 'none';
-                        }
-                    } else {
-                        speedBoost.disabled = false;
-                        if (speedBoostResume) {
-                            speedBoostResume.disabled = !speedBoost.checked;
-                            if (speedBoostResume.disabled) speedBoostResume.checked = false;
-                            const item = speedBoostResume.closest('.setting-item');
-                            if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
-                        }
-                        if (connections) {
-                            connections.disabled = !speedBoost.checked;
-                            const item = connections.closest('.setting-item');
-                            if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
-                        }
+                    if (connections) {
+                        connections.disabled = !speedBoost.checked;
+                        const item = connections.closest('.setting-item');
+                        if (item) item.style.display = speedBoost.checked ? 'flex' : 'none';
                     }
 
                     if (onlyFile && detectDownloadLinks) {
@@ -718,24 +477,6 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
 
             if (setting === 'background-download') {
                 sinkronSaklarNotif(element.checked);
-            }
-
-            if (setting === 'gdrive-stream' && element.checked) {
-                const downloadMethod = document.getElementById('download-method');
-                if (downloadMethod && downloadMethod.value === 'browser') {
-                    if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                        tampilnoNotif((browser.i18n.getMessage("streamUploadMethodWarning") || "Note: Stream Upload works best with 'Fetch' download method."));
-                    }
-                }
-            }
-
-            if ((setting === 'save-to-dropbox' || setting === 'dropbox-stream') && element.checked) {
-                checkDropboxLogin();
-            }
-
-            if ((setting === 'save-to-gdrive' || setting === 'gdrive-stream') && element.checked) {
-                checkGDriveLogin();
-checkDropboxLogin();
             }
         };
         if (!wisDikabel) element.addEventListener('change', handleChange);
@@ -900,7 +641,6 @@ async function initializeSettings(akar, kanggoSeksi) {
         kabelnoKunciSetelan(setting, value, akar, kanggoSeksi);
     }
 
-    terapnoVisibilitasCloud(storedSettings);
     terapnoConstraintSetelan();
 
     if (Object.keys(defaultSettings).length) {
@@ -982,288 +722,6 @@ async function initializeSettings(akar, kanggoSeksi) {
         }
     }
 
-    const gdriveBtn = document.getElementById('gdrive-login-btn');
-    const gdriveText = document.getElementById('gdrive-login-text');
-    const gdriveUserInfo = document.getElementById('gdrive-user-info');
-    const gdriveUserEmail = document.getElementById('gdrive-user-email');
-
-    const dropboxBtn = document.getElementById('dropbox-login-btn');
-    const dropboxText = document.getElementById('dropbox-login-text');
-    const dropboxUserInfo = document.getElementById('dropbox-user-info');
-    const dropboxUserEmail = document.getElementById('dropbox-user-email');
-
-    if (gdriveBtn) {
-        gdriveBtn.onclick = async () => {
-            const res = await browser.storage.local.get('gdrive_token');
-            if (res.gdrive_token) {
-                await browser.storage.local.remove(['gdrive_token', 'gdrive_user']);
-                pendingChanges['save-to-gdrive'] = '0';
-                await browser.storage.local.set({ 'save-to-gdrive': '0' });
-                const pilihLokasiCloud = document.getElementById('cloud-save-location');
-                if (pilihLokasiCloud && pilihLokasiCloud.value === 'gdrive') {
-                    pilihLokasiCloud.value = 'local';
-                    pilihLokasiCloud.dispatchEvent(new Event('change'));
-                }
-                await checkGDriveLogin();
-                if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                    tampilnoNotif("Logged out from Google Drive");
-                }
-            } else {
-                let isPopup = window.location.pathname.endsWith('popup.html') && !window.location.search.includes('options=true');
-
-                try {
-                    const clientId = "1042907477337-c8h27qniercjia05jqqafgvjao514n28.apps.googleusercontent.com";
-                    const finalRedirectUri = getRedirectURL();
-                    const scope = encodeURIComponent("https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email");
-                    const authUrl = `https://accounts.google.com/o/oauth2/auth?client_id=${clientId}&response_type=token&redirect_uri=${encodeURIComponent(finalRedirectUri)}&scope=${scope}&prompt=select_account`;
-
-                    const normalizedRedirectUri = finalRedirectUri.endsWith('/') ? finalRedirectUri.slice(0, -1) : finalRedirectUri;
-
-                    if (isPopup) {
-                        await browser.tabs.create({ url: 'pages/popup.html?options=true&startGDrive=true' });
-                        window.close();
-                        return;
-                    }
-
-                    let token = await new Promise((resolve, reject) => {
-                        let isResolved = false;
-                        let authTabId = null;
-
-                        const updatedListener = async (tabId, changeInfo, tab) => {
-                            const urlString = changeInfo.url || tab.url;
-                            if (urlString && urlString.includes(normalizedRedirectUri) && urlString.includes('access_token=')) {
-                                const url = new URL(urlString);
-                                const hashParams = new URLSearchParams(url.hash.substring(1));
-                                const accessToken = hashParams.get('access_token') || url.searchParams.get('access_token');
-
-                                if (accessToken && !isResolved) {
-                                    isResolved = true;
-                                    browser.tabs.remove(tabId).catch(() => {});
-                                    cleanup();
-                                    resolve(accessToken);
-                                }
-                            }
-                        };
-
-                        const removedListener = (tabId) => {
-                            if (authTabId && tabId === authTabId && !isResolved) {
-                                isResolved = true;
-                                cleanup();
-                                reject(new Error("Login tab closed by user"));
-                            }
-                        };
-
-                        const cleanup = () => {
-                            browser.tabs.onUpdated.removeListener(updatedListener);
-                            browser.tabs.onRemoved.removeListener(removedListener);
-                        };
-
-                        browser.tabs.onUpdated.addListener(updatedListener);
-                        browser.tabs.onRemoved.addListener(removedListener);
-
-                        if (typeof browser !== 'undefined' && browser.identity && typeof browser.identity.launchWebAuthFlow === 'function') {
-                            browser.identity.launchWebAuthFlow({
-                                url: authUrl,
-                                interactive: true
-                            }).then(redirectUrl => {
-                                if (redirectUrl && !isResolved) {
-                                    const url = new URL(redirectUrl);
-                                    const hashParams = new URLSearchParams(url.hash.substring(1));
-                                    const accessToken = hashParams.get('access_token') || url.searchParams.get('access_token');
-                                    if (accessToken) {
-                                        isResolved = true;
-                                        cleanup();
-                                        resolve(accessToken);
-                                    }
-                                }
-                            }).catch(e => {
-                                console.log("launchWebAuthFlow error:", e);
-                            });
-                        } else {
-                            browser.tabs.create({ url: authUrl }).then(tab => {
-                                authTabId = tab.id;
-                            }).catch(e => {
-                                console.log("browser.tabs.create error:", e);
-                                if (!isResolved) {
-                                    isResolved = true;
-                                    cleanup();
-                                    reject(e);
-                                }
-                            });
-                        }
-                    });
-
-                    if (token) {
-                        await browser.storage.local.set({ gdrive_token: token });
-
-                        const userResponse = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
-                            headers: { 'Authorization': `Bearer ${token}` }
-                        });
-                        const userData = await userResponse.json();
-                        await browser.storage.local.set({ gdrive_user: userData });
-
-                        checkGDriveLogin();
-
-                        if (window.location.pathname.endsWith('popup.html') && !window.location.search.includes('options=true')) {
-                            await browser.tabs.create({ url: 'pages/popup.html?options=true' });
-                            window.close();
-                        }
-
-                        if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                            tampilnoNotif("Successfully logged in to Google Drive");
-                        }
-                    }
-
-                } catch (error) {
-                    console.error("GDrive Login Error:", error);
-                    if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                        tampilnoNotif("Login failed: " + error.message);
-                    }
-                }
-            }
-        };
-        await checkGDriveLogin();
-    }
-
-    if (dropboxBtn) {
-        dropboxBtn.onclick = async () => {
-            const res = await browser.storage.local.get('dropbox_token');
-            if (res.dropbox_token) {
-                await browser.storage.local.remove(['dropbox_token', 'dropbox_user']);
-                pendingChanges['save-to-dropbox'] = '0';
-                await browser.storage.local.set({ 'save-to-dropbox': '0' });
-                const pilihLokasiCloud = document.getElementById('cloud-save-location');
-                if (pilihLokasiCloud && pilihLokasiCloud.value === 'dropbox') {
-                    pilihLokasiCloud.value = 'local';
-                    pilihLokasiCloud.dispatchEvent(new Event('change'));
-                }
-                await checkDropboxLogin();
-                if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                    tampilnoNotif("Logged out from Dropbox");
-                }
-            } else {
-                let isPopup = window.location.pathname.endsWith('popup.html') && !window.location.search.includes('options=true');
-
-                try {
-                    const clientId = "gipboqpkook5oaj";
-                    let finalRedirectUri;
-                    if (typeof browser !== 'undefined' && browser.identity && typeof browser.identity.getRedirectURL === 'function') {
-                        finalRedirectUri = browser.identity.getRedirectURL();
-                    } else {
-                        const id = browser.runtime.id;
-                        if (id && id.includes('@')) {
-                            finalRedirectUri = "https://" + encodeURIComponent(id) + ".extensions.allizom.org/";
-                        } else {
-                            finalRedirectUri = "https://924f7c81-8b1e-4b6e-9e7c-8e4a9e1d2c3f.extensions.allizom.org/";
-                        }
-                    }
-
-                    const authUrl = "https://www.dropbox.com/oauth2/authorize?client_id=" + clientId + "&response_type=token&redirect_uri=" + encodeURIComponent(finalRedirectUri);
-                    const normalizedRedirectUri = finalRedirectUri.endsWith('/') ? finalRedirectUri.slice(0, -1) : finalRedirectUri;
-
-                    if (isPopup) {
-                        await browser.tabs.create({ url: 'pages/popup.html?options=true&startDropbox=true' });
-                        window.close();
-                        return;
-                    }
-
-                    let token = await new Promise((resolve, reject) => {
-                        let isResolved = false;
-                        let authTabId = null;
-
-                        const updatedListener = async (tabId, changeInfo, tab) => {
-                            const urlString = changeInfo.url || tab.url;
-                            if (urlString && urlString.includes(normalizedRedirectUri) && urlString.includes('access_token=')) {
-                                const url = new URL(urlString);
-                                const hashParams = new URLSearchParams(url.hash.substring(1));
-                                const accessToken = hashParams.get('access_token') || url.searchParams.get('access_token');
-
-                                if (accessToken && !isResolved) {
-                                    isResolved = true;
-                                    browser.tabs.remove(tabId).catch(() => {});
-                                    cleanup();
-                                    resolve(accessToken);
-                                }
-                            }
-                        };
-
-                        const removedListener = (tabId) => {
-                            if (authTabId && tabId === authTabId && !isResolved) {
-                                isResolved = true;
-                                cleanup();
-                                reject(new Error("Login tab closed by user"));
-                            }
-                        };
-
-                        const cleanup = () => {
-                            browser.tabs.onUpdated.removeListener(updatedListener);
-                            browser.tabs.onRemoved.removeListener(removedListener);
-                        };
-
-                        browser.tabs.onUpdated.addListener(updatedListener);
-                        browser.tabs.onRemoved.addListener(removedListener);
-
-                        if (typeof browser !== 'undefined' && browser.identity && typeof browser.identity.launchWebAuthFlow === 'function') {
-                            browser.identity.launchWebAuthFlow({
-                                url: authUrl,
-                                interactive: true
-                            }).then(redirectUrl => {
-                                if (redirectUrl && !isResolved) {
-                                    const url = new URL(redirectUrl);
-                                    const hashParams = new URLSearchParams(url.hash.substring(1));
-                                    const accessToken = hashParams.get('access_token') || url.searchParams.get('access_token');
-                                    if (accessToken) {
-                                        isResolved = true;
-                                        cleanup();
-                                        resolve(accessToken);
-                                    }
-                                }
-                            }).catch(e => {
-                                console.log("launchWebAuthFlow error:", e);
-                            });
-                        } else {
-                            browser.tabs.create({ url: authUrl }).then(tab => {
-                                authTabId = tab.id;
-                            }).catch(e => {
-                                console.log("browser.tabs.create error:", e);
-                                if (!isResolved) {
-                                    isResolved = true;
-                                    cleanup();
-                                    reject(e);
-                                }
-                            });
-                        }
-                    });
-
-                    if (token) {
-                        await browser.storage.local.set({ dropbox_token: token });
-
-                        const userResponse = await fetch('https://api.dropboxapi.com/2/users/get_current_account', {
-                            method: 'POST',
-                            headers: { 'Authorization': "Bearer " + token }
-                        });
-                        if (userResponse.ok) {
-                            const userData = await userResponse.json();
-                            await browser.storage.local.set({ dropbox_user: { email: userData.email, name: userData.name.display_name } });
-                        }
-
-                        checkDropboxLogin();
-
-                        if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                            tampilnoNotif("Successfully logged in to Dropbox!");
-                        }
-                    }
-                } catch (e) {
-                    console.error("Dropbox Login Error", e);
-                    if (typeof mdui !== 'undefined' && mdui.snackbar) {
-                        tampilnoNotif("Login failed: " + e.message);
-                    }
-                }
-            }
-        };
-        await checkDropboxLogin();
-    }
-
     if (!kanggoSeksi) {
         const layoutVal = await bacaTataLetakTersimpen();
         if (layoutVal !== window.tataLetakSetelanAktif) applySettingsLayout(layoutVal);
@@ -1316,6 +774,5 @@ async function initializeSettings(akar, kanggoSeksi) {
 
 window.siapnoSeksi = async function siapnoSeksi(grup) {
     await initializeSettings(grup, true);
-    if (typeof window.siapnoPilihCloud === 'function') await window.siapnoPilihCloud();
     if (typeof window.siapnoSetupSeksi === 'function') window.siapnoSetupSeksi();
 };

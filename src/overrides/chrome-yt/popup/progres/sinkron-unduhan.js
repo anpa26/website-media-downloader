@@ -240,7 +240,6 @@ async function syncActiveDownloadsUI(activeDownloadsPassed = null) {
       : (downloadData.total > 0 ? (downloadData.loaded / downloadData.total) * 100 : null);
     let statusText = downloadData.statusText || downloadData.status || 'Downloading...';
     if (statusText === 'downloading') statusText = browser.i18n.getMessage("downloadingTitle") || 'Downloading...';
-    else if (statusText === 'uploading') statusText = browser.i18n.getMessage("uploadingToGDriveShort") || 'Uploading to Cloud...';
     if (/^Downloading/i.test(statusText) && downloadData.total > 0) {
       statusText += ` ${(downloadData.loaded / 1048576).toFixed(1)} MB / ${(downloadData.total / 1048576).toFixed(1)} MB`;
     } else if (/^Downloading/i.test(statusText) && downloadData.loaded > 0) {

@@ -17,78 +17,6 @@
 */
 
 
-async function siapnoVisibilitasCloud() {
-    const pilihLokasi = document.getElementById('cloud-save-location');
-    const rincianGdrive = document.getElementById('gdrive-details-container');
-    const rincianDropbox = document.getElementById('dropbox-details-container');
-    const res = await browser.storage.local.get(['save-to-gdrive', 'save-to-dropbox']);
-    let gdriveVal = pendingChanges['save-to-gdrive'] !== undefined ? pendingChanges['save-to-gdrive'] : res['save-to-gdrive'];
-    let dropboxVal = pendingChanges['save-to-dropbox'] !== undefined ? pendingChanges['save-to-dropbox'] : res['save-to-dropbox'];
-
-    let val = 'local';
-    if (gdriveVal === '1') val = 'gdrive';
-    if (dropboxVal === '1') val = 'dropbox';
-
-    if (pilihLokasi) {
-        if (pilihLokasi.value !== val) {
-            pilihLokasi.value = val;
-        }
-    }
-
-    const gdriveStream = document.getElementById('gdrive-stream');
-    const dropboxStream = document.getElementById('dropbox-stream');
-
-    if (gdriveStream) {
-        gdriveStream.disabled = val !== 'gdrive';
-        if (gdriveStream.disabled && gdriveStream.checked) {
-            gdriveStream.checked = false;
-            gdriveStream.dispatchEvent(new Event('change'));
-        }
-    }
-    if (dropboxStream) {
-        dropboxStream.disabled = val !== 'dropbox';
-        if (dropboxStream.disabled && dropboxStream.checked) {
-            dropboxStream.checked = false;
-            dropboxStream.dispatchEvent(new Event('change'));
-        }
-    }
-
-    if (val === 'gdrive') {
-        if (rincianGdrive) rincianGdrive.style.display = 'flex';
-        if (rincianDropbox) rincianDropbox.style.display = 'none';
-    } else if (val === 'dropbox') {
-        if (rincianGdrive) rincianGdrive.style.display = 'none';
-        if (rincianDropbox) rincianDropbox.style.display = 'flex';
-    } else {
-        if (rincianGdrive) rincianGdrive.style.display = 'none';
-        if (rincianDropbox) rincianDropbox.style.display = 'none';
-    }
-}
-
-window.siapnoPilihCloud = async function siapnoPilihCloud() {
-    const pilihLokasi = document.getElementById('cloud-save-location');
-    if (!pilihLokasi) return;
-    if (!pilihLokasi.dataset.pilihCloudSiap) {
-        pilihLokasi.dataset.pilihCloudSiap = '1';
-        pilihLokasi.addEventListener('change', async (e) => {
-            const val = e.target.value;
-            if (val === 'local') {
-                pendingChanges['save-to-gdrive'] = '0';
-                pendingChanges['save-to-dropbox'] = '0';
-            } else if (val === 'gdrive') {
-                pendingChanges['save-to-gdrive'] = '1';
-                pendingChanges['save-to-dropbox'] = '0';
-            } else if (val === 'dropbox') {
-                pendingChanges['save-to-gdrive'] = '0';
-                pendingChanges['save-to-dropbox'] = '1';
-            }
-            if (typeof showApplyBar === 'function') showApplyBar();
-            siapnoVisibilitasCloud();
-        });
-    }
-    await siapnoVisibilitasCloud();
-};
-
 window.siapnoSetupSeksi = function siapnoSetupSeksi() {
     // LIGHT_EXCLUDE_SPEED_TEST_START
     setupSpeedTest();
@@ -107,8 +35,6 @@ window.__initSettingsPageAsli = function initializeSettingsPage() {
   settingsPageInitPromise = (async () => {
     await initTheme();
 
-    await siapnoPilihCloud();
-
     const WAKTU_TUNGGU_MDUI = 5000;
     await Promise.race([
         Promise.allSettled([
@@ -121,22 +47,6 @@ window.__initSettingsPageAsli = function initializeSettingsPage() {
     await initializeSettings();
     setupConfirmationBar();
     siapnoSetupSeksi();
-
-    if (window.location.search.includes('startDropbox=true')) {
-        const res = await browser.storage.local.get('dropbox_token');
-        if (!res.dropbox_token) {
-            const dropboxBtn = document.getElementById('dropbox-login-btn');
-            if (dropboxBtn) dropboxBtn.click();
-        }
-    }
-
-    if (window.location.search.includes('startGDrive=true')) {
-        const res = await browser.storage.local.get('gdrive_token');
-        if (!res.gdrive_token) {
-            const gdriveBtn = document.getElementById('gdrive-login-btn');
-            if (gdriveBtn) gdriveBtn.click();
-        }
-    }
   })();
   settingsPageInitPromise = settingsPageInitPromise.catch((galat) => {
     settingsPageInitPromise = null;

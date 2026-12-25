@@ -246,10 +246,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         browser.storage.session.get(url, (result) => {
             const requests = result[url] || [];
             const request = requests.length > 0 ? requests[requests.length - 1] : null;
-            browser.storage.local.get(['download-method', 'filename-template', 'gdrive-stream', 'save-to-gdrive', 'gdrive_token', 'save-to-dropbox', 'dropbox-stream', 'dropbox_token', 'stream-download'], async (res) => {
+            browser.storage.local.get(['download-method', 'filename-template', 'stream-download'], async (res) => {
                 let method = res['download-method'] || 'browser';
-                const isGdriveStream = res['save-to-gdrive'] === '1' && res['gdrive-stream'] === '1' && res['gdrive_token'];
-                if (isGdriveStream) method = 'fetch';
 
                 const template = (res['filename-template'] && res['filename-template'] !== '0') ? res['filename-template'] : '';
                 const originalName = await getAutomaticFilename(url, tabId, request || {});
@@ -961,20 +959,6 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return;
     }
 
-    if (message.action === 'startDownloadAll') {
-        const downloadId = 'zip_' + Date.now();
-        try {
-            muatZipLatar();
-        } catch (error) {
-            console.error('Gagal muat modul ZIP latar:', error);
-            sendResponse({ success: false, downloadId, error: error.message });
-            return;
-        }
-        handleDownloadAllAsZip(message.items, downloadId);
-        sendResponse({ downloadId });
-        return;
-    }
-
     if (message.action === 'cancelDownload') {
         let targetId = null;
         if (message.id && activeDownloads.has(message.id)) {
@@ -1010,9 +994,6 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                     item.abortController.abort();
                 }
 
-                if (item.cloudController) {
-                    item.cloudController.cancel();
-                }
 
                 activeDownloads.delete(targetId);
                 removeDownloadState(targetId);
@@ -1049,24 +1030,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                 updateActiveDownloadsBadge().catch(() => {});
                 item.abortController.abort();
             }
-            if (item.cloudController) {
-                item.isPaused = true;
-                updateActiveDownloadsBadge().catch(() => {});
-                item.cloudController.pause();
-                
-
-                browser.runtime.sendMessage({
-                    action: item.isZip ? 'zipProgress' : 'downloadProgress',
-                    id: id,
-                    loaded: parseInt(item.loaded) || 0,
-                    total: parseInt(item.total) || 0,
-                    status: 'uploading',
-                    isPaused: true,
-                    percent: item.percent
-                }).catch(() => {});
-            }
-
-            saveDownloadState(id, item).catch(() => {});
+                        saveDownloadState(id, item).catch(() => {});
 
             browser.runtime.sendMessage({
                 action: 'downloadPaused',
@@ -1104,20 +1068,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
             updateActiveDownloadsBadge().catch(() => {});
 
             item.isManualResume = true;
-            if (item.cloudController) {
-                item.cloudController.resume();
-                browser.runtime.sendMessage({
-                    action: item.isZip ? 'zipProgress' : 'downloadProgress',
-                    id: id,
-                    loaded: parseInt(item.loaded) || 0,
-                    total: parseInt(item.total) || 0,
-                    status: 'uploading',
-                    isPaused: false,
-                    percent: item.percent
-                }).catch(() => {});
-            } else {
-                handleFetchDownload(item.url, item.filename, item.originalRequest, id, true, true, item.loaded, item.mediaType);
-            }
+            handleFetchDownload(item.url, item.filename, item.originalRequest, id, true, true, item.loaded, item.mediaType);
         }
         return;
     }
@@ -1165,7 +1116,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                 }
             }
 
-            if (message.cloud || message.background) {
+            if (message.background) {
                 cleanupDownload(id);
             }
         }

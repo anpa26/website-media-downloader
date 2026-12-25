@@ -120,33 +120,9 @@
     "message": "Enter your desired media limit. Set this to 0 if you want to show everything.",
     "description": "Explanation for custom media limit"
   },
-  "errorTitle1": {
-    "message": "Something went wrong!",
-    "description": "The 1st title of the error popup, randomly selects one of the titles when there is an error."
-  },
-  "errorTitle2": {
-    "message": "Oops!",
-    "description": "The 2nd title of the error popup."
-  },
-  "errorTitle3": {
-    "message": "Uh oh!",
-    "description": "The 3rd title of the error popup."
-  },
   "errorTitle4": {
     "message": "Error!",
     "description": "The 4th title of the error popup."
-  },
-  "errorTitle5": {
-    "message": "Whoops, it broke!",
-    "description": "The 5th title of the error popup."
-  },
-  "errorTitle6": {
-    "message": "Oh no!",
-    "description": "The 6th title of the error popup."
-  },
-  "offlineError": {
-    "message": "Download likely failed because you are offline. Please check your internet connection and try again.",
-    "description": "The error message shown when the user tries to download media while offline."
   },
   "reportIssue": {
     "message": "Report Issue",
@@ -155,32 +131,6 @@
   "okButton": {
     "message": "OK",
     "description": "The text of the OK button on the error popup."
-  },
-  "requestText": {
-    "message": "$METHOD$ request from $SOURCE$ at $TIME$",
-    "description": "The text that indicates the type of request made to load the media.",
-    "placeholders": {
-      "METHOD": {
-        "content": "$1",
-        "example": "GET"
-      },
-      "SOURCE": {
-        "content": "$2",
-        "example": "https://example.com/video.mp4"
-      },
-      "TIME": {
-        "content": "$3",
-        "example": "12:34"
-      }
-    }
-  },
-  "requestMethodUnknown": {
-    "message": "unknown",
-    "description": "The text shown when the request method is not recognized."
-  },
-  "requestSourceUnknown": {
-    "message": "unknown source",
-    "description": "The text shown when the source of the request is not recognized."
   },
   "sizeText": {
     "message": "Size",
@@ -193,10 +143,6 @@
   "copyURLSuccess": {
     "message": "URL successfully copied",
     "description": "The message when the URL is successfully copied to the clipboard."
-  },
-  "URLCopyError": {
-    "message": "Failed to copy URL to clipboard",
-    "description": "The error message when the copy URL operation fails."
   },
   "previewMedia": {
     "message": "Preview",
@@ -214,31 +160,9 @@
     "message": "That's all we could find! If you don't see the media you're looking for, try playing the media and then refresh the list. If it still doesn't show up, change the media detection method in the settings. For more help, click the help button in the bottom left corner.",
     "description": "The text shown at the end of the media list in the popup."
   },
-  "endOfMediaListLink": {
-    "message": "Media not found? Submit here!",
-    "description": "The text of the link at the end of the media list to submit media that wasn't detected."
-  },
-  "listLoadError": {
-    "message": "Error while fetching media requests. Here's the problem: $ERROR$",
-    "description": "The error message when the media list fails to load.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "noMediaDetected": {
     "message": "No media detected on this page. To detect media, please play a video or audio first, and then refresh this list. If it still doesn't appear, try changing the detection method in settings.",
     "description": "The message shown when no media is detected on the current page."
-  },
-  "listClearError": {
-    "message": "Error while clearing media list. Here's the problem: $ERROR$",
-    "description": "The error message when the media list fails to be cleared.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
   },
   "unknownSize": {
     "message": "Unknown Size",
@@ -297,18 +221,6 @@
     "message": "Display Settings",
     "description": "The title of the display settings section in the settings tab."
   },
-  "detectionMethodTitle": {
-    "message": "Detection method",
-    "description": "The title of the detection method section in the settings tab."
-  },
-  "needToRefreshListWarning": {
-    "message": "Need to refresh the list after changing this!",
-    "description": "The warning under the detection method title."
-  },
-  "detectionDisabledExplain": {
-    "message": "If both options are unchecked, the app will show all website data, including files that are not media.",
-    "description": "The explanation when detection is disabled."
-  },
   "urlDetectionExplain": {
     "message": "Detects media from the URL link. This is very fast, but may miss media on websites that hide their links.",
     "description": "The explanation of the URL-based detection method."
@@ -359,17 +271,9 @@
   "downloadCompleteTitle": {
     "message": "Download completed"
   },
-  "browserDownloadExplain": {
-    "message": "Downloads files using your browser's built in system. It is fast and can resume if disconnected, but may not work on all sites.",
-    "description": "The explanation of the browser download method."
-  },
   "browserDownloadCheckbox": {
     "message": "Browser built-in download",
     "description": "The label of the checkbox to enable the browser download method."
-  },
-  "fetchDownloadExplain": {
-    "message": "Downloads files using the internal application system. This is very stable and works on almost all sites, though it might be slightly slower.",
-    "description": "The explanation of the fetch download method."
   },
   "fetchDownloadCheckbox": {
     "message": "Fetch API",
@@ -383,14 +287,6 @@
     "message": "Saves media data temporarily so your downloads can start faster without overloading the website server.",
     "description": "The explanation of the media cache option."
   },
-  "mediaCacheExplainPrivate": {
-    "message": "This feature is not used because you are in private browsing mode.",
-    "description": "The explanation of why the media cache is disabled in private mode."
-  },
-  "mediaCacheCheckbox": {
-    "message": "Enable media cache",
-    "description": "The label of the checkbox to enable media cache."
-  },
   "hideSegmentsTitle": {
     "message": "Hide stream segments",
     "description": "The title of the hide stream segments section in the settings tab."
@@ -398,10 +294,6 @@
   "hideSegmentsExplain": {
     "message": "Live streams are often split into many tiny parts. This option hides those small parts and only shows the main stream file.",
     "description": "The explanation of the hide stream segments option."
-  },
-  "hideSegmentsCheckbox": {
-    "message": "Hide stream segments in the media list",
-    "description": "The label of the checkbox to hide stream segments."
   },
   "disableDeduplicationTitle": {
     "message": "Do not deduplicate detected list",
@@ -549,17 +441,9 @@
     "message": "Stream download preference",
     "description": "The title of the stream download preference section in the settings tab."
   },
-  "streamFileDownloadExplain": {
-    "message": "Downloads the raw live stream file. You will need a special video player like VLC to watch it.",
-    "description": "The explanation of the stream manifest download method."
-  },
   "streamFileDownloadCheckbox": {
     "message": "Download stream manifest",
     "description": "The label of the checkbox to enable the stream manifest download method."
-  },
-  "offlineDownloadExplain": {
-    "message": "Combines the live stream into a single complete video file so you can watch it later without an internet connection.",
-    "description": "The explanation of the offline video file download method."
   },
   "offlineDownloadChecbox": {
     "message": "Convert to offline video file",
@@ -569,25 +453,13 @@
     "message": "Stream quality preference",
     "description": "The title of the stream quality preference section in the settings tab."
   },
-  "askStreamQualityExplain": {
-    "message": "The app will always ask you to select your preferred video quality.",
-    "description": "The explanation of the 'Always ask' quality preference."
-  },
   "askStreamQualityCheckbox": {
     "message": "Always ask me",
     "description": "The label of the radio button to enable the 'Always ask' stream quality preference."
   },
-  "highestStreamQualityExplain": {
-    "message": "The app will automatically select and download the highest and clearest video quality.",
-    "description": "The explanation of the 'Always highest' quality preference."
-  },
   "highestStreamQualityCheckbox": {
     "message": "Highest quality",
     "description": "The label of the radio button to enable the 'Always highest' stream quality preference."
-  },
-  "lowestStreamQualityExplain": {
-    "message": "The app will automatically select and download the lowest video quality to save data.",
-    "description": "The explanation of the 'Always lowest' quality preference."
   },
   "lowestStreamQualityCheckbox": {
     "message": "Lowest quality",
@@ -639,74 +511,6 @@
     "message": "Interface color",
     "description": "The title of the interface color section in the settings tab."
   },
-  "creditsTitle": {
-    "message": "Credits",
-    "description": "The title of the credits section in the settings tab."
-  },
-  "creditsDescription1": {
-    "message": "Website Media Downloader is an ",
-    "description": "The first part of the credits description."
-  },
-  "creditsDescription2": {
-    "message": "open-source project",
-    "description": "The second part of the credits description."
-  },
-  "creditsDescription3": {
-    "message": " created by ",
-    "description": "The third part of the credits description."
-  },
-  "creditsDescription4": {
-    "message": "maintained and developed by anpa26",
-    "description": "The fourth part of the credits description."
-  },
-  "creditsDescription5": {
-    "message": ".",
-    "description": "The fifth part of the credits description."
-  },
-  "rateButton": {
-    "message": "Rate",
-    "description": "The label of the button to rate the extension."
-  },
-  "shareButton": {
-    "message": "Share",
-    "description": "The label of the button to share the extension."
-  },
-  "donateButton": {
-    "message": "Donate",
-    "description": "The label of the button to donate."
-  },
-  "mobileIncompatibleWarning": {
-    "message": "Incompatible with some mobile browsers.",
-    "description": "The mobile incompatibility warning."
-  },
-  "permissionRequestTitle": {
-    "message": "Permission Required",
-    "description": "The title of the permission request popup."
-  },
-  "permissionRequestDescription": {
-    "message": "The extension needs permission to access all URLs in order to function properly.",
-    "description": "The description of the permission request popup."
-  },
-  "grantPermissionButton": {
-    "message": "Grant Permission",
-    "description": "The label of the grant permission button."
-  },
-  "denyPermissionButton": {
-    "message": "Don't remind me",
-    "description": "The label of the deny permission button."
-  },
-  "permissionGrantedMessage": {
-    "message": "Permission successfully granted.",
-    "description": "The message when permission is granted."
-  },
-  "permissionDeniedMessage": {
-    "message": "Permission denied.",
-    "description": "The message when permission is denied."
-  },
-  "permissionGrantFailedMessage": {
-    "message": "Failed to grant permission.",
-    "description": "The message when permission grant fails."
-  },
   "mpdDownloadCompleteTitle": {
     "message": "MPD Download Complete",
     "description": "The title of the MPD download complete notification."
@@ -755,34 +559,6 @@
     "message": "Stream quality",
     "description": "The label of the stream quality selection."
   },
-  "mediaPreviewSnackbar": {
-    "message": "Media preview doesn't work on all sites.",
-    "description": "The media preview snackbar."
-  },
-  "mediaPreviewDontRemindMe": {
-    "message": "Don't remind me",
-    "description": "The action of the media preview snackbar."
-  },
-  "helpTooltip": {
-    "message": "Open help",
-    "description": "The help tooltip."
-  },
-  "diagnosticDataPermissionDenied": {
-    "message": "Diagnostic data sharing permission denied.",
-    "description": "The message when diagnostic permission is denied."
-  },
-  "diagnosticDataSent": {
-    "message": "Diagnostic data sent successfully. Thank you!",
-    "description": "The message when diagnostic data is sent."
-  },
-  "diagnosticDataSendError": {
-    "message": "An error occurred while sending diagnostic data.",
-    "description": "The error message when sending diagnostic data fails."
-  },
-  "noRequestFoundError": {
-    "message": "Could not find request info in history.",
-    "description": "The error message when a request is not found."
-  },
   "drmWarningTitle": {
     "message": "DRM Detected",
     "description": "The DRM warning title."
@@ -798,54 +574,6 @@
   "drmWarningCancelButton": {
     "message": "Cancel",
     "description": "The DRM cancel button."
-  },
-  "ratingBannerText": {
-    "message": "If you like this add-on, please give it a rating. Thank you!",
-    "description": "The rating banner text."
-  },
-  "ratingBannerRateButton": {
-    "message": "Rate now",
-    "description": "The rate now button of the rating banner."
-  },
-  "ratingBannerDismissButton": {
-    "message": "Dismiss",
-    "description": "The dismiss button of the rating banner."
-  },
-  "ratingBannerDontShowAgainButton": {
-    "message": "Don't show again",
-    "description": "The don't show again button of the rating banner."
-  },
-  "ratingBannerRemindMeLaterButton": {
-    "message": "Remind me in a week",
-    "description": "The remind later button of the rating banner."
-  },
-  "youtubeDialogAskTitle": {
-    "message": "Are you trying to download from YouTube?",
-    "description": "The YouTube dialog title."
-  },
-  "youtubeDialogAskMessage": {
-    "message": "Downloading from YouTube is not directly supported in this extension.",
-    "description": "The YouTube dialog message."
-  },
-  "youtubeDialogAskOkButton": {
-    "message": "Yes",
-    "description": "The yes button of the YouTube dialog."
-  },
-  "youtubeDialogDownloaderPCTitle": {
-    "message": "Try with yt-dlp",
-    "description": "The yt-dlp guide title."
-  },
-  "youtubeDialogDownloaderPCMessage": {
-    "message": "You can use yt-dlp to download YouTube videos on PC.",
-    "description": "The yt-dlp guide message."
-  },
-  "youtubeDialogDownloaderAndroidTitle": {
-    "message": "Try with Seal",
-    "description": "The Seal Android guide title."
-  },
-  "youtubeDialogDownloaderAndroidMessage": {
-    "message": "You can use Seal to download YouTube videos on Android.",
-    "description": "The Seal Android guide message."
   },
   "filenameTemplateTitle": {
     "message": "Filename template",
@@ -1021,10 +749,6 @@
     "message": "Scan QR Code",
     "description": "The headline of the QR code dialog."
   },
-  "qrCodeDialogDescription": {
-    "message": "Scan this QR code with your phone to open the media URL.",
-    "description": "The description in the QR code dialog."
-  },
   "qrCodeDialogOpenButton": {
     "message": "Open",
     "description": "The text of the Open button in the QR code dialog."
@@ -1107,10 +831,6 @@
     "message": "Background download",
     "description": "The title of the background download setting."
   },
-  "themeColorApplied": {
-    "message": "Theme color applied!",
-    "description": "The message shown in a snackbar when a theme color is applied."
-  },
   "themeModeTitle": {
     "message": "Theme mode",
     "description": "Title for the theme mode setting."
@@ -1134,10 +854,6 @@
   "themeModePitchBlack": {
     "message": "Pitch Black",
     "description": "Pitch Black theme mode option."
-  },
-  "openInNewTabHelper": {
-    "message": "Open settings in a new tab",
-    "description": "The helper text for the button to open settings in a new tab."
   },
   "backgroundDownloadExplain": {
     "message": "Keeps your downloads running in the background even if you close the application interface.",
@@ -1283,10 +999,6 @@
     "message": "Auto-generate template",
     "description": "Tooltip for the auto-generate template button."
   },
-  "downloadPreparing": {
-    "message": "Preparing...",
-    "description": "Added to eliminate inline text."
-  },
   "downloadWaiting": {
     "message": "Waiting for other tabs...",
     "description": "Status text while waiting for other tabs."
@@ -1299,25 +1011,13 @@
     "message": "Fetching file metadata...",
     "description": "Status text while fetching metadata."
   },
-  "downloadProcessing": {
-    "message": "Processing...",
-    "description": "Status title during reconstruction."
-  },
   "downloadReconstructing": {
     "message": "Reconstructing your media file from segments. This may take a moment depending on the file size.",
     "description": "Added to eliminate inline text."
   },
-  "downloadReadyTitle": {
-    "message": "Download Ready!",
-    "description": "Status title when file is ready."
-  },
   "downloadReadyText": {
     "message": "Your file is ready to be saved.",
     "description": "Status text when file is ready."
-  },
-  "downloadStartedTitle": {
-    "message": "Download Started!",
-    "description": "Status title when download starts."
   },
   "downloadStartedText": {
     "message": "Your file is being saved to your device. You can close this tab now.",
@@ -1335,10 +1035,6 @@
     "message": "Processing Error",
     "description": "Title when processing fails."
   },
-  "downloadDatabaseError": {
-    "message": "Database Error",
-    "description": "Title when database connection fails."
-  },
   "downloadDatabaseErrorText": {
     "message": "Could not retrieve the file info from database.",
     "description": "Error text for database failure."
@@ -1346,22 +1042,6 @@
   "downloadUnexpectedError": {
     "message": "Unexpected Error",
     "description": "Title for unexpected errors."
-  },
-  "saveToDevice": {
-    "message": "Save to Device",
-    "description": "Added to eliminate inline text."
-  },
-  "closeTab": {
-    "message": "Close Tab",
-    "description": "Added to eliminate inline text."
-  },
-  "downloadAutoCloseText": {
-    "message": "This tab will close automatically after the download starts.",
-    "description": "Added to eliminate inline text."
-  },
-  "streamDownloadingTitle": {
-    "message": "Downloading Stream",
-    "description": "Status header during stream download."
   },
   "streamDownloadCompleteTitle": {
     "message": "Download Complete!",
@@ -1371,10 +1051,6 @@
     "message": "Your file has been saved.",
     "description": "Status text when stream is saved."
   },
-  "streamNoUrlError": {
-    "message": "No URL provided.",
-    "description": "Error when stream URL is missing."
-  },
   "searchLabel": {
     "message": "Search by name or format",
     "description": "Label for search bar."
@@ -1382,26 +1058,6 @@
   "downloadStartedSnackbar": {
     "message": "Download started...",
     "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadReconstructingSegments": {
-    "message": "Reconstructing file: gathered $COUNT$ segments...",
-    "description": "Progress message while gathering segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
-  },
-  "downloadAssembling": {
-    "message": "Assembling $COUNT$ segments...",
-    "description": "Progress message while assembling segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "saveFileLabel": {
     "message": "Save",
@@ -1436,17 +1092,9 @@
     "message": "Unsupported audio representation type",
     "description": "Technical error for unsupported audio type."
   },
-  "zipEmptyError": {
-    "message": "Failed to download any of the selected files or ZIP is empty.",
-    "description": "Error message when ZIP creation results in an empty or failed file."
-  },
   "metadataNotFoundError": {
     "message": "Download metadata not found in database.",
     "description": "Error message for missing DB record."
-  },
-  "sessionRequestNotFoundError": {
-    "message": "Request details not found in session storage.",
-    "description": "Error message for missing session data."
   },
   "serverErrorStatus": {
     "message": "Server error: $STATUS$",
@@ -1464,10 +1112,6 @@
   },
   "downloadButton": {
     "message": "Download",
-    "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadErrorLabel": {
-    "message": "Download Error",
     "description": "Updated/Added during UI string localization audit."
   },
   "idbOpenError": {
@@ -1495,14 +1139,6 @@
       }
     }
   },
-  "streamInitializing": {
-    "message": "Initializing Stream Download",
-    "description": "Added to eliminate inline text."
-  },
-  "fetchingDetails": {
-    "message": "Fetching details...",
-    "description": "Added to eliminate inline text."
-  },
   "preparingManifest": {
     "message": "Preparing manifest...",
     "description": "Added to eliminate inline text."
@@ -1510,10 +1146,6 @@
   "extensionName": {
     "message": "Website Media Downloader",
     "description": "The name of the extension."
-  },
-  "leadDeveloperRole": {
-    "message": "Lead Developer",
-    "description": "Developer attribution string."
   },
   "leadDeveloperDescription": {
     "message": "Lead developer responsible for the continued development and evolution of the extension. Driving ongoing improvements and new additions while shaping its direction and maintaining its overall quality.",
@@ -1530,10 +1162,6 @@
   "legacyContributionsTitle": {
     "message": "Legacy Contributions",
     "description": "About page title."
-  },
-  "legacyContributorRole": {
-    "message": "Legacy Contributor",
-    "description": "Contributor attribution string."
   },
   "legacyContributorDescription": {
     "message": "Contributed to the original development of the project's core engine and laid the foundation for its initial architecture and functionality. Their early work served as the starting point for the project's continued evolution.",
@@ -1660,15 +1288,6 @@
       }
     }
   },
-  "audioExtractionFailed": {
-    "message": "Failed to extract audio. $ERROR$",
-    "description": "Error message when audio extraction fails.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "qualityResolutionBandwidthSize": {
     "message": "$RESOLUTION$ ($BANDWIDTH$ kbps, $SIZE$)",
     "description": "Stream quality option label.",
@@ -1758,10 +1377,6 @@
     "message": "MPD’s Period has no AdaptationSet for audio/video.",
     "description": "Error message when no media streams are found in MPD."
   },
-  "getStarted": {
-    "message": "Get Started Now",
-    "description": "Label for the get started button"
-  },
   "applyChangesPrompt": {
     "message": "Apply changes?",
     "description": "Prompt in the bottom bar when settings are modified."
@@ -1769,10 +1384,6 @@
   "applyButton": {
     "message": "Apply",
     "description": "Button to confirm and save setting changes."
-  },
-  "settingsApplied": {
-    "message": "Settings applied successfully",
-    "description": "Snackbar message after settings are saved."
   },
   "deleteAllConfirmTitle": {
     "message": "Confirm Deletion",
@@ -1800,30 +1411,6 @@
     "message": "Update",
     "description": "Text for the update button in the notification bar."
   },
-  "updateLaterButton": {
-    "message": "Later",
-    "description": "Text for the later button in the update dialog."
-  },
-  "updateDialogMessage": {
-    "message": "Version $VERSION$ is available. Would you like to update now?",
-    "description": "Message shown in the update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
-  "updateDialogFirefoxMessage": {
-    "message": "Version $VERSION$ has been detected. The extension will automatically update in the background if automatic updates are enabled. Please reopen the extension after a while.",
-    "description": "Message shown in Firefox update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
   "checkUpdateButton": {
     "message": "Check for Updates",
     "description": "Text for the manual update check button in the about page."
@@ -1843,14 +1430,6 @@
   "settingsAdvancedSectionTitle": {
     "message": "Advanced Settings",
     "description": "The title of the advanced settings section in the settings tab."
-  },
-  "cleanViewTitle": {
-    "message": "Clean settings view",
-    "description": "The title of the clean settings view switch in the settings tab."
-  },
-  "cleanViewExplain": {
-    "message": "Hides advanced settings into foldable menus for a cleaner and more organized look.",
-    "description": "The explanation of the clean settings view option."
   },
   "settingsLayoutTitle": {
     "message": "Settings view layout",
@@ -1928,97 +1507,6 @@
     "message": "Converting to MP4...",
     "description": "Message shown when muxing TS to MP4."
   },
-  "streamToMp4Title": {
-    "message": "Save stream as MP4",
-    "description": "Title for the stream to MP4 conversion setting."
-  },
-  "streamToMp4Explain": {
-    "message": "Converts the stream format to MP4 so the video can be played on all devices like phones and televisions.",
-    "description": "Explanation for the stream to MP4 conversion setting."
-  },
-  "settingsCloudSectionTitle": {
-    "message": "Cloud Settings",
-    "description": "Title for the cloud integration settings section."
-  },
-  "saveToGDriveTitle": {
-    "message": "Save to Google Drive",
-    "description": "Title for the setting to save downloads to Google Drive."
-  },
-  "saveToGDriveExplain": {
-    "message": "Sends your downloaded files directly to your Google Drive storage.",
-    "description": "Explanation for the Google Drive saving setting."
-  },
-  "gdriveStreamTitle": {
-    "message": "Direct upload",
-    "description": "Title for the stream upload setting."
-  },
-  "gdriveStreamExplain": {
-    "message": "Sends the file to Google Drive piece by piece while it is downloading. This is highly recommended for large files.",
-    "description": "Explanation for the stream upload setting."
-  },
-  "streamUploadMethodWarning": {
-    "message": "Note: Stream Upload works best with 'Fetch' download method.",
-    "description": "Warning shown when stream upload is enabled but native download method is selected."
-  },
-  "gdriveAccountTitle": {
-    "message": "Google Drive Account",
-    "description": "Title for the Google Drive account management section."
-  },
-  "gdriveLoginButton": {
-    "message": "Login",
-    "description": "Label for the Google Drive login button."
-  },
-  "gdriveLogoutButton": {
-    "message": "Logout",
-    "description": "Label for the Google Drive logout button."
-  },
-  "uploadingToGDrive": {
-    "message": "Uploading $1 to Google Drive...",
-    "description": "Status message when uploading a file to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadSuccessGDrive": {
-    "message": "Successfully saved $1 to Google Drive!",
-    "description": "Status message when a file is successfully uploaded to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadingToDropbox": {
-    "message": "Uploading $1 to Dropbox...",
-    "description": "Snackbar message when uploading a file to Dropbox",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadFailedGDrive": {
-    "message": "Cloud upload failed",
-    "description": "Status message when a Google Drive upload fails."
-  },
-  "gdriveLoginRequired": {
-    "message": "Google Drive login required. Please check settings.",
-    "description": "Error message when Google Drive login is missing."
-  },
-  "gdriveSessionExpired": {
-    "message": "Google Drive session expired. Please re-login in settings.",
-    "description": "Error message when Google Drive session expires."
-  },
-  "uploadingToGDriveShort": {
-    "message": "Uploading to Cloud...",
-    "description": "Short status message for cloud upload."
-  },
-  "uploadSuccessGDriveTitle": {
-    "message": "Upload Complete!",
-    "description": "Title message for successful cloud upload."
-  },
   "uploadPausedTitle": {
     "message": "Upload Paused",
     "description": "Title shown when cloud upload is paused."
@@ -2026,10 +1514,6 @@
   "uploadCancelledTitle": {
     "message": "Upload Cancelled",
     "description": "Title shown when cloud upload is cancelled."
-  },
-  "uploadCancelledText": {
-    "message": "Cloud upload was cancelled.",
-    "description": "Message shown when cloud upload is cancelled."
   },
   "pausedStatus": {
     "message": "Paused",
@@ -2066,14 +1550,6 @@
     "message": "Run Test",
     "description": "Text of the run speed test button."
   },
-  "downloadSpeed": {
-    "message": "Download Speed",
-    "description": "Label for download speed."
-  },
-  "uploadSpeed": {
-    "message": "Upload Speed",
-    "description": "Label for upload speed."
-  },
   "speedTestStatusTestingDownload": {
     "message": "Testing download speed...",
     "description": "Status text while testing download speed."
@@ -2101,12 +1577,6 @@
   },
   "sortOldest": {
     "message": "Oldest"
-  },
-  "sortLetter": {
-    "message": "Letter (A-Z)"
-  },
-  "sortNumber": {
-    "message": "Number"
   },
   "sortLetterAsc": {
     "message": "Letter (A-Z)"
@@ -2137,12 +1607,6 @@
   "uploadResumedTitle": {
     "message": "Upload Resumed"
   },
-  "uploadingToCloudTitle": {
-    "message": "Uploading to Cloud..."
-  },
-  "openSettingsButton": {
-    "message": "Open Settings"
-  },
   "downloadComplete": {
     "message": "Download Complete"
   },
@@ -2153,42 +1617,6 @@
         "content": "$1"
       }
     }
-  },
-  "dropboxLogoutButton": {
-    "message": "Logout"
-  },
-  "dropboxLoginButton": {
-    "message": "Login"
-  },
-  "saveToDropboxTitle": {
-    "message": "Save to Dropbox"
-  },
-  "saveToDropboxExplain": {
-    "message": "Save files to Dropbox instead of your device."
-  },
-  "dropboxStreamTitle": {
-    "message": "Stream Upload to Dropbox"
-  },
-  "dropboxStreamExplain": {
-    "message": "Upload chunks directly to Dropbox while downloading."
-  },
-  "dropboxAccountTitle": {
-    "message": "Dropbox Account"
-  },
-  "cloudSaveLocation": {
-    "message": "Save Location"
-  },
-  "cloudSaveLocationDesc": {
-    "message": "Choose where to save downloads."
-  },
-  "cloudSaveLocal": {
-    "message": "Local Device Only"
-  },
-  "cloudSaveGDrive": {
-    "message": "Google Drive"
-  },
-  "cloudSaveDropbox": {
-    "message": "Dropbox"
   },
   "subtitleConversionTitle": {
     "message": "Convert subtitle to",
@@ -2256,18 +1684,6 @@
   "downloadReconstructingSegment": {
     "message": "Reconstructing segment $1..."
   },
-  "dropboxLoginRequired": {
-    "message": "Dropbox token not found. Please login in settings."
-  },
-  "dropboxSessionExpired": {
-    "message": "Dropbox session expired. Please re-login in settings."
-  },
-  "uploadFailedDropbox": {
-    "message": "Dropbox Upload Failed"
-  },
-  "uploadSuccessDropbox": {
-    "message": "Successfully saved $1 to Dropbox!"
-  },
   "customUiScaleTitle": {
     "message": "Custom scale percentage (50% - 150%)",
     "description": "Title for custom UI scale percentage input."
@@ -2302,14 +1718,6 @@
   },
   "settingsNotificationSectionTitle": {
     "message": "Notification Settings"
-  },
-  "trustedUpdateSourcesTitle": {
-    "message": "Trusted Update Sources",
-    "description": "Title for trusted update sources section in about page"
-  },
-  "updateSourceLabel": {
-    "message": "Source:",
-    "description": "Label for the update source in the update popup"
   },
   "cacheStorageTitle": {
     "message": "Cache storage"
@@ -2396,38 +1804,14 @@
   "autoDownloadVideoTitle": {
     "message": "Video"
   },
-  "autoDownloadAudioTitle": {
-    "message": "Audio"
-  },
-  "autoDownloadImageTitle": {
-    "message": "Image"
-  },
   "autoDownloadStreamTitle": {
     "message": "Stream"
   },
   "autoDownloadVideoExplain": {
     "message": "Automatically download detected video files."
   },
-  "autoDownloadAudioExplain": {
-    "message": "Automatically download detected music and audio files."
-  },
-  "autoDownloadImageExplain": {
-    "message": "Automatically download detected image files."
-  },
   "autoDownloadStreamExplain": {
     "message": "Automatically download detected HLS and DASH streams."
-  },
-  "autoDownloadSubtitleTitle": {
-    "message": "Subtitle"
-  },
-  "autoDownloadSubtitleExplain": {
-    "message": "Automatically download detected subtitle and caption files."
-  },
-  "autoDownloadFileTitle": {
-    "message": "File"
-  },
-  "autoDownloadFileExplain": {
-    "message": "Automatically download other supported files and download links."
   },
   "autoDownloadAllDomainsTitle": {
     "message": "Enable for all domains / sites"
@@ -2523,42 +1907,6 @@
   "loadingQualities": {
     "message": "Loading qualities...",
     "description": "Text shown while loading stream qualities"
-  },
-  "qualityModalTitle": {
-    "message": "Select Quality",
-    "description": "Title of quality selection modal"
-  },
-  "qualityModalTabVideo": {
-    "message": "Video",
-    "description": "Tab label for video quality"
-  },
-  "qualityModalTabAudio": {
-    "message": "Audio Only",
-    "description": "Tab label for audio quality"
-  },
-  "qualityModalQualityLabel": {
-    "message": "Quality / Resolution",
-    "description": "Label for quality resolution"
-  },
-  "qualityModalFormatLabel": {
-    "message": "Container / Format",
-    "description": "Label for file format"
-  },
-  "qualityModalCodecLabel": {
-    "message": "Codec",
-    "description": "Label for video codec"
-  },
-  "qualityModalAudioExplain": {
-    "message": "Extract audio stream only from video source",
-    "description": "Explanation for audio extraction"
-  },
-  "qualityModalCancelBtn": {
-    "message": "Cancel",
-    "description": "Cancel button label in quality modal"
-  },
-  "qualityModalDownloadBtn": {
-    "message": "Download",
-    "description": "Download button label in quality modal"
   },
   "selectButton": {
     "message": "Select",

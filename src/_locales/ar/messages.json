@@ -115,33 +115,9 @@
   "limitMediaListCustomExplain": {
     "message": "أدخل حد الوسائط المخصص (0 = الكل)"
   },
-  "errorTitle1": {
-    "message": "حدث خطأ ما!",
-    "description": "The 1st title of the error popup, randomly selects one of the titles when there is an error."
-  },
-  "errorTitle2": {
-    "message": "عذراً!",
-    "description": "The 2nd title of the error popup."
-  },
-  "errorTitle3": {
-    "message": "أوه!",
-    "description": "The 3rd title of the error popup."
-  },
   "errorTitle4": {
     "message": "خطأ!",
     "description": "The 4th title of the error popup."
-  },
-  "errorTitle5": {
-    "message": "عذراً، لقد تعطل!",
-    "description": "The 5th title of the error popup."
-  },
-  "errorTitle6": {
-    "message": "لا!",
-    "description": "The 6th title of the error popup."
-  },
-  "offlineError": {
-    "message": "على الأرجح فشل التنزيل لأنك غير متصل بالإنترنت. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
-    "description": "The error message shown when the user tries to download media while offline."
   },
   "reportIssue": {
     "message": "الإبلاغ عن مشكلة",
@@ -150,32 +126,6 @@
   "okButton": {
     "message": "موافق",
     "description": "The text of the OK button on the error popup."
-  },
-  "requestText": {
-    "message": "طلب $METHOD$ من $SOURCE$ في $TIME$",
-    "description": "The text that indicates the type of request made to load the media.",
-    "placeholders": {
-      "METHOD": {
-        "content": "$1",
-        "example": "GET"
-      },
-      "SOURCE": {
-        "content": "$2",
-        "example": "https://example.com/video.mp4"
-      },
-      "TIME": {
-        "content": "$3",
-        "example": "12:34"
-      }
-    }
-  },
-  "requestMethodUnknown": {
-    "message": "غير معروف",
-    "description": "The text shown when the request method is not recognized."
-  },
-  "requestSourceUnknown": {
-    "message": "مصدر غير معروف",
-    "description": "The text shown when the source of the request is not recognized."
   },
   "sizeText": {
     "message": "الحجم",
@@ -188,10 +138,6 @@
   "copyURLSuccess": {
     "message": "تم نسخ الرابط بنجاح",
     "description": "The message when the URL is successfully copied to the clipboard."
-  },
-  "URLCopyError": {
-    "message": "فشل نسخ الرابط إلى الحافظة",
-    "description": "The error message when the copy URL operation fails."
   },
   "previewMedia": {
     "message": "معاينة",
@@ -209,31 +155,9 @@
     "message": "هذا كل ما تمكنا من العثور عليه! إذا لم تجد الوسائط التي تبحث عنها، فحاول تشغيلها ثم قم بتحديث القائمة. إذا استمر عدم ظهورها، فقم بتغيير طريقة اكتشاف الوسائط في الإعدادات. للمزيد من المساعدة، انقر فوق زر المساعدة في الركن السفلي الأيسر.",
     "description": "The text shown at the end of the media list in the popup."
   },
-  "endOfMediaListLink": {
-    "message": "لم يتم العثور على الوسائط؟ أرسلها هنا!",
-    "description": "The text of the link at the end of the media list to submit media that wasn't detected."
-  },
-  "listLoadError": {
-    "message": "خطأ أثناء جلب طلبات الوسائط. المشكلة هي: $ERROR$",
-    "description": "The error message when the media list fails to load.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "noMediaDetected": {
     "message": "لم يتم اكتشاف وسائط في هذه الصفحة. لاكتشاف الوسائط، يرجى تشغيل الفيديو أو الصوت أولاً، ثم تحديث هذه القائمة. إذا استمر عدم ظهورها، فحاول تغيير طريقة الاكتشاف في الإعدادات.",
     "description": "The message shown when no media is detected on the current page."
-  },
-  "listClearError": {
-    "message": "خطأ أثناء مسح قائمة الوسائط. المشكلة هي: $ERROR$",
-    "description": "The error message when the media list fails to be cleared.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
   },
   "unknownSize": {
     "message": "حجم غير معروف",
@@ -292,18 +216,6 @@
     "message": "إعدادات العرض",
     "description": "The title of the display settings section in the settings tab."
   },
-  "detectionMethodTitle": {
-    "message": "طريقة الاكتشاف",
-    "description": "The title of the detection method section in the settings tab."
-  },
-  "needToRefreshListWarning": {
-    "message": "يجب تحديث القائمة بعد تغيير هذا!",
-    "description": "The warning under the detection method title."
-  },
-  "detectionDisabledExplain": {
-    "message": "إلغاء تحديد كلا الخيارين لن يقوم بتصفية أي شيء، وسيعرض جميع طلبات المتصفح (حتى الطلبات غير المتعلقة بالوسائط!).",
-    "description": "The explanation when detection is disabled."
-  },
   "urlDetectionExplain": {
     "message": "الاكتشاف عن طريق التحقق مما إذا كان الرابط يحتوي على نوع وسائط معروف (على سبيل المثال .mp4، .m3u8). إنه سريع، لكن بعض المواقع لا تقدم الوسائط عبر هذه الروابط، لذا قد لا يكتشف كل شيء.",
     "description": "The explanation of the URL-based detection method."
@@ -354,17 +266,9 @@
   "downloadCompleteTitle": {
     "message": "اكتمل التنزيل"
   },
-  "browserDownloadExplain": {
-    "message": "التنزيل باستخدام مدير التنزيل المدمج في المتصفح. هذا سريع ويدعم استكمال التنزيل، ولكنه يعمل فقط في بعض المواقع والمتصفحات (Firefox للكمبيوتر).",
-    "description": "The explanation of the browser download method."
-  },
   "browserDownloadCheckbox": {
     "message": "تنزيل المتصفح المدمج",
     "description": "The label of the checkbox to enable the browser download method."
-  },
-  "fetchDownloadExplain": {
-    "message": "التنزيل باستخدام Fetch API. هذا يعمل في معظم المواقع والمتصفحات، ولكنه قد يكون أبطأ.",
-    "description": "The explanation of the fetch download method."
   },
   "fetchDownloadCheckbox": {
     "message": "واجهة برمجة تطبيقات Fetch",
@@ -378,14 +282,6 @@
     "message": "يحاول تخزين استجابة الوسائط مؤقتاً بحيث يكون التنزيل أسرع ولا يتطلب طلباً جديداً إلى الخادم. قد يبطئ المتصفح.",
     "description": "The explanation of the media cache option."
   },
-  "mediaCacheExplainPrivate": {
-    "message": "هذه الميزة غير مستخدمة لأنك في وضع التصفح الخاص.",
-    "description": "The explanation of why the media cache is disabled in private mode."
-  },
-  "mediaCacheCheckbox": {
-    "message": "تمكين ذاكرة التخزين المؤقت للوسائط",
-    "description": "The label of the checkbox to enable media cache."
-  },
   "hideSegmentsTitle": {
     "message": "إخفاء أجزاء البث",
     "description": "The title of the hide stream segments section in the settings tab."
@@ -393,10 +289,6 @@
   "hideSegmentsExplain": {
     "message": "تستخدم البثوث المباشرة عدة أجزاء صغيرة لتقديم المحتوى. عادةً، يلزم فقط ملف تعريف البث (manifest).",
     "description": "The explanation of the hide stream segments option."
-  },
-  "hideSegmentsCheckbox": {
-    "message": "إخفاء أجزاء البث في قائمة الوسائط",
-    "description": "The label of the checkbox to hide stream segments."
   },
   "disableDeduplicationTitle": {
     "message": "عدم إزالة تكرار القائمة المكتشفة",
@@ -544,17 +436,9 @@
     "message": "تفضيلات تنزيل البث",
     "description": "The title of the stream download preference section in the settings tab."
   },
-  "streamFileDownloadExplain": {
-    "message": "تنزيل ملف تعريف البث (.m3u8، .mpd) مباشرةً. يتطلب مشغل وسائط مثل VLC لمشاهدته.",
-    "description": "The explanation of the stream manifest download method."
-  },
   "streamFileDownloadCheckbox": {
     "message": "تنزيل ملف تعريف البث (manifest)",
     "description": "The label of the checkbox to enable the stream manifest download method."
-  },
-  "offlineDownloadExplain": {
-    "message": "تحويل البث إلى ملف فيديو واحد غير متصل بالإنترنت (.ts أو .zip) بعد تنزيله.",
-    "description": "The explanation of the offline video file download method."
   },
   "offlineDownloadChecbox": {
     "message": "التحويل إلى ملف فيديو غير متصل بالإنترنت",
@@ -564,25 +448,13 @@
     "message": "تفضيلات جودة البث",
     "description": "The title of the stream quality preference section in the settings tab."
   },
-  "askStreamQualityExplain": {
-    "message": "السؤال دائماً عن الجودة المراد تنزيلها.",
-    "description": "The explanation of the 'Always ask' quality preference."
-  },
   "askStreamQualityCheckbox": {
     "message": "اسألني دائماً",
     "description": "The label of the radio button to enable the 'Always ask' stream quality preference."
   },
-  "highestStreamQualityExplain": {
-    "message": "تنزيل أعلى جودة متاحة دائماً.",
-    "description": "The explanation of the 'Always highest' quality preference."
-  },
   "highestStreamQualityCheckbox": {
     "message": "أعلى جودة",
     "description": "The label of the radio button to enable the 'Always highest' stream quality preference."
-  },
-  "lowestStreamQualityExplain": {
-    "message": "تنزيل أقل جودة متاحة دائماً.",
-    "description": "The explanation of the 'Always lowest' quality preference."
   },
   "lowestStreamQualityCheckbox": {
     "message": "أقل جودة",
@@ -634,74 +506,6 @@
     "message": "لون الواجهة",
     "description": "The title of the interface color section in the settings tab."
   },
-  "creditsTitle": {
-    "message": "الحقوق",
-    "description": "The title of the credits section in the settings tab."
-  },
-  "creditsDescription1": {
-    "message": "Website Media Downloader هو ",
-    "description": "The first part of the credits description."
-  },
-  "creditsDescription2": {
-    "message": "مشروع مفتوح المصدر",
-    "description": "The second part of the credits description."
-  },
-  "creditsDescription3": {
-    "message": " تم إنشاؤه بواسطة ",
-    "description": "The third part of the credits description."
-  },
-  "creditsDescription4": {
-    "message": "ويتم تطويره وصيانته بواسطة anpa26",
-    "description": "The fourth part of the credits description."
-  },
-  "creditsDescription5": {
-    "message": ".",
-    "description": "The fifth part of the credits description."
-  },
-  "rateButton": {
-    "message": "تقييم",
-    "description": "The label of the button to rate the extension."
-  },
-  "shareButton": {
-    "message": "مشاركة",
-    "description": "The label of the button to share the extension."
-  },
-  "donateButton": {
-    "message": "تبرع",
-    "description": "The label of the button to donate."
-  },
-  "mobileIncompatibleWarning": {
-    "message": "غير متوافق مع بعض متصفحات الهاتف المحمول.",
-    "description": "The mobile incompatibility warning."
-  },
-  "permissionRequestTitle": {
-    "message": "الإذن مطلوب",
-    "description": "The title of the permission request popup."
-  },
-  "permissionRequestDescription": {
-    "message": "تحتاج الإضافة إلى إذن للوصول إلى جميع الروابط لكي تعمل بشكل صحيح.",
-    "description": "The description of the permission request popup."
-  },
-  "grantPermissionButton": {
-    "message": "منح الإذن",
-    "description": "The label of the grant permission button."
-  },
-  "denyPermissionButton": {
-    "message": "لا تذكرني ثانية",
-    "description": "The label of the deny permission button."
-  },
-  "permissionGrantedMessage": {
-    "message": "تم منح الإذن بنجاح.",
-    "description": "The message when permission is granted."
-  },
-  "permissionDeniedMessage": {
-    "message": "تم رفض الإذن.",
-    "description": "The message when permission is denied."
-  },
-  "permissionGrantFailedMessage": {
-    "message": "فشل منح الإذن.",
-    "description": "The message when permission grant fails."
-  },
   "mpdDownloadCompleteTitle": {
     "message": "اكتمل تنزيل MPD",
     "description": "The title of the MPD download complete notification."
@@ -750,34 +554,6 @@
     "message": "جودة البث",
     "description": "The label of the stream quality selection."
   },
-  "mediaPreviewSnackbar": {
-    "message": "معاينة الوسائط لا تعمل في جميع المواقع.",
-    "description": "The media preview snackbar."
-  },
-  "mediaPreviewDontRemindMe": {
-    "message": "لا تذكرني ثانية",
-    "description": "The action of the media preview snackbar."
-  },
-  "helpTooltip": {
-    "message": "فتح المساعدة",
-    "description": "The help tooltip."
-  },
-  "diagnosticDataPermissionDenied": {
-    "message": "تم رفض إذن مشاركة البيانات التشخيصية.",
-    "description": "The message when diagnostic permission is denied."
-  },
-  "diagnosticDataSent": {
-    "message": "تم إرسال البيانات التشخيصية بنجاح. شكراً لك!",
-    "description": "The message when diagnostic data is sent."
-  },
-  "diagnosticDataSendError": {
-    "message": "حدث خطأ أثناء إرسال البيانات التشخيصية.",
-    "description": "The error message when sending diagnostic data fails."
-  },
-  "noRequestFoundError": {
-    "message": "تعذر العثور على معلومات الطلب في السجل.",
-    "description": "The error message when a request is not found."
-  },
   "drmWarningTitle": {
     "message": "تم اكتشاف DRM",
     "description": "The DRM warning title."
@@ -793,54 +569,6 @@
   "drmWarningCancelButton": {
     "message": "إلغاء",
     "description": "The DRM cancel button."
-  },
-  "ratingBannerText": {
-    "message": "إذا أعجبتك هذه الإضافة، يرجى تقييمها. شكراً لك!",
-    "description": "The rating banner text."
-  },
-  "ratingBannerRateButton": {
-    "message": "التقييم الآن",
-    "description": "The rate now button of the rating banner."
-  },
-  "ratingBannerDismissButton": {
-    "message": "صرف",
-    "description": "The dismiss button of the rating banner."
-  },
-  "ratingBannerDontShowAgainButton": {
-    "message": "عدم الإظهار مرة أخرى",
-    "description": "The don't show again button of the rating banner."
-  },
-  "ratingBannerRemindMeLaterButton": {
-    "message": "ذكرني بعد أسبوع",
-    "description": "The remind later button of the rating banner."
-  },
-  "youtubeDialogAskTitle": {
-    "message": "هل تحاول التنزيل من YouTube؟",
-    "description": "The YouTube dialog title."
-  },
-  "youtubeDialogAskMessage": {
-    "message": "التنزيل من YouTube غير مدعوم مباشرةً في هذه الإضافة.",
-    "description": "The YouTube dialog message."
-  },
-  "youtubeDialogAskOkButton": {
-    "message": "نعم",
-    "description": "The yes button of the YouTube dialog."
-  },
-  "youtubeDialogDownloaderPCTitle": {
-    "message": "جرب استخدام yt-dlp",
-    "description": "The yt-dlp guide title."
-  },
-  "youtubeDialogDownloaderPCMessage": {
-    "message": "يمكنك استخدام yt-dlp لتنزيل فيديوهات YouTube على الكمبيوتر.",
-    "description": "The yt-dlp guide message."
-  },
-  "youtubeDialogDownloaderAndroidTitle": {
-    "message": "جرب استخدام Seal",
-    "description": "The Seal Android guide title."
-  },
-  "youtubeDialogDownloaderAndroidMessage": {
-    "message": "يمكنك استخدام Seal لتنزيل فيديوهات YouTube على Android.",
-    "description": "The Seal Android guide message."
   },
   "filenameTemplateTitle": {
     "message": "قالب اسم الملف",
@@ -1016,10 +744,6 @@
     "message": "مسح رمز QR",
     "description": "The headline of the QR code dialog."
   },
-  "qrCodeDialogDescription": {
-    "message": "امسح رمز QR هذا بهاتفك لفتح رابط الوسائط.",
-    "description": "The description in the QR code dialog."
-  },
   "qrCodeDialogOpenButton": {
     "message": "فتح",
     "description": "The text of the Open button in the QR code dialog."
@@ -1102,10 +826,6 @@
     "message": "تنزيل في الخلفية",
     "description": "The title of the background download setting."
   },
-  "themeColorApplied": {
-    "message": "تم تطبيق لون السمة!",
-    "description": "The message shown in a snackbar when a theme color is applied."
-  },
   "themeModeTitle": {
     "message": "وضع المظهر",
     "description": "Title for the theme mode setting."
@@ -1129,10 +849,6 @@
   "themeModePitchBlack": {
     "message": "أسود حالك",
     "description": "Pitch Black theme mode option."
-  },
-  "openInNewTabHelper": {
-    "message": "فتح الإعدادات في علامة تبويب جديدة",
-    "description": "The helper text for the button to open settings in a new tab."
   },
   "backgroundDownloadExplain": {
     "message": "يسمح باستمرار التنزيلات في الخلفية. إذا تم تعطيله، فستعمل التنزيلات في النافذة المنبثقة وستتوقف إذا تم إغلاقها (لا توجد علامات تبويب جديدة على الهاتف).",
@@ -1278,10 +994,6 @@
     "message": "إنشاء القالب تلقائياً",
     "description": "Tooltip for the auto-generate template button."
   },
-  "downloadPreparing": {
-    "message": "جاري التحضير...",
-    "description": "Added to eliminate inline text."
-  },
   "downloadWaiting": {
     "message": "بانتظار علامات التبويب الأخرى...",
     "description": "Status text while waiting for other tabs."
@@ -1294,25 +1006,13 @@
     "message": "جاري جلب البيانات الوصفية للملف...",
     "description": "Status text while fetching metadata."
   },
-  "downloadProcessing": {
-    "message": "جاري المعالجة...",
-    "description": "Status title during reconstruction."
-  },
   "downloadReconstructing": {
     "message": "جاري إعادة بناء ملف الوسائط الخاص بك من الأجزاء. قد يستغرق هذا لحظة حسب حجم الملف.",
     "description": "Added to eliminate inline text."
   },
-  "downloadReadyTitle": {
-    "message": "التنزيل جاهز!",
-    "description": "Status title when file is ready."
-  },
   "downloadReadyText": {
     "message": "ملفك جاهز للحفظ.",
     "description": "Status text when file is ready."
-  },
-  "downloadStartedTitle": {
-    "message": "بدأ التنزيل!",
-    "description": "Status title when download starts."
   },
   "downloadStartedText": {
     "message": "يتم حفظ ملفك على جهازك. يمكنك إغلاق علامة التبويب هذه الآن.",
@@ -1330,10 +1030,6 @@
     "message": "خطأ في المعالجة",
     "description": "Title when processing fails."
   },
-  "downloadDatabaseError": {
-    "message": "خطأ في قاعدة البيانات",
-    "description": "Title when database connection fails."
-  },
   "downloadDatabaseErrorText": {
     "message": "تعذر استرجاع معلومات الملف من قاعدة البيانات.",
     "description": "Error text for database failure."
@@ -1341,22 +1037,6 @@
   "downloadUnexpectedError": {
     "message": "خطأ غير متوقع",
     "description": "Title for unexpected errors."
-  },
-  "saveToDevice": {
-    "message": "حفظ في الجهاز",
-    "description": "Added to eliminate inline text."
-  },
-  "closeTab": {
-    "message": "إغلاق علامة التبويب",
-    "description": "Added to eliminate inline text."
-  },
-  "downloadAutoCloseText": {
-    "message": "ستغلق علامة التبويب هذه تلقائياً بعد بدء التنزيل.",
-    "description": "Added to eliminate inline text."
-  },
-  "streamDownloadingTitle": {
-    "message": "جاري تنزيل البث",
-    "description": "Status header during stream download."
   },
   "streamDownloadCompleteTitle": {
     "message": "اكتمل التنزيل!",
@@ -1366,10 +1046,6 @@
     "message": "تم حفظ ملفك.",
     "description": "Status text when stream is saved."
   },
-  "streamNoUrlError": {
-    "message": "لم يتم توفير رابط.",
-    "description": "Error when stream URL is missing."
-  },
   "searchLabel": {
     "message": "البحث بالاسم أو التنسيق",
     "description": "Label for search bar."
@@ -1377,26 +1053,6 @@
   "downloadStartedSnackbar": {
     "message": "بدأ التنزيل...",
     "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadReconstructingSegments": {
-    "message": "إعادة بناء الملف: تم تجميع $COUNT$ من الأجزاء...",
-    "description": "Progress message while gathering segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
-  },
-  "downloadAssembling": {
-    "message": "تجميع $COUNT$ من الأجزاء...",
-    "description": "Progress message while assembling segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "saveFileLabel": {
     "message": "حفظ",
@@ -1431,17 +1087,9 @@
     "message": "نوع تمثيل صوت غير مدعوم",
     "description": "Technical error for unsupported audio type."
   },
-  "zipEmptyError": {
-    "message": "فشل تنزيل أي من الملفات المحددة أو ملف ZIP فارغ.",
-    "description": "Error message when ZIP creation results in an empty or failed file."
-  },
   "metadataNotFoundError": {
     "message": "لم يتم العثور على البيانات الوصفية للتنزيل في قاعدة البيانات.",
     "description": "Error message for missing DB record."
-  },
-  "sessionRequestNotFoundError": {
-    "message": "لم يتم العثور على تفاصيل الطلب في تخزين الجلسة.",
-    "description": "Error message for missing session data."
   },
   "serverErrorStatus": {
     "message": "خطأ في الخادم: $STATUS$",
@@ -1459,10 +1107,6 @@
   },
   "downloadButton": {
     "message": "تنزيل",
-    "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadErrorLabel": {
-    "message": "خطأ في التنزيل",
     "description": "Updated/Added during UI string localization audit."
   },
   "idbOpenError": {
@@ -1490,14 +1134,6 @@
       }
     }
   },
-  "streamInitializing": {
-    "message": "جاري تهيئة تنزيل البث",
-    "description": "Added to eliminate inline text."
-  },
-  "fetchingDetails": {
-    "message": "جاري جلب التفاصيل...",
-    "description": "Added to eliminate inline text."
-  },
   "preparingManifest": {
     "message": "جاري تحضير ملف التعريف (manifest)...",
     "description": "Added to eliminate inline text."
@@ -1505,10 +1141,6 @@
   "extensionName": {
     "message": "Website Media Downloader",
     "description": "The name of the extension."
-  },
-  "leadDeveloperRole": {
-    "message": "المطور الرئيسي",
-    "description": "Developer attribution string."
   },
   "leadDeveloperDescription": {
     "message": "المطوّر الرئيسي المسؤول عن التطوير المستمر وتطوّر الإضافة. يقود التحسينات المستمرة والإضافات الجديدة، ويشكّل اتجاهها ويحافظ على جودتها الشاملة.",
@@ -1525,10 +1157,6 @@
   "legacyContributionsTitle": {
     "message": "المساهمات القديمة",
     "description": "About page title."
-  },
-  "legacyContributorRole": {
-    "message": "مساهم قديم",
-    "description": "Contributor attribution string."
   },
   "legacyContributorDescription": {
     "message": "ساهم في التطوير الأصلي للمحرك الأساسي للمشروع ووضع الأساس لبنيته ووظائفه الأولية. كان هذا العمل المبكر نقطة انطلاق لتطور المشروع المستمر.",
@@ -1655,15 +1283,6 @@
       }
     }
   },
-  "audioExtractionFailed": {
-    "message": "فشل استخراج الصوت. $ERROR$",
-    "description": "Error message when audio extraction fails.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "qualityResolutionBandwidthSize": {
     "message": "$RESOLUTION$ ($BANDWIDTH$ كيلوبت/ثانية، $SIZE$)",
     "description": "Stream quality option label.",
@@ -1753,10 +1372,6 @@
     "message": "لا يحتوي Period الخاص بـ MPD على AdaptationSet للصوت/الفيديو.",
     "description": "Error message when no media streams are found in MPD."
   },
-  "getStarted": {
-    "message": "ابدأ الآن",
-    "description": "Label for the get started button"
-  },
   "applyChangesPrompt": {
     "message": "هل تريد تطبيق التغييرات؟",
     "description": "Prompt in the bottom bar when settings are modified."
@@ -1764,10 +1379,6 @@
   "applyButton": {
     "message": "تطبيق",
     "description": "Button to confirm and save setting changes."
-  },
-  "settingsApplied": {
-    "message": "تم تطبيق الإعدادات بنجاح",
-    "description": "Snackbar message after settings are saved."
   },
   "deleteAllConfirmTitle": {
     "message": "تأكيد الحذف",
@@ -1795,30 +1406,6 @@
     "message": "تحديث",
     "description": "Text for the update button in the notification bar."
   },
-  "updateLaterButton": {
-    "message": "لاحقاً",
-    "description": "Text for the later button in the update dialog."
-  },
-  "updateDialogMessage": {
-    "message": "إصدار $VERSION$ متوفر. هل تريد التحديث الآن؟",
-    "description": "Message shown in the update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
-  "updateDialogFirefoxMessage": {
-    "message": "تم اكتشاف الإصدار $VERSION$. سيتم تحديث الإضافة تلقائيًا في الخلفية إذا تم تمكين التحديثات التلقائية. يرجى إعادة فتح الإضافة بعد فترة.",
-    "description": "Message shown in Firefox update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
   "checkUpdateButton": {
     "message": "التحقق من التحديثات",
     "description": "Text for the manual update check button in the about page."
@@ -1838,14 +1425,6 @@
   "settingsAdvancedSectionTitle": {
     "message": "الإعدادات المتقدمة",
     "description": "The title of the advanced settings section in the settings tab."
-  },
-  "cleanViewTitle": {
-    "message": "عرض الإعدادات بشكل مبسط",
-    "description": "The title of the clean settings view switch in the settings tab."
-  },
-  "cleanViewExplain": {
-    "message": "تجميع الإعدادات في قوائم منسدلة للحصول على مظهر أكثر ترتيباً.",
-    "description": "The explanation of the clean settings view option."
   },
   "settingsLayoutTitle": {
     "message": "تنسيق عرض الإعدادات",
@@ -1923,97 +1502,6 @@
     "message": "تحويل إلى MP4...",
     "description": "Message shown when muxing TS to MP4."
   },
-  "streamToMp4Title": {
-    "message": "حفظ البث كـ MP4",
-    "description": "Title for the stream to MP4 conversion setting."
-  },
-  "streamToMp4Explain": {
-    "message": "يضمن إمكانية تشغيل مقاطع الفيديو التي تم تنزيلها بسهولة على الهواتف وأجهزة التلفزيون ومعظم مشغلات الوسائط.",
-    "description": "Explanation for the stream to MP4 conversion setting."
-  },
-  "settingsCloudSectionTitle": {
-    "message": "إعدادات السحابة",
-    "description": "Title for the cloud integration settings section."
-  },
-  "saveToGDriveTitle": {
-    "message": "حفظ في جوجل درايف",
-    "description": "Title for the setting to save downloads to Google Drive."
-  },
-  "saveToGDriveExplain": {
-    "message": "رفع الملفات التي تم تنزيلها مباشرة إلى جوجل درايف الخاص بك.",
-    "description": "Explanation for the Google Drive saving setting."
-  },
-  "gdriveStreamTitle": {
-    "message": "رفع مباشر",
-    "description": "Title for the stream upload setting."
-  },
-  "gdriveStreamExplain": {
-    "message": "رفع الأجزاء إلى السحابة فوراً أثناء التنزيل. يوصى به للملفات الكبيرة.",
-    "description": "Explanation for the stream upload setting."
-  },
-  "streamUploadMethodWarning": {
-    "message": "ملاحظة: الرفع التدفقي يعمل بشكل أفضل مع طريقة التنزيل 'Fetch'.",
-    "description": "Warning shown when stream upload is enabled but native download method is selected."
-  },
-  "gdriveAccountTitle": {
-    "message": "حساب جوجل درايف",
-    "description": "Title for the Google Drive account management section."
-  },
-  "gdriveLoginButton": {
-    "message": "تسجيل الدخول",
-    "description": "Label for the Google Drive login button."
-  },
-  "gdriveLogoutButton": {
-    "message": "تسجيل الخروج",
-    "description": "Label for the Google Drive logout button."
-  },
-  "uploadingToGDrive": {
-    "message": "جاري رفع $1 إلى جوجل درايف...",
-    "description": "Status message when uploading a file to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadSuccessGDrive": {
-    "message": "تم حفظ $1 بنجاح في جوجل درايف!",
-    "description": "Status message when a file is successfully uploaded to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadingToDropbox": {
-    "message": "جاري رفع $1 إلى Dropbox...",
-    "description": "Snackbar message when uploading a file to Dropbox",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadFailedGDrive": {
-    "message": "فشل الرفع السحابي",
-    "description": "Status message when a Google Drive upload fails."
-  },
-  "gdriveLoginRequired": {
-    "message": "تسجيل الدخول إلى جوجل درايف مطلوب. يرجى التحقق من الإعدادات.",
-    "description": "Error message when Google Drive login is missing."
-  },
-  "gdriveSessionExpired": {
-    "message": "انتهت جلسة جوجل درايف. يرجى إعادة تسجيل الدخول في الإعدادات.",
-    "description": "Error message when Google Drive session expires."
-  },
-  "uploadingToGDriveShort": {
-    "message": "جاري الرفع إلى السحابة...",
-    "description": "Short status message for cloud upload."
-  },
-  "uploadSuccessGDriveTitle": {
-    "message": "اكتمل الرفع!",
-    "description": "Title message for successful cloud upload."
-  },
   "uploadPausedTitle": {
     "message": "تم إيقاف التحميل مؤقتاً",
     "description": "Title shown when cloud upload is paused."
@@ -2021,10 +1509,6 @@
   "uploadCancelledTitle": {
     "message": "تم إلغاء التحميل",
     "description": "Title shown when cloud upload is cancelled."
-  },
-  "uploadCancelledText": {
-    "message": "تم إلغاء التحميل السحابي.",
-    "description": "Message shown when cloud upload is cancelled."
   },
   "pausedStatus": {
     "message": "موقوف مؤقتاً",
@@ -2061,14 +1545,6 @@
     "message": "بدء الاختبار",
     "description": "Text of the run speed test button."
   },
-  "downloadSpeed": {
-    "message": "سرعة التحميل",
-    "description": "Label for download speed."
-  },
-  "uploadSpeed": {
-    "message": "سرعة الرفع",
-    "description": "Label for upload speed."
-  },
   "speedTestStatusTestingDownload": {
     "message": "جاري اختبار سرعة التحميل...",
     "description": "Status text while testing download speed."
@@ -2096,12 +1572,6 @@
   },
   "sortOldest": {
     "message": "الأقدم"
-  },
-  "sortLetter": {
-    "message": "Letter (A-Z)"
-  },
-  "sortNumber": {
-    "message": "Number"
   },
   "sortLetterAsc": {
     "message": "الحروف (A-Z)"
@@ -2132,12 +1602,6 @@
   "uploadResumedTitle": {
     "message": "تم استئناف الرفع"
   },
-  "uploadingToCloudTitle": {
-    "message": "جاري الرفع إلى السحابة..."
-  },
-  "openSettingsButton": {
-    "message": "افتح الإعدادات"
-  },
   "downloadComplete": {
     "message": "اكتمل التنزيل"
   },
@@ -2148,42 +1612,6 @@
         "content": "$1"
       }
     }
-  },
-  "dropboxLogoutButton": {
-    "message": "تسجيل الخروج"
-  },
-  "dropboxLoginButton": {
-    "message": "تسجيل الدخول"
-  },
-  "saveToDropboxTitle": {
-    "message": "حفظ في Dropbox"
-  },
-  "saveToDropboxExplain": {
-    "message": "احفظ الملفات في Dropbox بدلاً من جهازك."
-  },
-  "dropboxStreamTitle": {
-    "message": "رفع متدفق إلى Dropbox"
-  },
-  "dropboxStreamExplain": {
-    "message": "قم برفع الأجزاء مباشرة إلى Dropbox أثناء التنزيل."
-  },
-  "dropboxAccountTitle": {
-    "message": "حساب Dropbox"
-  },
-  "cloudSaveLocation": {
-    "message": "موقع الحفظ"
-  },
-  "cloudSaveLocationDesc": {
-    "message": "اختر مكان حفظ التنزيلات."
-  },
-  "cloudSaveLocal": {
-    "message": "الجهاز المحلي فقط"
-  },
-  "cloudSaveGDrive": {
-    "message": "Google Drive"
-  },
-  "cloudSaveDropbox": {
-    "message": "Dropbox"
   },
   "subtitleConversionTitle": {
     "message": "تحويل الترجمة إلى",
@@ -2251,18 +1679,6 @@
   "downloadReconstructingSegment": {
     "message": "جارٍ إعادة بناء المقطع $1..."
   },
-  "dropboxLoginRequired": {
-    "message": "لم يتم العثور على رمز Dropbox. يرجى تسجيل الدخول في الإعدادات."
-  },
-  "dropboxSessionExpired": {
-    "message": "انتهت صلاحية جلسة Dropbox. يرجى إعادة تسجيل الدخول في الإعدادات."
-  },
-  "uploadFailedDropbox": {
-    "message": "فشل التحميل إلى Dropbox"
-  },
-  "uploadSuccessDropbox": {
-    "message": "تم حفظ $1 بنجاح في Dropbox!"
-  },
   "customUiScaleTitle": {
     "message": "نسبة المقياس المخصصة (50% - 150%)",
     "description": "Title for custom UI scale percentage input."
@@ -2297,14 +1713,6 @@
   },
   "settingsNotificationSectionTitle": {
     "message": "إعدادات الإشعارات"
-  },
-  "trustedUpdateSourcesTitle": {
-    "message": "مصادر التحديث الموثوقة",
-    "description": "Title for trusted update sources section in about page"
-  },
-  "updateSourceLabel": {
-    "message": "المصدر:",
-    "description": "Label for the update source in the update popup"
   },
   "cacheStorageTitle": {
     "message": "تخزين ذاكرة التخزين المؤقت"
@@ -2391,38 +1799,14 @@
   "autoDownloadVideoTitle": {
     "message": "فيديو"
   },
-  "autoDownloadAudioTitle": {
-    "message": "صوت"
-  },
-  "autoDownloadImageTitle": {
-    "message": "صورة"
-  },
   "autoDownloadStreamTitle": {
     "message": "بث"
   },
   "autoDownloadVideoExplain": {
     "message": "تنزيل ملفات الفيديو المكتشفة تلقائيًا."
   },
-  "autoDownloadAudioExplain": {
-    "message": "تنزيل ملفات الموسيقى والصوت المكتشفة تلقائيًا."
-  },
-  "autoDownloadImageExplain": {
-    "message": "تنزيل ملفات الصور المكتشفة تلقائيًا."
-  },
   "autoDownloadStreamExplain": {
     "message": "تنزيل بثورات HLS و DASH المكتشفة تلقائيًا."
-  },
-  "autoDownloadSubtitleTitle": {
-    "message": "الترجمة"
-  },
-  "autoDownloadSubtitleExplain": {
-    "message": "تنزيل ملفات الترجمة والنصوص المكتشفة تلقائيًا."
-  },
-  "autoDownloadFileTitle": {
-    "message": "ملف"
-  },
-  "autoDownloadFileExplain": {
-    "message": "تنزيل الملفات وروابط التنزيل المدعومة الأخرى تلقائيًا."
   },
   "autoDownloadAllDomainsTitle": {
     "message": "تمكين لجميع النطاقات / المواقع"
@@ -2518,42 +1902,6 @@
   "loadingQualities": {
     "message": "جاري تحميل الجودات...",
     "description": "Text shown while loading stream qualities"
-  },
-  "qualityModalTitle": {
-    "message": "اختر الجودة",
-    "description": "Title of quality selection modal"
-  },
-  "qualityModalTabVideo": {
-    "message": "فيديو",
-    "description": "Tab label for video quality"
-  },
-  "qualityModalTabAudio": {
-    "message": "صوت فقط",
-    "description": "Tab label for audio quality"
-  },
-  "qualityModalQualityLabel": {
-    "message": "الجودة / الدقة",
-    "description": "Label for quality resolution"
-  },
-  "qualityModalFormatLabel": {
-    "message": "الصيغة",
-    "description": "Label for file format"
-  },
-  "qualityModalCodecLabel": {
-    "message": "البرنامج المساعد",
-    "description": "Label for video codec"
-  },
-  "qualityModalAudioExplain": {
-    "message": "استخراج المسار الصوتي فقط من مصدر الفيديو",
-    "description": "Explanation for audio extraction"
-  },
-  "qualityModalCancelBtn": {
-    "message": "إلغاء",
-    "description": "Cancel button label in quality modal"
-  },
-  "qualityModalDownloadBtn": {
-    "message": "تنزيل",
-    "description": "Download button label in quality modal"
   },
   "selectButton": {
     "message": "تحديد",

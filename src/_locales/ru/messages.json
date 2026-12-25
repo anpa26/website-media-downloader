@@ -115,33 +115,9 @@
   "limitMediaListCustomExplain": {
     "message": "Введите пользовательский лимит медиафайлов (0 = все)"
   },
-  "errorTitle1": {
-    "message": "Что-то пошло не так!",
-    "description": "The 1st title of the error popup, randomly selects one of the titles when there is an error."
-  },
-  "errorTitle2": {
-    "message": "Ой!",
-    "description": "The 2nd title of the error popup."
-  },
-  "errorTitle3": {
-    "message": "Ой-ой!",
-    "description": "The 3rd title of the error popup."
-  },
   "errorTitle4": {
     "message": "Ошибка!",
     "description": "The 4th title of the error popup."
-  },
-  "errorTitle5": {
-    "message": "Упс, все сломалось!",
-    "description": "The 5th title of the error popup."
-  },
-  "errorTitle6": {
-    "message": "О нет!",
-    "description": "The 6th title of the error popup."
-  },
-  "offlineError": {
-    "message": "Скорее всего, загрузка не удалась, так как вы не в сети. Пожалуйста, проверьте подключение к Интернету и попробуйте еще раз.",
-    "description": "The error message shown when the user tries to download media while offline."
   },
   "reportIssue": {
     "message": "Сообщить о проблеме",
@@ -150,32 +126,6 @@
   "okButton": {
     "message": "ОК",
     "description": "The text of the OK button on the error popup."
-  },
-  "requestText": {
-    "message": "$METHOD$-запрос от $SOURCE$ в $TIME$",
-    "description": "The text that indicates the type of request made to load the media.",
-    "placeholders": {
-      "METHOD": {
-        "content": "$1",
-        "example": "GET"
-      },
-      "SOURCE": {
-        "content": "$2",
-        "example": "https://example.com/video.mp4"
-      },
-      "TIME": {
-        "content": "$3",
-        "example": "12:34"
-      }
-    }
-  },
-  "requestMethodUnknown": {
-    "message": "неизвестно",
-    "description": "The text shown when the request method is not recognized."
-  },
-  "requestSourceUnknown": {
-    "message": "неизвестный источник",
-    "description": "The text shown when the source of the request is not recognized."
   },
   "sizeText": {
     "message": "Размер",
@@ -188,10 +138,6 @@
   "copyURLSuccess": {
     "message": "URL успешно скопирован",
     "description": "The message when the URL is successfully copied to the clipboard."
-  },
-  "URLCopyError": {
-    "message": "Не удалось скопировать URL в буфер обмена",
-    "description": "The error message when the copy URL operation fails."
   },
   "previewMedia": {
     "message": "Предпросмотр",
@@ -209,31 +155,9 @@
     "message": "Это все, что мы смогли найти! Если вы не видите нужный медиафайл, попробуйте воспроизвести его и обновить список. Если он все еще не появляется, измените метод обнаружения медиа в настройках. Для получения дополнительной помощи нажмите кнопку справки в левом нижнем углу.",
     "description": "The text shown at the end of the media list in the popup."
   },
-  "endOfMediaListLink": {
-    "message": "Медиафайл не найден? Отправьте его сюда!",
-    "description": "The text of the link at the end of the media list to submit media that wasn't detected."
-  },
-  "listLoadError": {
-    "message": "Ошибка при получении медиа-запросов. Проблема: $ERROR$",
-    "description": "The error message when the media list fails to load.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "noMediaDetected": {
     "message": "На этой странице медиа не обнаружено. Чтобы обнаружить медиа, сначала воспроизведите видео или аудио, а затем обновите этот список. Если он все еще не появляется, попробуйте изменить метод обнаружения в настройках.",
     "description": "The message shown when no media is detected on the current page."
-  },
-  "listClearError": {
-    "message": "Ошибка при очистке списка медиа. Проблема: $ERROR$",
-    "description": "The error message when the media list fails to be cleared.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
   },
   "unknownSize": {
     "message": "Неизвестный размер",
@@ -292,18 +216,6 @@
     "message": "Настройки отображения",
     "description": "The title of the display settings section in the settings tab."
   },
-  "detectionMethodTitle": {
-    "message": "Метод обнаружения",
-    "description": "The title of the detection method section in the settings tab."
-  },
-  "needToRefreshListWarning": {
-    "message": "После изменения этого параметра нужно обновить список!",
-    "description": "The warning under the detection method title."
-  },
-  "detectionDisabledExplain": {
-    "message": "Если снять оба флажка, фильтрация не будет производиться, и будут показаны все запросы браузера (даже не относящиеся к медиа!).",
-    "description": "The explanation when detection is disabled."
-  },
   "urlDetectionExplain": {
     "message": "Обнаружение путем проверки того, содержит ли URL-адрес известный тип медиа (например, .mp4, .m3u8). Это быстро, но некоторые сайты не отдают медиа через такие URL-адреса, поэтому метод может обнаружить не все.",
     "description": "The explanation of the URL-based detection method."
@@ -354,17 +266,9 @@
   "downloadCompleteTitle": {
     "message": "Загрузка завершена"
   },
-  "browserDownloadExplain": {
-    "message": "Скачивание с использованием встроенного менеджера загрузок браузера. Это быстро и поддерживает докачку при обрыве связи, но работает только на некоторых сайтах и в определенных браузерах (Firefox для ПК).",
-    "description": "The explanation of the browser download method."
-  },
   "browserDownloadCheckbox": {
     "message": "Встроенная загрузка браузера",
     "description": "The label of the checkbox to enable the browser download method."
-  },
-  "fetchDownloadExplain": {
-    "message": "Скачивание с использованием Fetch API. Это работает на большинстве сайтов и в большинстве браузеров, но может быть медленнее.",
-    "description": "The explanation of the fetch download method."
   },
   "fetchDownloadCheckbox": {
     "message": "Fetch API",
@@ -378,14 +282,6 @@
     "message": "Попытка кэшировать ответ медиа, чтобы скачивание было быстрее и не требовало нового запроса к серверу. Может замедлить работу браузера.",
     "description": "The explanation of the media cache option."
   },
-  "mediaCacheExplainPrivate": {
-    "message": "Эта функция не используется, так как вы находитесь в режиме инкогнито.",
-    "description": "The explanation of why the media cache is disabled in private mode."
-  },
-  "mediaCacheCheckbox": {
-    "message": "Включить медиа-кэш",
-    "description": "The label of the checkbox to enable media cache."
-  },
   "hideSegmentsTitle": {
     "message": "Скрывать сегменты потока",
     "description": "The title of the hide stream segments section in the settings tab."
@@ -393,10 +289,6 @@
   "hideSegmentsExplain": {
     "message": "Прямые трансляции используют несколько небольших сегментов для доставки контента. Обычно требуется только манифест потока.",
     "description": "The explanation of the hide stream segments option."
-  },
-  "hideSegmentsCheckbox": {
-    "message": "Скрывать сегменты потока в списке медиа",
-    "description": "The label of the checkbox to hide stream segments."
   },
   "disableDeduplicationTitle": {
     "message": "Не удалять дубликаты из обнаруженного списка",
@@ -544,17 +436,9 @@
     "message": "Предпочтения скачивания потока",
     "description": "The title of the stream download preference section in the settings tab."
   },
-  "streamFileDownloadExplain": {
-    "message": "Скачать манифест потока (.m3u8, .mpd) напрямую. Для просмотра потребуется медиаплеер, например VLC.",
-    "description": "The explanation of the stream manifest download method."
-  },
   "streamFileDownloadCheckbox": {
     "message": "Скачать манифест потока",
     "description": "The label of the checkbox to enable the stream manifest download method."
-  },
-  "offlineDownloadExplain": {
-    "message": "Конвертировать поток в один офлайн-видеофайл (.ts или .zip) после его скачивания.",
-    "description": "The explanation of the offline video file download method."
   },
   "offlineDownloadChecbox": {
     "message": "Конвертировать в офлайн-видеофайл",
@@ -564,25 +448,13 @@
     "message": "Предпочтения качества потока",
     "description": "The title of the stream quality preference section in the settings tab."
   },
-  "askStreamQualityExplain": {
-    "message": "Всегда спрашивать, в каком качестве скачивать.",
-    "description": "The explanation of the 'Always ask' quality preference."
-  },
   "askStreamQualityCheckbox": {
     "message": "Всегда спрашивать меня",
     "description": "The label of the radio button to enable the 'Always ask' stream quality preference."
   },
-  "highestStreamQualityExplain": {
-    "message": "Всегда скачивать в максимально доступном качестве.",
-    "description": "The explanation of the 'Always highest' quality preference."
-  },
   "highestStreamQualityCheckbox": {
     "message": "Максимальное качество",
     "description": "The label of the radio button to enable the 'Always highest' stream quality preference."
-  },
-  "lowestStreamQualityExplain": {
-    "message": "Всегда скачивать в минимально доступном качестве.",
-    "description": "The explanation of the 'Always lowest' quality preference."
   },
   "lowestStreamQualityCheckbox": {
     "message": "Минимальное качество",
@@ -634,74 +506,6 @@
     "message": "Цвет интерфейса",
     "description": "The title of the interface color section in the settings tab."
   },
-  "creditsTitle": {
-    "message": "Авторы",
-    "description": "The title of the credits section in the settings tab."
-  },
-  "creditsDescription1": {
-    "message": "Website Media Downloader — это ",
-    "description": "The first part of the credits description."
-  },
-  "creditsDescription2": {
-    "message": "проект с открытым исходным кодом",
-    "description": "The second part of the credits description."
-  },
-  "creditsDescription3": {
-    "message": ", созданный ",
-    "description": "The third part of the credits description."
-  },
-  "creditsDescription4": {
-    "message": "и поддерживаемый anpa26",
-    "description": "The fourth part of the credits description."
-  },
-  "creditsDescription5": {
-    "message": ".",
-    "description": "The fifth part of the credits description."
-  },
-  "rateButton": {
-    "message": "Оценить",
-    "description": "The label of the button to rate the extension."
-  },
-  "shareButton": {
-    "message": "Поделиться",
-    "description": "The label of the button to share the extension."
-  },
-  "donateButton": {
-    "message": "Пожертвовать",
-    "description": "The label of the button to donate."
-  },
-  "mobileIncompatibleWarning": {
-    "message": "Несовместимо с некоторыми мобильными браузерами.",
-    "description": "The mobile incompatibility warning."
-  },
-  "permissionRequestTitle": {
-    "message": "Требуется разрешение",
-    "description": "The title of the permission request popup."
-  },
-  "permissionRequestDescription": {
-    "message": "Для правильной работы расширению требуется разрешение на доступ ко всем URL-адресам.",
-    "description": "The description of the permission request popup."
-  },
-  "grantPermissionButton": {
-    "message": "Предоставить разрешение",
-    "description": "The label of the grant permission button."
-  },
-  "denyPermissionButton": {
-    "message": "Не напоминать мне",
-    "description": "The label of the deny permission button."
-  },
-  "permissionGrantedMessage": {
-    "message": "Разрешение успешно предоставлено.",
-    "description": "The message when permission is granted."
-  },
-  "permissionDeniedMessage": {
-    "message": "В разрешении отказано.",
-    "description": "The message when permission is denied."
-  },
-  "permissionGrantFailedMessage": {
-    "message": "Не удалось предоставить разрешение.",
-    "description": "The message when permission grant fails."
-  },
   "mpdDownloadCompleteTitle": {
     "message": "Загрузка MPD завершена",
     "description": "The title of the MPD download complete notification."
@@ -750,34 +554,6 @@
     "message": "Качество потока",
     "description": "The label of the stream quality selection."
   },
-  "mediaPreviewSnackbar": {
-    "message": "Предпросмотр медиа работает не на всех сайтах.",
-    "description": "The media preview snackbar."
-  },
-  "mediaPreviewDontRemindMe": {
-    "message": "Не напоминать мне",
-    "description": "The action of the media preview snackbar."
-  },
-  "helpTooltip": {
-    "message": "Открыть справку",
-    "description": "The help tooltip."
-  },
-  "diagnosticDataPermissionDenied": {
-    "message": "В разрешении на отправку диагностических данных отказано.",
-    "description": "The message when diagnostic permission is denied."
-  },
-  "diagnosticDataSent": {
-    "message": "Диагностические данные успешно отправлены. Спасибо!",
-    "description": "The message when diagnostic data is sent."
-  },
-  "diagnosticDataSendError": {
-    "message": "При отправке диагностических данных произошла ошибка.",
-    "description": "The error message when sending diagnostic data fails."
-  },
-  "noRequestFoundError": {
-    "message": "Не удалось найти информацию о запросе в истории.",
-    "description": "The error message when a request is not found."
-  },
   "drmWarningTitle": {
     "message": "Обнаружен DRM",
     "description": "The DRM warning title."
@@ -793,54 +569,6 @@
   "drmWarningCancelButton": {
     "message": "Отмена",
     "description": "The DRM cancel button."
-  },
-  "ratingBannerText": {
-    "message": "Если вам нравится это расширение, пожалуйста, оцените его. Спасибо!",
-    "description": "The rating banner text."
-  },
-  "ratingBannerRateButton": {
-    "message": "Оценить сейчас",
-    "description": "The rate now button of the rating banner."
-  },
-  "ratingBannerDismissButton": {
-    "message": "Закрыть",
-    "description": "The dismiss button of the rating banner."
-  },
-  "ratingBannerDontShowAgainButton": {
-    "message": "Больше не показывать",
-    "description": "The don't show again button of the rating banner."
-  },
-  "ratingBannerRemindMeLaterButton": {
-    "message": "Напомнить через неделю",
-    "description": "The remind later button of the rating banner."
-  },
-  "youtubeDialogAskTitle": {
-    "message": "Вы пытаетесь скачать с YouTube?",
-    "description": "The YouTube dialog title."
-  },
-  "youtubeDialogAskMessage": {
-    "message": "Скачивание с YouTube напрямую не поддерживается в этом расширении.",
-    "description": "The YouTube dialog message."
-  },
-  "youtubeDialogAskOkButton": {
-    "message": "Да",
-    "description": "The yes button of the YouTube dialog."
-  },
-  "youtubeDialogDownloaderPCTitle": {
-    "message": "Попробуйте yt-dlp",
-    "description": "The yt-dlp guide title."
-  },
-  "youtubeDialogDownloaderPCMessage": {
-    "message": "Вы можете использовать yt-dlp для скачивания видео с YouTube на ПК.",
-    "description": "The yt-dlp guide message."
-  },
-  "youtubeDialogDownloaderAndroidTitle": {
-    "message": "Попробуйте Seal",
-    "description": "The Seal Android guide title."
-  },
-  "youtubeDialogDownloaderAndroidMessage": {
-    "message": "Вы можете использовать Seal для скачивания видео с YouTube на Android.",
-    "description": "The Seal Android guide message."
   },
   "filenameTemplateTitle": {
     "message": "Шаблон имени файла",
@@ -1016,10 +744,6 @@
     "message": "Сканировать QR-код",
     "description": "The headline of the QR code dialog."
   },
-  "qrCodeDialogDescription": {
-    "message": "Отсканируйте этот QR-код телефоном, чтобы открыть URL-адрес медиа.",
-    "description": "The description in the QR code dialog."
-  },
   "qrCodeDialogOpenButton": {
     "message": "Открыть",
     "description": "The text of the Open button in the QR code dialog."
@@ -1102,10 +826,6 @@
     "message": "Фоновая загрузка",
     "description": "The title of the background download setting."
   },
-  "themeColorApplied": {
-    "message": "Цвет темы применен!",
-    "description": "The message shown in a snackbar when a theme color is applied."
-  },
   "themeModeTitle": {
     "message": "Режим темы",
     "description": "Title for the theme mode setting."
@@ -1129,10 +849,6 @@
   "themeModePitchBlack": {
     "message": "Абсолютно чёрная",
     "description": "Pitch Black theme mode option."
-  },
-  "openInNewTabHelper": {
-    "message": "Открыть настройки в новой вкладке",
-    "description": "The helper text for the button to open settings in a new tab."
   },
   "backgroundDownloadExplain": {
     "message": "Позволяет загрузкам продолжаться в фоновом режиме. Если отключено, загрузки будут выполняться во всплывающем окне и остановятся, если оно будет закрыто (на мобильных устройствах не открываются новые вкладки).",
@@ -1278,10 +994,6 @@
     "message": "Создать шаблон автоматически",
     "description": "Tooltip for the auto-generate template button."
   },
-  "downloadPreparing": {
-    "message": "Подготовка...",
-    "description": "Added to eliminate inline text."
-  },
   "downloadWaiting": {
     "message": "Ожидание других вкладок...",
     "description": "Status text while waiting for other tabs."
@@ -1294,25 +1006,13 @@
     "message": "Получение метаданных файла...",
     "description": "Status text while fetching metadata."
   },
-  "downloadProcessing": {
-    "message": "Обработка...",
-    "description": "Status title during reconstruction."
-  },
   "downloadReconstructing": {
     "message": "Восстановление медиафайла из сегментов. Это может занять некоторое время в зависимости от размера файла.",
     "description": "Added to eliminate inline text."
   },
-  "downloadReadyTitle": {
-    "message": "Загрузка готова!",
-    "description": "Status title when file is ready."
-  },
   "downloadReadyText": {
     "message": "Ваш файл готов к сохранению.",
     "description": "Status text when file is ready."
-  },
-  "downloadStartedTitle": {
-    "message": "Загрузка началась!",
-    "description": "Status title when download starts."
   },
   "downloadStartedText": {
     "message": "Ваш файл сохраняется на устройство. Теперь вы можете закрыть эту вкладку.",
@@ -1330,10 +1030,6 @@
     "message": "Ошибка обработки",
     "description": "Title when processing fails."
   },
-  "downloadDatabaseError": {
-    "message": "Ошибка базы данных",
-    "description": "Title when database connection fails."
-  },
   "downloadDatabaseErrorText": {
     "message": "не удалось получить информацию о файле из базы данных.",
     "description": "Error text for database failure."
@@ -1341,22 +1037,6 @@
   "downloadUnexpectedError": {
     "message": "Непредвиденная ошибка",
     "description": "Title for unexpected errors."
-  },
-  "saveToDevice": {
-    "message": "Сохранить на устройство",
-    "description": "Added to eliminate inline text."
-  },
-  "closeTab": {
-    "message": "Закрыть вкладку",
-    "description": "Added to eliminate inline text."
-  },
-  "downloadAutoCloseText": {
-    "message": "Эта вкладка закроется автоматически после начала загрузки.",
-    "description": "Added to eliminate inline text."
-  },
-  "streamDownloadingTitle": {
-    "message": "Скачивание потока",
-    "description": "Status header during stream download."
   },
   "streamDownloadCompleteTitle": {
     "message": "Загрузка завершена!",
@@ -1366,10 +1046,6 @@
     "message": "Ваш файл был сохранен.",
     "description": "Status text when stream is saved."
   },
-  "streamNoUrlError": {
-    "message": "URL-адрес не предоставлен.",
-    "description": "Error when stream URL is missing."
-  },
   "searchLabel": {
     "message": "Поиск по имени или формату",
     "description": "Label for search bar."
@@ -1377,26 +1053,6 @@
   "downloadStartedSnackbar": {
     "message": "Загрузка началась...",
     "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadReconstructingSegments": {
-    "message": "Восстановление файла: собрано $COUNT$ сегментов...",
-    "description": "Progress message while gathering segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
-  },
-  "downloadAssembling": {
-    "message": "Сборка $COUNT$ сегментов...",
-    "description": "Progress message while assembling segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "saveFileLabel": {
     "message": "Сохранить",
@@ -1431,17 +1087,9 @@
     "message": "Неподдерживаемый тип представления аудио",
     "description": "Technical error for unsupported audio type."
   },
-  "zipEmptyError": {
-    "message": "Не удалось скачать ни один из выбранных файлов, или ZIP-архив пуст.",
-    "description": "Error message when ZIP creation results in an empty or failed file."
-  },
   "metadataNotFoundError": {
     "message": "Метаданные загрузки не найдены в базе данных.",
     "description": "Error message for missing DB record."
-  },
-  "sessionRequestNotFoundError": {
-    "message": "Детали запроса не найдены в хранилище сессии.",
-    "description": "Error message for missing session data."
   },
   "serverErrorStatus": {
     "message": "Ошибка сервера: $STATUS$",
@@ -1459,10 +1107,6 @@
   },
   "downloadButton": {
     "message": "Скачать",
-    "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadErrorLabel": {
-    "message": "Ошибка загрузки",
     "description": "Updated/Added during UI string localization audit."
   },
   "idbOpenError": {
@@ -1490,14 +1134,6 @@
       }
     }
   },
-  "streamInitializing": {
-    "message": "Инициализация скачивания потока",
-    "description": "Added to eliminate inline text."
-  },
-  "fetchingDetails": {
-    "message": "Получение деталей...",
-    "description": "Added to eliminate inline text."
-  },
   "preparingManifest": {
     "message": "Подготовка манифеста...",
     "description": "Added to eliminate inline text."
@@ -1505,10 +1141,6 @@
   "extensionName": {
     "message": "Website Media Downloader",
     "description": "The name of the extension."
-  },
-  "leadDeveloperRole": {
-    "message": "Ведущий разработчик",
-    "description": "Developer attribution string."
   },
   "leadDeveloperDescription": {
     "message": "Ведущий разработчик, ответственный за дальнейшее развитие и эволюцию расширения. Руководит постоянными улучшениями и новыми дополнениями, определяя его направление и поддерживая общее качество.",
@@ -1525,10 +1157,6 @@
   "legacyContributionsTitle": {
     "message": "Предыдущий вклад",
     "description": "About page title."
-  },
-  "legacyContributorRole": {
-    "message": "Предыдущий контрибьютор",
-    "description": "Contributor attribution string."
   },
   "legacyContributorDescription": {
     "message": "Внёс вклад в первоначальную разработку основного движка проекта и заложил основу его начальной архитектуры и функциональности. Эта ранняя работа стала отправной точкой для дальнейшего развития проекта.",
@@ -1655,15 +1283,6 @@
       }
     }
   },
-  "audioExtractionFailed": {
-    "message": "Ошибка извлечения аудио. $ERROR$",
-    "description": "Error message when audio extraction fails.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "qualityResolutionBandwidthSize": {
     "message": "$RESOLUTION$ ($BANDWIDTH$ кбит/с, $SIZE$)",
     "description": "Stream quality option label.",
@@ -1753,10 +1372,6 @@
     "message": "В Period MPD отсутствует AdaptationSet для аудио/видео.",
     "description": "Error message when no media streams are found in MPD."
   },
-  "getStarted": {
-    "message": "Начать",
-    "description": "Label for the get started button"
-  },
   "applyChangesPrompt": {
     "message": "Применить изменения?",
     "description": "Prompt in the bottom bar when settings are modified."
@@ -1764,10 +1379,6 @@
   "applyButton": {
     "message": "Применить",
     "description": "Button to confirm and save setting changes."
-  },
-  "settingsApplied": {
-    "message": "Настройки успешно применены",
-    "description": "Snackbar message after settings are saved."
   },
   "deleteAllConfirmTitle": {
     "message": "Подтверждение удаления",
@@ -1795,30 +1406,6 @@
     "message": "Обновить",
     "description": "Text for the update button in the notification bar."
   },
-  "updateLaterButton": {
-    "message": "Позже",
-    "description": "Text for the later button in the update dialog."
-  },
-  "updateDialogMessage": {
-    "message": "Версия $VERSION$ доступна. Хотите обновить сейчас?",
-    "description": "Message shown in the update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
-  "updateDialogFirefoxMessage": {
-    "message": "Обнаружена версия $VERSION$. Расширение обновится автоматически в фоновом режиме, если включено автообновление. Пожалуйста, откройте расширение заново через некоторое время.",
-    "description": "Message shown in Firefox update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
   "checkUpdateButton": {
     "message": "Проверить обновления",
     "description": "Text for the manual update check button in the about page."
@@ -1838,14 +1425,6 @@
   "settingsAdvancedSectionTitle": {
     "message": "Расширенные Настройки",
     "description": "The title of the advanced settings section in the settings tab."
-  },
-  "cleanViewTitle": {
-    "message": "Чистый вид настроек",
-    "description": "The title of the clean settings view switch in the settings tab."
-  },
-  "cleanViewExplain": {
-    "message": "Группирует настройки в выпадающие списки для более аккуратного вида.",
-    "description": "The explanation of the clean settings view option."
   },
   "settingsLayoutTitle": {
     "message": "Оформление меню настроек",
@@ -1923,97 +1502,6 @@
     "message": "Конвертация в MP4...",
     "description": "Message shown when muxing TS to MP4."
   },
-  "streamToMp4Title": {
-    "message": "Сохранять поток как MP4",
-    "description": "Title for the stream to MP4 conversion setting."
-  },
-  "streamToMp4Explain": {
-    "message": "Гарантирует, что загруженные видео можно будет легко воспроизводить на телефонах, телевизорах и в большинстве медиаплееров.",
-    "description": "Explanation for the stream to MP4 conversion setting."
-  },
-  "settingsCloudSectionTitle": {
-    "message": "Настройки облака",
-    "description": "Title for the cloud integration settings section."
-  },
-  "saveToGDriveTitle": {
-    "message": "Сохранить на Google Диск",
-    "description": "Title for the setting to save downloads to Google Drive."
-  },
-  "saveToGDriveExplain": {
-    "message": "Загружайте скачанные файлы прямо на свой Google Диск.",
-    "description": "Explanation for the Google Drive saving setting."
-  },
-  "gdriveStreamTitle": {
-    "message": "Прямая загрузка",
-    "description": "Title for the stream upload setting."
-  },
-  "gdriveStreamExplain": {
-    "message": "Загружать фрагменты в облако сразу во время скачивания. Рекомендуется для больших файлов.",
-    "description": "Explanation for the stream upload setting."
-  },
-  "streamUploadMethodWarning": {
-    "message": "Примечание: потоковая загрузка лучше всего работает с методом скачивания 'Fetch'.",
-    "description": "Warning shown when stream upload is enabled but native download method is selected."
-  },
-  "gdriveAccountTitle": {
-    "message": "Аккаунт Google Диска",
-    "description": "Title for the Google Drive account management section."
-  },
-  "gdriveLoginButton": {
-    "message": "Войти",
-    "description": "Label for the Google Drive login button."
-  },
-  "gdriveLogoutButton": {
-    "message": "Выйти",
-    "description": "Label for the Google Drive logout button."
-  },
-  "uploadingToGDrive": {
-    "message": "Загрузка $1 на Google Диск...",
-    "description": "Status message when uploading a file to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadSuccessGDrive": {
-    "message": "$1 успешно сохранено на Google Диск!",
-    "description": "Status message when a file is successfully uploaded to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadingToDropbox": {
-    "message": "Загрузка $1 в Dropbox...",
-    "description": "Snackbar message when uploading a file to Dropbox",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadFailedGDrive": {
-    "message": "Ошибка облачной загрузки",
-    "description": "Status message when a Google Drive upload fails."
-  },
-  "gdriveLoginRequired": {
-    "message": "Требуется вход в Google Диск. Пожалуйста, проверьте настройки.",
-    "description": "Error message when Google Drive login is missing."
-  },
-  "gdriveSessionExpired": {
-    "message": "Сессия Google Диска истекла. Пожалуйста, войдите снова в настройках.",
-    "description": "Error message when Google Drive session expires."
-  },
-  "uploadingToGDriveShort": {
-    "message": "Загрузка в облако...",
-    "description": "Short status message for cloud upload."
-  },
-  "uploadSuccessGDriveTitle": {
-    "message": "Загрузка завершена!",
-    "description": "Title message for successful cloud upload."
-  },
   "uploadPausedTitle": {
     "message": "Загрузка приостановлена",
     "description": "Title shown when cloud upload is paused."
@@ -2021,10 +1509,6 @@
   "uploadCancelledTitle": {
     "message": "Загрузка отменена",
     "description": "Title shown when cloud upload is cancelled."
-  },
-  "uploadCancelledText": {
-    "message": "Облачная загрузка была отменена.",
-    "description": "Message shown when cloud upload is cancelled."
   },
   "pausedStatus": {
     "message": "Приостановлено",
@@ -2061,14 +1545,6 @@
     "message": "Запустить тест",
     "description": "Text of the run speed test button."
   },
-  "downloadSpeed": {
-    "message": "Скорость скачивания",
-    "description": "Label for download speed."
-  },
-  "uploadSpeed": {
-    "message": "Скорость отдачи",
-    "description": "Label for upload speed."
-  },
   "speedTestStatusTestingDownload": {
     "message": "Тестирование скорости скачивания...",
     "description": "Status text while testing download speed."
@@ -2096,12 +1572,6 @@
   },
   "sortOldest": {
     "message": "Сначала старые"
-  },
-  "sortLetter": {
-    "message": "Letter (A-Z)"
-  },
-  "sortNumber": {
-    "message": "Number"
   },
   "sortLetterAsc": {
     "message": "Буква (A-Z)"
@@ -2132,12 +1602,6 @@
   "uploadResumedTitle": {
     "message": "Загрузка возобновлена"
   },
-  "uploadingToCloudTitle": {
-    "message": "Загрузка в облако..."
-  },
-  "openSettingsButton": {
-    "message": "Открыть настройки"
-  },
   "downloadComplete": {
     "message": "Загрузка завершена"
   },
@@ -2148,42 +1612,6 @@
         "content": "$1"
       }
     }
-  },
-  "dropboxLogoutButton": {
-    "message": "Выйти"
-  },
-  "dropboxLoginButton": {
-    "message": "Войти"
-  },
-  "saveToDropboxTitle": {
-    "message": "Сохранить в Dropbox"
-  },
-  "saveToDropboxExplain": {
-    "message": "Сохраняйте файлы в Dropbox вместо вашего устройства."
-  },
-  "dropboxStreamTitle": {
-    "message": "Потоковая загрузка в Dropbox"
-  },
-  "dropboxStreamExplain": {
-    "message": "Загружайте части напрямую в Dropbox во время скачивания."
-  },
-  "dropboxAccountTitle": {
-    "message": "Учетная запись Dropbox"
-  },
-  "cloudSaveLocation": {
-    "message": "Место сохранения"
-  },
-  "cloudSaveLocationDesc": {
-    "message": "Выберите, где сохранять загрузки."
-  },
-  "cloudSaveLocal": {
-    "message": "Только локальное устройство"
-  },
-  "cloudSaveGDrive": {
-    "message": "Google Drive"
-  },
-  "cloudSaveDropbox": {
-    "message": "Dropbox"
   },
   "subtitleConversionTitle": {
     "message": "Конвертировать субтитры в",
@@ -2251,18 +1679,6 @@
   "downloadReconstructingSegment": {
     "message": "Восстановление сегмента $1..."
   },
-  "dropboxLoginRequired": {
-    "message": "Токен Dropbox не найден. Пожалуйста, войдите в настройки."
-  },
-  "dropboxSessionExpired": {
-    "message": "Срок действия сеанса Dropbox истек. Пожалуйста, войдите снова в настройки."
-  },
-  "uploadFailedDropbox": {
-    "message": "Не удалось загрузить в Dropbox"
-  },
-  "uploadSuccessDropbox": {
-    "message": "Успешно сохранено $1 в Dropbox!"
-  },
   "customUiScaleTitle": {
     "message": "Пользовательский процент масштаба (50% - 150%)",
     "description": "Title for custom UI scale percentage input."
@@ -2297,14 +1713,6 @@
   },
   "settingsNotificationSectionTitle": {
     "message": "Настройки уведомлений"
-  },
-  "trustedUpdateSourcesTitle": {
-    "message": "Надежные источники обновлений",
-    "description": "Title for trusted update sources section in about page"
-  },
-  "updateSourceLabel": {
-    "message": "Источник:",
-    "description": "Label for the update source in the update popup"
   },
   "cacheStorageTitle": {
     "message": "Хранилище кэша"
@@ -2391,38 +1799,14 @@
   "autoDownloadVideoTitle": {
     "message": "Видео"
   },
-  "autoDownloadAudioTitle": {
-    "message": "Аудио"
-  },
-  "autoDownloadImageTitle": {
-    "message": "Изображение"
-  },
   "autoDownloadStreamTitle": {
     "message": "Поток"
   },
   "autoDownloadVideoExplain": {
     "message": "Автоматически скачивать обнаруженные видеофайлы."
   },
-  "autoDownloadAudioExplain": {
-    "message": "Автоматически скачивать обнаруженные музыкальные и аудиофайлы."
-  },
-  "autoDownloadImageExplain": {
-    "message": "Автоматически скачивать обнаруженные изображения."
-  },
   "autoDownloadStreamExplain": {
     "message": "Автоматически скачивать обнаруженные трансляции HLS и DASH."
-  },
-  "autoDownloadSubtitleTitle": {
-    "message": "Субтитры"
-  },
-  "autoDownloadSubtitleExplain": {
-    "message": "Автоматически скачивать обнаруженные файлы субтитров."
-  },
-  "autoDownloadFileTitle": {
-    "message": "Файл"
-  },
-  "autoDownloadFileExplain": {
-    "message": "Автоматически скачивать другие поддерживаемые файлы и ссылки на скачивание."
   },
   "autoDownloadAllDomainsTitle": {
     "message": "Включить для всех доменов / сайтов"
@@ -2518,42 +1902,6 @@
   "loadingQualities": {
     "message": "Загрузка качества...",
     "description": "Text shown while loading stream qualities"
-  },
-  "qualityModalTitle": {
-    "message": "Выберите качество",
-    "description": "Title of quality selection modal"
-  },
-  "qualityModalTabVideo": {
-    "message": "Видео",
-    "description": "Tab label for video quality"
-  },
-  "qualityModalTabAudio": {
-    "message": "Только аудио",
-    "description": "Tab label for audio quality"
-  },
-  "qualityModalQualityLabel": {
-    "message": "Качество / Разрешение",
-    "description": "Label for quality resolution"
-  },
-  "qualityModalFormatLabel": {
-    "message": "Формат",
-    "description": "Label for file format"
-  },
-  "qualityModalCodecLabel": {
-    "message": "Кодек",
-    "description": "Label for video codec"
-  },
-  "qualityModalAudioExplain": {
-    "message": "Извлечь только аудиодорожку из видеоисточника",
-    "description": "Explanation for audio extraction"
-  },
-  "qualityModalCancelBtn": {
-    "message": "Отмена",
-    "description": "Cancel button label in quality modal"
-  },
-  "qualityModalDownloadBtn": {
-    "message": "Скачать",
-    "description": "Download button label in quality modal"
   },
   "selectButton": {
     "message": "Выбрать",

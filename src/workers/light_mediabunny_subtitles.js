@@ -41,5 +41,5 @@ async function embedSubtitlesWithLibAV(videoBlob, subData, containerFormat, file
     const blob = new Blob([buffer], { type: 'video/mp4' });
     if (returnBlob) return blob;
     const finalFilename = filename.replace(/\.[^/.]+$/, '') + '.mp4';
-    await finalizeDownload(blob, finalFilename, downloadMethod, loadingBar, false, false);
+    await finalizeDownload(blob, finalFilename, downloadMethod, loadingBar);
 }

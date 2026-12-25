@@ -109,11 +109,3 @@ function ensureScriptLoaded(src, globalVarName) {
   });
   return janji;
 }
-
-function muatSkripBerurutan(daftarSkrip) {
-  let rantai = Promise.resolve();
-  for (const [src, jenengGlobal] of daftarSkrip) {
-    rantai = rantai.then(() => ensureScriptLoaded(src, jenengGlobal));
-  }
-  return rantai;
-}

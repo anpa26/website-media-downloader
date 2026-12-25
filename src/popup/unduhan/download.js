@@ -291,7 +291,7 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
             const zipName = `${newName.replace(/\.[a-zA-Z0-9]+$/, '')}.zip`;
 
             if (typeof finalizeDownload === 'function') {
-                await finalizeDownload(zipBlob, zipName, downloadMethod, loadingBar, false, false);
+                await finalizeDownload(zipBlob, zipName, downloadMethod, loadingBar);
             } else {
                 const blobUrl = URL.createObjectURL(zipBlob);
                 const a = document.createElement("a");
@@ -410,7 +410,7 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
             const blobUrl = URL.createObjectURL(new Blob([text], {type: mimeType}));
             if (typeof finalizeDownload === 'function') {
                 const blob = new Blob([text], {type: mimeType});
-                await finalizeDownload(blob, newName, downloadMethod, loadingBar, false, false);
+                await finalizeDownload(blob, newName, downloadMethod, loadingBar);
             } else {
                 if (downloadMethod === 'browser') {
                     const id = await browser.downloads.download({ url: blobUrl, filename: newName, saveAs: false });
@@ -437,8 +437,6 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
     }
 
     const isStream = url.toLowerCase().includes('.m3u8') || url.toLowerCase().includes('.mpd');
-    const cloudSettings = await browser.storage.local.get(['save-to-gdrive', 'save-to-dropbox']);
-    const cloudEnabled = cloudSettings['save-to-gdrive'] === '1' || cloudSettings['save-to-dropbox'] === '1';
 
     if (audioUrl) {
         if (statusInfo) statusInfo.textContent = browser.i18n.getMessage("startingDownload") || "Starting download...";
@@ -625,7 +623,7 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
         if (itemTersimpen) uiCache.set(streamJob.jobId, itemTersimpen);
       }
       return;
-    } else if (bgDownloadEnabled && downloadMethod === 'browser' && !cloudEnabled && !skipHttpErrorsOn) {
+    } else if (bgDownloadEnabled && downloadMethod === 'browser' && !skipHttpErrorsOn) {
 
       let downloadUrl = url;
       try {
@@ -726,7 +724,7 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
           const blob = new Blob(chunks);
 
           const downloadMethod = await browser.storage.local.get('download-method').then(res => res['download-method'] || 'browser');
-          await finalizeDownload(blob, newName, downloadMethod, loadingBar, false, false);
+          await finalizeDownload(blob, newName, downloadMethod, loadingBar);
 
           if (showNotif) {
             try {

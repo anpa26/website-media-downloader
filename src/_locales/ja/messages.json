@@ -115,33 +115,9 @@
   "limitMediaListCustomExplain": {
     "message": "カスタムメディア制限を入力 (0 = すべて)"
   },
-  "errorTitle1": {
-    "message": "問題が発生しました！",
-    "description": "The 1st title of the error popup, randomly selects one of the titles when there is an error."
-  },
-  "errorTitle2": {
-    "message": "おっと！",
-    "description": "The 2nd title of the error popup."
-  },
-  "errorTitle3": {
-    "message": "あらら！",
-    "description": "The 3rd title of the error popup."
-  },
   "errorTitle4": {
     "message": "エラー！",
     "description": "The 4th title of the error popup."
-  },
-  "errorTitle5": {
-    "message": "壊れてしまいました！",
-    "description": "The 5th title of the error popup."
-  },
-  "errorTitle6": {
-    "message": "なんてことだ！",
-    "description": "The 6th title of the error popup."
-  },
-  "offlineError": {
-    "message": "オフラインのためダウンロードに失敗した可能性があります。インターネット接続を確認して再試行してください。",
-    "description": "The error message shown when the user tries to download media while offline."
   },
   "reportIssue": {
     "message": "問題を報告する",
@@ -150,32 +126,6 @@
   "okButton": {
     "message": "OK",
     "description": "The text of the OK button on the error popup."
-  },
-  "requestText": {
-    "message": "$TIME$ に $SOURCE$ から $METHOD$ リクエスト",
-    "description": "The text that indicates the type of request made to load the media.",
-    "placeholders": {
-      "METHOD": {
-        "content": "$1",
-        "example": "GET"
-      },
-      "SOURCE": {
-        "content": "$2",
-        "example": "https://example.com/video.mp4"
-      },
-      "TIME": {
-        "content": "$3",
-        "example": "12:34"
-      }
-    }
-  },
-  "requestMethodUnknown": {
-    "message": "不明",
-    "description": "The text shown when the request method is not recognized."
-  },
-  "requestSourceUnknown": {
-    "message": "不明なソース",
-    "description": "The text shown when the source of the request is not recognized."
   },
   "sizeText": {
     "message": "サイズ",
@@ -188,10 +138,6 @@
   "copyURLSuccess": {
     "message": "URLをクリップボードにコピーしました",
     "description": "The message when the URL is successfully copied to the clipboard."
-  },
-  "URLCopyError": {
-    "message": "URLをクリップボードにコピーできませんでした",
-    "description": "The error message when the copy URL operation fails."
   },
   "previewMedia": {
     "message": "プレビュー",
@@ -209,31 +155,9 @@
     "message": "見つかったメディアは以上です！探しているメディアが表示されない場合は、メディアを再生してからリストを更新してみてください。それでも表示されない場合は、設定でメディア検出方法を変更してください。ヘルプが必要な場合は、左下の「？」ボタンをクリックしてください。",
     "description": "The text shown at the end of the media list in the popup."
   },
-  "endOfMediaListLink": {
-    "message": "メディアが見つかりませんか？こちらから報告してください！",
-    "description": "The text of the link at the end of the media list to submit media that wasn't detected."
-  },
-  "listLoadError": {
-    "message": "メディアリクエストの取得中にエラーが発生しました。エラー内容: $ERROR$",
-    "description": "The error message when the media list fails to load.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "noMediaDetected": {
     "message": "このページでメディアは検出されませんでした。メディアを検出するには、まずビデオまたはオーディオの再生を開始してから、このリストを更新してください。それでも表示されない場合は、設定で検出方法を変更してみてください。",
     "description": "The message shown when no media is detected on the current page."
-  },
-  "listClearError": {
-    "message": "メディアリストの消去中にエラーが発生しました。エラー内容: $ERROR$",
-    "description": "The error message when the media list fails to be cleared.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
   },
   "unknownSize": {
     "message": "不明なサイズ",
@@ -292,18 +216,6 @@
     "message": "表示設定",
     "description": "The title of the display settings section in the settings tab."
   },
-  "detectionMethodTitle": {
-    "message": "検出方法",
-    "description": "The title of the detection method section in the settings tab."
-  },
-  "needToRefreshListWarning": {
-    "message": "これを変更した後は、「リストを更新」をクリックして変更を反映させてください！",
-    "description": "The warning under the detection method title."
-  },
-  "detectionDisabledExplain": {
-    "message": "両方のオプションのチェックを外すと、フィルタリングが行われず、ブラウザのすべてのリクエスト（メディア以外のリクエストも！）が表示されます。",
-    "description": "The explanation when detection is disabled."
-  },
   "urlDetectionExplain": {
     "message": "URLに既知のメディアタイプ（例：.mp4、.m3u8）が含まれているかどうかを確認して検出します。高速ですが、一部のサイトではこのようなURLでメディアを提供していないため、すべてを検出できない場合があります。",
     "description": "The explanation of the URL-based detection method."
@@ -354,17 +266,9 @@
   "downloadCompleteTitle": {
     "message": "ダウンロード完了"
   },
-  "browserDownloadExplain": {
-    "message": "ブラウザのネイティブダウンロードマネージャーを使用してメディアをダウンロードします。高速で切断にも対応していますが、一部のサイトとブラウザ（PC用Firefoxなど）でのみ動作します。",
-    "description": "The explanation of the browser download method."
-  },
   "browserDownloadCheckbox": {
     "message": "ネイティブブラウザダウンロード",
     "description": "The label of the checkbox to enable the browser download method."
-  },
-  "fetchDownloadExplain": {
-    "message": "Fetch APIを使用してメディアをダウンロードします。ほとんどのサイトとブラウザで動作しますが、低速になる場合があり、切断にはあまり強くありません。",
-    "description": "The explanation of the fetch download method."
   },
   "fetchDownloadCheckbox": {
     "message": "Fetch API",
@@ -378,14 +282,6 @@
     "message": "メディアのレスポンスを保存して、サーバーにリクエストせずにダウンロードできるようにします。ダウンロードは速くなりますが、ブラウザが重くなる可能性があります。拡張機能に問題がある場合やページがフリーズする場合は、これを無効にしてください。",
     "description": "The explanation of the media cache option."
   },
-  "mediaCacheExplainPrivate": {
-    "message": "プライベートブラウジングモードのため、現在この機能は使用できません。この設定を使用または変更するには、非プライベートウィンドウから拡張機能とメディアを開いてください。",
-    "description": "The explanation of why the media cache is disabled in private mode."
-  },
-  "mediaCacheCheckbox": {
-    "message": "メディアキャッシュを有効にする",
-    "description": "The label of the checkbox to enable media cache."
-  },
   "hideSegmentsTitle": {
     "message": "ストリームセグメントを非表示にする",
     "description": "The title of the hide stream segments section in the settings tab."
@@ -393,10 +289,6 @@
   "hideSegmentsExplain": {
     "message": "ライブストリームは、コンテンツを細かく配信するために複数のセグメントを使用します。通常はストリームマニフェストのみが必要なため、セグメントを非表示にしてリストを整理できます。",
     "description": "The explanation of the hide stream segments option."
-  },
-  "hideSegmentsCheckbox": {
-    "message": "メディアリスト内のストリームセグメントを非表示にする",
-    "description": "The label of the checkbox to hide stream segments."
   },
   "disableDeduplicationTitle": {
     "message": "検出されたリストの重複排除を行わない",
@@ -544,17 +436,9 @@
     "message": "ストリームダウンロード設定",
     "description": "The title of the stream download preference section in the settings tab."
   },
-  "streamFileDownloadExplain": {
-    "message": "ストリームマニフェストファイル（.m3u8、.mpd）を直接ダウンロードします。視聴するには、これらのフォーマットをサポートするメディアプレーヤー（VLCなど）が必要です。軽量なダウンロードですが、再生するにはオンラインでサーバーが稼働している必要があります。一部のサーバーでは、この方法での再生をブロックしています。",
-    "description": "The explanation of the stream manifest download method."
-  },
   "streamFileDownloadCheckbox": {
     "message": "ストリームマニフェストをダウンロード",
     "description": "The label of the checkbox to enable the stream manifest download method."
-  },
-  "offlineDownloadExplain": {
-    "message": "ダウンロード後にストリームを単一のオフラインビデオファイル（.tsまたは.zip）に変換します。時間とストレージ容量が必要になりますが、作成されたファイルはオフラインで視聴できます。",
-    "description": "The explanation of the offline video file download method."
   },
   "offlineDownloadChecbox": {
     "message": "オフラインビデオファイルに変換",
@@ -564,25 +448,13 @@
     "message": "ストリーム品質設定",
     "description": "The title of the stream quality preference section in the settings tab."
   },
-  "askStreamQualityExplain": {
-    "message": "ストリームをダウンロードする際、常にどの品質でダウンロードするかを確認します。",
-    "description": "The explanation of the 'Always ask' quality preference."
-  },
   "askStreamQualityCheckbox": {
     "message": "常に確認する",
     "description": "The label of the radio button to enable the 'Always ask' stream quality preference."
   },
-  "highestStreamQualityExplain": {
-    "message": "ストリームの最高画質を常にダウンロードします。画質は良くなりますが、ファイルサイズが大きくなり、ダウンロードに時間がかかります。",
-    "description": "The explanation of the 'Always highest' quality preference."
-  },
   "highestStreamQualityCheckbox": {
     "message": "最高画質",
     "description": "The label of the radio button to enable the 'Always highest' stream quality preference."
-  },
-  "lowestStreamQualityExplain": {
-    "message": "ストリームの最低画質を常にダウンロードします。画質は低くなりますが、ファイルサイズが小さくなり、ダウンロードが速くなります。",
-    "description": "The explanation of the 'Always lowest' quality preference."
   },
   "lowestStreamQualityCheckbox": {
     "message": "最低画質",
@@ -633,74 +505,6 @@
   "colorPickerTitle": {
     "message": "インターフェースの色",
     "description": "The title of the interface color section in the settings tab."
-  },
-  "creditsTitle": {
-    "message": "クレジット",
-    "description": "The title of the credits section in the settings tab."
-  },
-  "creditsDescription1": {
-    "message": "Website Media Downloaderは、",
-    "description": "The first part of the credits description."
-  },
-  "creditsDescription2": {
-    "message": "オープンソースプロジェクト",
-    "description": "The second part of the credits description."
-  },
-  "creditsDescription3": {
-    "message": "であり、",
-    "description": "The third part of the credits description."
-  },
-  "creditsDescription4": {
-    "message": "anpa26によって維持・開発されています",
-    "description": "The fourth part of the credits description."
-  },
-  "creditsDescription5": {
-    "message": "。",
-    "description": "The fifth part of the credits description."
-  },
-  "rateButton": {
-    "message": "評価",
-    "description": "The label of the button to rate the extension."
-  },
-  "shareButton": {
-    "message": "共有",
-    "description": "The label of the button to share the extension."
-  },
-  "donateButton": {
-    "message": "寄付",
-    "description": "The label of the button to donate."
-  },
-  "mobileIncompatibleWarning": {
-    "message": "このオプションは、Firefox for Androidなどの一部のブラウザと互換性がありません。これらのブラウザを使用している場合は、設定を元に戻してください。",
-    "description": "The mobile incompatibility warning."
-  },
-  "permissionRequestTitle": {
-    "message": "権限が必要です",
-    "description": "The title of the permission request popup."
-  },
-  "permissionRequestDescription": {
-    "message": "拡張機能が適切に動作するには、すべてのURLへのアクセス権限が必要です。これは、すべてのウェブサイトからメディアを検出するためです。あなたのブラウジングデータはデバイスにのみ保存され、誰とも共有されません。権限を許可してください。もし詳細を理解しており、特定のスコープでのみ使用したい場合は、この警告を無視できます。",
-    "description": "The description of the permission request popup."
-  },
-  "grantPermissionButton": {
-    "message": "権限を許可",
-    "description": "The label of the grant permission button."
-  },
-  "denyPermissionButton": {
-    "message": "今後表示しない",
-    "description": "The label of the deny permission button."
-  },
-  "permissionGrantedMessage": {
-    "message": "権限が正常に許可されました。",
-    "description": "The message when permission is granted."
-  },
-  "permissionDeniedMessage": {
-    "message": "権限が拒否されました。拡張機能が期待通りに動作しない可能性があります。",
-    "description": "The message when permission is denied."
-  },
-  "permissionGrantFailedMessage": {
-    "message": "権限の許可に失敗しました。拡張機能が期待通りに動作しない可能性があります。",
-    "description": "The message when permission grant fails."
   },
   "mpdDownloadCompleteTitle": {
     "message": "MPDダウンロード完了",
@@ -755,34 +559,6 @@
     "message": "ストリーム品質",
     "description": "The label of the stream quality selection."
   },
-  "mediaPreviewSnackbar": {
-    "message": "メディアプレビューは、すべてのサイトやメディアタイプで動作するわけではありません。読み込まれない場合は、代わりにダウンロードを試してください。",
-    "description": "The media preview snackbar."
-  },
-  "mediaPreviewDontRemindMe": {
-    "message": "今後表示しない",
-    "description": "The action of the media preview snackbar."
-  },
-  "helpTooltip": {
-    "message": "ヘルプを開く",
-    "description": "The help tooltip."
-  },
-  "diagnosticDataPermissionDenied": {
-    "message": "診断データの共有権限が拒否されました。",
-    "description": "The message when diagnostic permission is denied."
-  },
-  "diagnosticDataSent": {
-    "message": "診断データが正常に送信されました。拡張機能の改善にご協力いただきありがとうございます！",
-    "description": "The message when diagnostic data is sent."
-  },
-  "diagnosticDataSendError": {
-    "message": "診断データの送信中にエラーが発生しました。後でもう一度お試しください。",
-    "description": "The error message when sending diagnostic data fails."
-  },
-  "noRequestFoundError": {
-    "message": "リクエスト履歴に対応するリクエスト情報が見つかりません。これは、拡張機能をインストールする前にリクエストが行われ、ブラウザにキャッシュされている場合に発生することがあります。ダウンロードしようとしているウェブサイトの閲覧データを消去してから、ブラウザを再起動してもう一度お試しください。",
-    "description": "The error message when a request is not found."
-  },
   "drmWarningTitle": {
     "message": "DRMを検出",
     "description": "The DRM warning title."
@@ -798,54 +574,6 @@
   "drmWarningCancelButton": {
     "message": "キャンセル",
     "description": "The DRM cancel button."
-  },
-  "ratingBannerText": {
-    "message": "この拡張機能をお楽しみいただけている場合は、ぜひ評価をお願いします。ありがとうございます！",
-    "description": "The rating banner text."
-  },
-  "ratingBannerRateButton": {
-    "message": "今すぐ評価",
-    "description": "The rate now button of the rating banner."
-  },
-  "ratingBannerDismissButton": {
-    "message": "閉じる",
-    "description": "The dismiss button of the rating banner."
-  },
-  "ratingBannerDontShowAgainButton": {
-    "message": "二度と表示しない",
-    "description": "The don't show again button of the rating banner."
-  },
-  "ratingBannerRemindMeLaterButton": {
-    "message": "1週間後に通知",
-    "description": "The remind later button of the rating banner."
-  },
-  "youtubeDialogAskTitle": {
-    "message": "YouTubeからダウンロードしようとしていますか？",
-    "description": "The YouTube dialog title."
-  },
-  "youtubeDialogAskMessage": {
-    "message": "この拡張機能では、YouTube からのダウンロードを直接サポートしていません。",
-    "description": "The YouTube dialog message."
-  },
-  "youtubeDialogAskOkButton": {
-    "message": "はい",
-    "description": "The yes button of the YouTube dialog."
-  },
-  "youtubeDialogDownloaderPCTitle": {
-    "message": "yt-dlpを試す",
-    "description": "The yt-dlp guide title."
-  },
-  "youtubeDialogDownloaderPCMessage": {
-    "message": "YouTubeや他の多くのプラットフォームからビデオをダウンロードできる強力なコマンドラインツール「yt-dlp」を使用できます。インストール方法は、彼らのGitHubページで確認できます。",
-    "description": "The yt-dlp guide message."
-  },
-  "youtubeDialogDownloaderAndroidTitle": {
-    "message": "Sealを試す",
-    "description": "The Seal Android guide title."
-  },
-  "youtubeDialogDownloaderAndroidMessage": {
-    "message": "YouTubeや他のプラットフォームからビデオをダウンロードできるAndroidアプリ「Seal」を使用できます。ダウンロードリンクは、彼らのGitHubページで確認できます。",
-    "description": "The Seal Android guide message."
   },
   "filenameTemplateTitle": {
     "message": "ファイル名テンプレート",
@@ -1021,10 +749,6 @@
     "message": "QRコードをスキャン",
     "description": "The headline of the QR code dialog."
   },
-  "qrCodeDialogDescription": {
-    "message": "このQRコードを携帯電話でスキャンして、メディアURLを開きます。",
-    "description": "The description in the QR code dialog."
-  },
   "qrCodeDialogOpenButton": {
     "message": "開く",
     "description": "The text of the Open button in the QR code dialog."
@@ -1107,10 +831,6 @@
     "message": "バックグラウンドダウンロード",
     "description": "The title of the background download setting."
   },
-  "themeColorApplied": {
-    "message": "テーマカラーを適用しました！",
-    "description": "The message shown in a snackbar when a theme color is applied."
-  },
   "themeModeTitle": {
     "message": "テーマモード",
     "description": "Title for the theme mode setting."
@@ -1134,10 +854,6 @@
   "themeModePitchBlack": {
     "message": "ピッチブラック",
     "description": "Pitch Black theme mode option."
-  },
-  "openInNewTabHelper": {
-    "message": "新しいタブで設定を開く",
-    "description": "The helper text for the button to open settings in a new tab."
   },
   "backgroundDownloadExplain": {
     "message": "バックグラウンドでのダウンロードを許可します。無効にすると、ダウンロードはポップアップ内で実行され、ポップアップを閉じると停止します（モバイルでは新しいタブは開きません）。",
@@ -1283,10 +999,6 @@
     "message": "テンプレートを自動生成",
     "description": "Tooltip for the auto-generate template button."
   },
-  "downloadPreparing": {
-    "message": "準備中...",
-    "description": "Added to eliminate inline text."
-  },
   "downloadWaiting": {
     "message": "他のタブを待機しています...",
     "description": "Status text while waiting for other tabs."
@@ -1299,25 +1011,13 @@
     "message": "ファイルのメタデータを取得しています...",
     "description": "Status text while fetching metadata."
   },
-  "downloadProcessing": {
-    "message": "処理中...",
-    "description": "Status title during reconstruction."
-  },
   "downloadReconstructing": {
     "message": "セグメントからメディアファイルを再構成しています。ファイルサイズによっては時間がかかる場合があります。",
     "description": "Added to eliminate inline text."
   },
-  "downloadReadyTitle": {
-    "message": "ダウンロードの準備ができました！",
-    "description": "Status title when file is ready."
-  },
   "downloadReadyText": {
     "message": "ファイルを保存する準備ができました。",
     "description": "Status text when file is ready."
-  },
-  "downloadStartedTitle": {
-    "message": "ダウンロードが開始されました！",
-    "description": "Status title when download starts."
   },
   "downloadStartedText": {
     "message": "ファイルがデバイスに保存されています。このタブは閉じてもかまいません。",
@@ -1335,10 +1035,6 @@
     "message": "処理エラー",
     "description": "Title when processing fails."
   },
-  "downloadDatabaseError": {
-    "message": "データベースエラー",
-    "description": "Title when database connection fails."
-  },
   "downloadDatabaseErrorText": {
     "message": "データベースからファイル情報を取得できませんでした。",
     "description": "Error text for database failure."
@@ -1346,22 +1042,6 @@
   "downloadUnexpectedError": {
     "message": "予期しないエラー",
     "description": "Title for unexpected errors."
-  },
-  "saveToDevice": {
-    "message": "デバイスに保存",
-    "description": "Added to eliminate inline text."
-  },
-  "closeTab": {
-    "message": "タブを閉じる",
-    "description": "Added to eliminate inline text."
-  },
-  "downloadAutoCloseText": {
-    "message": "ダウンロードが開始されると、このタブは自動的に閉じます。",
-    "description": "Added to eliminate inline text."
-  },
-  "streamDownloadingTitle": {
-    "message": "ストリームをダウンロード中",
-    "description": "Status header during stream download."
   },
   "streamDownloadCompleteTitle": {
     "message": "ダウンロード完了！",
@@ -1371,10 +1051,6 @@
     "message": "ファイルが保存されました。",
     "description": "Status text when stream is saved."
   },
-  "streamNoUrlError": {
-    "message": "URLが提供されていません。",
-    "description": "Error when stream URL is missing."
-  },
   "searchLabel": {
     "message": "名前または形式で検索",
     "description": "Label for search bar."
@@ -1382,26 +1058,6 @@
   "downloadStartedSnackbar": {
     "message": "ダウンロードを開始しました...",
     "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadReconstructingSegments": {
-    "message": "ファイルを再構築中: $COUNT$ 個のセグメントを収集しました...",
-    "description": "Progress message while gathering segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
-  },
-  "downloadAssembling": {
-    "message": "$COUNT$ 個のセグメントを組み立てています...",
-    "description": "Progress message while assembling segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "saveFileLabel": {
     "message": "を保存",
@@ -1431,17 +1087,9 @@
     "message": "サポートされていないオーディオ表現タイプ",
     "description": "Technical error for unsupported audio type."
   },
-  "zipEmptyError": {
-    "message": "選択したファイルのダウンロードに失敗したか、ZIPが空です。",
-    "description": "Error message when ZIP creation results in an empty or failed file."
-  },
   "metadataNotFoundError": {
     "message": "ダウンロードメタデータがデータベースに見つかりません。",
     "description": "Error message for missing DB record."
-  },
-  "sessionRequestNotFoundError": {
-    "message": "セッションストレージにリクエストの詳細が見つかりません。",
-    "description": "Error message for missing session data."
   },
   "serverErrorStatus": {
     "message": "サーバーエラー：$STATUS$",
@@ -1459,10 +1107,6 @@
   },
   "downloadButton": {
     "message": "ダウンロード",
-    "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadErrorLabel": {
-    "message": "ダウンロードエラー",
     "description": "Updated/Added during UI string localization audit."
   },
   "idbOpenError": {
@@ -1490,14 +1134,6 @@
       }
     }
   },
-  "streamInitializing": {
-    "message": "ストリームダウンロードの初期化中",
-    "description": "Added to eliminate inline text."
-  },
-  "fetchingDetails": {
-    "message": "詳細を取得中...",
-    "description": "Added to eliminate inline text."
-  },
   "preparingManifest": {
     "message": "マニフェストを準備中...",
     "description": "Added to eliminate inline text."
@@ -1505,10 +1141,6 @@
   "extensionName": {
     "message": "Website Media Downloader",
     "description": "The name of the extension."
-  },
-  "leadDeveloperRole": {
-    "message": "リードデベロッパー",
-    "description": "Developer attribution string."
   },
   "leadDeveloperDescription": {
     "message": "拡張機能の継続的な開発と進化を担うリード開発者。継続的な改善と新機能の追加を推進し、その方向性を形作りながら全体的な品質を維持しています。",
@@ -1525,10 +1157,6 @@
   "legacyContributionsTitle": {
     "message": "過去の貢献",
     "description": "About page title."
-  },
-  "legacyContributorRole": {
-    "message": "過去の協力者",
-    "description": "Contributor attribution string."
   },
   "legacyContributorDescription": {
     "message": "プロジェクトのコアエンジンの初期開発に貢献し、その初期アーキテクチャと機能の基盤を築きました。その初期の取り組みは、プロジェクトの継続的な進化の出発点となりました。",
@@ -1655,15 +1283,6 @@
       }
     }
   },
-  "audioExtractionFailed": {
-    "message": "オーディオの抽出に失敗しました。$ERROR$",
-    "description": "Error message when audio extraction fails.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "qualityResolutionBandwidthSize": {
     "message": "$RESOLUTION$ ($BANDWIDTH$ kbps, $SIZE$)",
     "description": "Stream quality option label.",
@@ -1753,10 +1372,6 @@
     "message": "MPDのPeriodにオーディオ/ビデオのAdaptationSetがありません。",
     "description": "Error message when no media streams are found in MPD."
   },
-  "getStarted": {
-    "message": "今すぐ始める",
-    "description": "Label for the get started button"
-  },
   "applyChangesPrompt": {
     "message": "変更を適用しますか？",
     "description": "Prompt in the bottom bar when settings are modified."
@@ -1764,10 +1379,6 @@
   "applyButton": {
     "message": "適用",
     "description": "Button to confirm and save setting changes."
-  },
-  "settingsApplied": {
-    "message": "設定が正常に適用されました",
-    "description": "Snackbar message after settings are saved."
   },
   "deleteAllConfirmTitle": {
     "message": "削除の確認",
@@ -1795,30 +1406,6 @@
     "message": "アップデート",
     "description": "Text for the update button in the notification bar."
   },
-  "updateLaterButton": {
-    "message": "後で",
-    "description": "Text for the later button in the update dialog."
-  },
-  "updateDialogMessage": {
-    "message": "バージョン $VERSION$ が利用可能です。今すぐアップデートしますか？",
-    "description": "Message shown in the update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
-  "updateDialogFirefoxMessage": {
-    "message": "バージョン $VERSION$ が検出されました。自動更新が有効になっている場合、拡張機能はバックグラウンドで自動的に更新されます。しばらくしてから拡張機能を再度開いてください。",
-    "description": "Message shown in Firefox update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
   "checkUpdateButton": {
     "message": "アップデートを確認",
     "description": "Text for the manual update check button in the about page."
@@ -1838,14 +1425,6 @@
   "settingsAdvancedSectionTitle": {
     "message": "詳細設定",
     "description": "The title of the advanced settings section in the settings tab."
-  },
-  "cleanViewTitle": {
-    "message": "設定画面をスッキリさせる",
-    "description": "The title of the clean settings view switch in the settings tab."
-  },
-  "cleanViewExplain": {
-    "message": "設定をドロップダウンにグループ化して、見た目をスッキリさせます。",
-    "description": "The explanation of the clean settings view option."
   },
   "settingsLayoutTitle": {
     "message": "設定画面のレイアウト",
@@ -1923,97 +1502,6 @@
     "message": "MP4に変換中...",
     "description": "Message shown when muxing TS to MP4."
   },
-  "streamToMp4Title": {
-    "message": "ストリームをMP4として保存",
-    "description": "Title for the stream to MP4 conversion setting."
-  },
-  "streamToMp4Explain": {
-    "message": "ダウンロードしたビデオが、スマートフォン、テレビ、およびほとんどのメディアプレーヤーで簡単に再生できるようにします。",
-    "description": "Explanation for the stream to MP4 conversion setting."
-  },
-  "settingsCloudSectionTitle": {
-    "message": "クラウド設定",
-    "description": "Title for the cloud integration settings section."
-  },
-  "saveToGDriveTitle": {
-    "message": "Google ドライブに保存",
-    "description": "Title for the setting to save downloads to Google Drive."
-  },
-  "saveToGDriveExplain": {
-    "message": "ダウンロードしたファイルを Google ドライブに直接アップロードします。",
-    "description": "Explanation for the Google Drive saving setting."
-  },
-  "gdriveStreamTitle": {
-    "message": "直接アップロード",
-    "description": "Title for the stream upload setting."
-  },
-  "gdriveStreamExplain": {
-    "message": "ダウンロード中にチャンクをすぐにクラウドにアップロードします。大きなファイルにお勧めです。",
-    "description": "Explanation for the stream upload setting."
-  },
-  "streamUploadMethodWarning": {
-    "message": "注：ストリームアップロードは「Fetch」ダウンロード方式で最もよく機能します。",
-    "description": "Warning shown when stream upload is enabled but native download method is selected."
-  },
-  "gdriveAccountTitle": {
-    "message": "Google ドライブ アカウント",
-    "description": "Title for the Google Drive account management section."
-  },
-  "gdriveLoginButton": {
-    "message": "ログイン",
-    "description": "Label for the Google Drive login button."
-  },
-  "gdriveLogoutButton": {
-    "message": "ログアウト",
-    "description": "Label for the Google Drive logout button."
-  },
-  "uploadingToGDrive": {
-    "message": "$1 を Google ドライブにアップロード中...",
-    "description": "Status message when uploading a file to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadSuccessGDrive": {
-    "message": "$1 を Google ドライブに保存しました！",
-    "description": "Status message when a file is successfully uploaded to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadingToDropbox": {
-    "message": "$1 を Dropbox にアップロードしています...",
-    "description": "Snackbar message when uploading a file to Dropbox",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadFailedGDrive": {
-    "message": "クラウドへのアップロードに失敗しました",
-    "description": "Status message when a Google Drive upload fails."
-  },
-  "gdriveLoginRequired": {
-    "message": "Google ドライブへのログインが必要です。設定を確認してください。",
-    "description": "Error message when Google Drive login is missing."
-  },
-  "gdriveSessionExpired": {
-    "message": "Google ドライブのセッションが切れました。設定から再ログインしてください。",
-    "description": "Error message when Google Drive session expires."
-  },
-  "uploadingToGDriveShort": {
-    "message": "クラウドにアップロード中...",
-    "description": "Short status message for cloud upload."
-  },
-  "uploadSuccessGDriveTitle": {
-    "message": "アップロード完了！",
-    "description": "Title message for successful cloud upload."
-  },
   "uploadPausedTitle": {
     "message": "アップロード一時停止",
     "description": "Title shown when cloud upload is paused."
@@ -2021,10 +1509,6 @@
   "uploadCancelledTitle": {
     "message": "アップロード取り消し",
     "description": "Title shown when cloud upload is cancelled."
-  },
-  "uploadCancelledText": {
-    "message": "クラウドへのアップロードが取り消されました。",
-    "description": "Message shown when cloud upload is cancelled."
   },
   "pausedStatus": {
     "message": "一時停止中",
@@ -2061,14 +1545,6 @@
     "message": "テストを実行",
     "description": "Text of the run speed test button."
   },
-  "downloadSpeed": {
-    "message": "ダウンロード速度",
-    "description": "Label for download speed."
-  },
-  "uploadSpeed": {
-    "message": "アップロード速度",
-    "description": "Label for upload speed."
-  },
   "speedTestStatusTestingDownload": {
     "message": "ダウンロード速度をテスト中...",
     "description": "Status text while testing download speed."
@@ -2096,12 +1572,6 @@
   },
   "sortOldest": {
     "message": "最古"
-  },
-  "sortLetter": {
-    "message": "Letter (A-Z)"
-  },
-  "sortNumber": {
-    "message": "Number"
   },
   "sortLetterAsc": {
     "message": "文字 (A-Z)"
@@ -2132,12 +1602,6 @@
   "uploadResumedTitle": {
     "message": "アップロード再開"
   },
-  "uploadingToCloudTitle": {
-    "message": "クラウドにアップロード中..."
-  },
-  "openSettingsButton": {
-    "message": "設定を開く"
-  },
   "downloadComplete": {
     "message": "ダウンロード完了"
   },
@@ -2148,42 +1612,6 @@
         "content": "$1"
       }
     }
-  },
-  "dropboxLogoutButton": {
-    "message": "ログアウト"
-  },
-  "dropboxLoginButton": {
-    "message": "ログイン"
-  },
-  "saveToDropboxTitle": {
-    "message": "Dropboxに保存"
-  },
-  "saveToDropboxExplain": {
-    "message": "デバイスの代わりにDropboxにファイルを保存します。"
-  },
-  "dropboxStreamTitle": {
-    "message": "Dropboxへのストリームアップロード"
-  },
-  "dropboxStreamExplain": {
-    "message": "ダウンロード中にチャンクを直接Dropboxにアップロードします。"
-  },
-  "dropboxAccountTitle": {
-    "message": "Dropboxアカウント"
-  },
-  "cloudSaveLocation": {
-    "message": "保存場所"
-  },
-  "cloudSaveLocationDesc": {
-    "message": "ダウンロードの保存先を選択します。"
-  },
-  "cloudSaveLocal": {
-    "message": "ローカルデバイスのみ"
-  },
-  "cloudSaveGDrive": {
-    "message": "Google Drive"
-  },
-  "cloudSaveDropbox": {
-    "message": "Dropbox"
   },
   "subtitleConversionTitle": {
     "message": "字幕を変換",
@@ -2251,18 +1679,6 @@
   "downloadReconstructingSegment": {
     "message": "セグメント $1 を再構築中..."
   },
-  "dropboxLoginRequired": {
-    "message": "Dropboxトークンが見つかりません。設定でログインしてください。"
-  },
-  "dropboxSessionExpired": {
-    "message": "Dropboxセッションの有効期限が切れました。設定で再度ログインしてください。"
-  },
-  "uploadFailedDropbox": {
-    "message": "Dropboxへのアップロードに失敗しました"
-  },
-  "uploadSuccessDropbox": {
-    "message": "$1 をDropboxに正常に保存しました！"
-  },
   "customUiScaleTitle": {
     "message": "カスタムスケール率 (50% - 150%)",
     "description": "Title for custom UI scale percentage input."
@@ -2297,14 +1713,6 @@
   },
   "settingsNotificationSectionTitle": {
     "message": "通知設定"
-  },
-  "trustedUpdateSourcesTitle": {
-    "message": "信頼できるアップデートソース",
-    "description": "Title for trusted update sources section in about page"
-  },
-  "updateSourceLabel": {
-    "message": "ソース:",
-    "description": "Label for the update source in the update popup"
   },
   "cacheStorageTitle": {
     "message": "キャッシュストレージ"
@@ -2391,38 +1799,14 @@
   "autoDownloadVideoTitle": {
     "message": "動画"
   },
-  "autoDownloadAudioTitle": {
-    "message": "音声"
-  },
-  "autoDownloadImageTitle": {
-    "message": "画像"
-  },
   "autoDownloadStreamTitle": {
     "message": "ストリーム"
   },
   "autoDownloadVideoExplain": {
     "message": "検出された動画ファイルを自動的にダウンロードします。"
   },
-  "autoDownloadAudioExplain": {
-    "message": "検出された音楽および音声ファイルを自動的にダウンロードします。"
-  },
-  "autoDownloadImageExplain": {
-    "message": "検出された画像ファイルを自動的にダウンロードします。"
-  },
   "autoDownloadStreamExplain": {
     "message": "検出されたHLSおよびDASHストリームを自動的にダウンロードします。"
-  },
-  "autoDownloadSubtitleTitle": {
-    "message": "字幕"
-  },
-  "autoDownloadSubtitleExplain": {
-    "message": "検出された字幕ファイルを自動的にダウンロードします。"
-  },
-  "autoDownloadFileTitle": {
-    "message": "ファイル"
-  },
-  "autoDownloadFileExplain": {
-    "message": "その他の対応ファイルおよびダウンロードリンクを自動的にダウンロードします。"
   },
   "autoDownloadAllDomainsTitle": {
     "message": "すべてのドメイン / サイトで有効化"
@@ -2518,42 +1902,6 @@
   "loadingQualities": {
     "message": "画質を読み込み中...",
     "description": "Text shown while loading stream qualities"
-  },
-  "qualityModalTitle": {
-    "message": "画質を選択",
-    "description": "Title of quality selection modal"
-  },
-  "qualityModalTabVideo": {
-    "message": "動画",
-    "description": "Tab label for video quality"
-  },
-  "qualityModalTabAudio": {
-    "message": "音声のみ",
-    "description": "Tab label for audio quality"
-  },
-  "qualityModalQualityLabel": {
-    "message": "画質 / 解像度",
-    "description": "Label for quality resolution"
-  },
-  "qualityModalFormatLabel": {
-    "message": "フォーマット",
-    "description": "Label for file format"
-  },
-  "qualityModalCodecLabel": {
-    "message": "コーデック",
-    "description": "Label for video codec"
-  },
-  "qualityModalAudioExplain": {
-    "message": "動画ソースから音声トラックのみを抽出します",
-    "description": "Explanation for audio extraction"
-  },
-  "qualityModalCancelBtn": {
-    "message": "キャンセル",
-    "description": "Cancel button label in quality modal"
-  },
-  "qualityModalDownloadBtn": {
-    "message": "ダウンロード",
-    "description": "Download button label in quality modal"
   },
   "selectButton": {
     "message": "選択",

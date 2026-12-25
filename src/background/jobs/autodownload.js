@@ -326,10 +326,8 @@ browser.notifications.onButtonClicked.addListener((notificationId, buttonIndex) 
                     }
                 } catch (e) {}
 
-                browser.storage.local.get(['download-method', 'filename-template', 'gdrive-stream', 'save-to-gdrive', 'gdrive_token', 'save-to-dropbox', 'dropbox-stream', 'dropbox_token'], async (res) => {
+                browser.storage.local.get(['download-method', 'filename-template'], async (res) => {
                     let method = res['download-method'] || 'browser';
-                    const isGdriveStream = res['save-to-gdrive'] === '1' && res['gdrive-stream'] === '1' && res['gdrive_token'];
-                    if (isGdriveStream) method = 'fetch';
 
                     const template = res['filename-template'];
                     const originalName = await getAutomaticFilename(data.url, data.tabId, request || {});

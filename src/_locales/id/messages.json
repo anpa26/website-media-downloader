@@ -92,33 +92,9 @@
     "message": "Masukkan jumlah batas media yang Anda inginkan. Isi dengan 0 jika ingin menampilkan semuanya.",
     "description": "Explanation for custom media limit"
   },
-  "errorTitle1": {
-    "message": "Terjadi kesalahan!",
-    "description": "The 1st title of the error popup, randomly selects one of the titles when there is an error."
-  },
-  "errorTitle2": {
-    "message": "Ups!",
-    "description": "The 2nd title of the error popup."
-  },
-  "errorTitle3": {
-    "message": "Aduh!",
-    "description": "The 3rd title of the error popup."
-  },
   "errorTitle4": {
     "message": "Kesalahan!",
     "description": "The 4th title of the error popup."
-  },
-  "errorTitle5": {
-    "message": "Wah, rusak!",
-    "description": "The 5th title of the error popup."
-  },
-  "errorTitle6": {
-    "message": "Oh tidak!",
-    "description": "The 6th title of the error popup."
-  },
-  "offlineError": {
-    "message": "Unduhan kemungkinan gagal karena Anda sedang luring. Silakan periksa koneksi internet Anda dan coba lagi.",
-    "description": "The error message shown when the user tries to download media while offline."
   },
   "reportIssue": {
     "message": "Laporkan Masalah",
@@ -127,32 +103,6 @@
   "okButton": {
     "message": "OKE",
     "description": "The text of the OK button on the error popup."
-  },
-  "requestText": {
-    "message": "Permintaan $METHOD$ dari $SOURCE$ pada $TIME$",
-    "description": "The text that indicates the type of request made to load the media.",
-    "placeholders": {
-      "METHOD": {
-        "content": "$1",
-        "example": "GET"
-      },
-      "SOURCE": {
-        "content": "$2",
-        "example": "https://example.com/video.mp4"
-      },
-      "TIME": {
-        "content": "$3",
-        "example": "12:34"
-      }
-    }
-  },
-  "requestMethodUnknown": {
-    "message": "Tidak diketahui",
-    "description": "The text shown when the request method is not recognized."
-  },
-  "requestSourceUnknown": {
-    "message": "sumber tidak diketahui",
-    "description": "The text shown when the source of the request is not recognized."
   },
   "sizeText": {
     "message": "Ukuran",
@@ -165,10 +115,6 @@
   "copyURLSuccess": {
     "message": "URL berhasil disalin",
     "description": "The message when the URL is successfully copied to the clipboard."
-  },
-  "URLCopyError": {
-    "message": "Gagal menyalin URL ke papan klip",
-    "description": "The error message when the copy URL operation fails."
   },
   "previewMedia": {
     "message": "Pratinjau",
@@ -186,31 +132,9 @@
     "message": "Itu saja yang bisa kami temukan! Jika Anda tidak melihat media yang Anda cari, coba putar medianya lalu segarkan daftar. Jika masih tidak terlihat, ubah metode deteksi media di pengaturan. Untuk bantuan lebih lanjut, klik tombol bantuan di pojok kiri bawah.",
     "description": "The text shown at the end of the media list in the popup."
   },
-  "endOfMediaListLink": {
-    "message": "Media tidak ditemukan? Kirim di sini!",
-    "description": "The text of the link at the end of the media list to submit media that wasn't detected."
-  },
-  "listLoadError": {
-    "message": "Kesalahan saat mengambil permintaan media. Berikut masalahnya: $ERROR$",
-    "description": "The error message when the media list fails to load.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "noMediaDetected": {
     "message": "Tidak ada media yang terdeteksi di halaman ini. Untuk mendeteksi media, silakan putar video atau audio terlebih dahulu, lalu segarkan daftar ini. Jika masih tidak muncul, coba ubah metode deteksi di pengaturan.",
     "description": "The message shown when no media is detected on the current page."
-  },
-  "listClearError": {
-    "message": "Kesalahan saat menghapus daftar media. Berikut masalahnya: $ERROR$",
-    "description": "The error message when the media list fails to be cleared.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
   },
   "unknownSize": {
     "message": "Ukuran Tidak Diketahui",
@@ -269,18 +193,6 @@
     "message": "Pengaturan Tampilan",
     "description": "The title of the display settings section in the settings tab."
   },
-  "detectionMethodTitle": {
-    "message": "Metode deteksi",
-    "description": "The title of the detection method section in the settings tab."
-  },
-  "needToRefreshListWarning": {
-    "message": "Setelah mengubah ini, klik \"Segarkan daftar\" untuk melihat perubahan!",
-    "description": "The warning under the detection method title."
-  },
-  "detectionDisabledExplain": {
-    "message": "Jika kedua opsi ini dimatikan, aplikasi akan menampilkan semua data dari situs web, termasuk data yang bukan media.",
-    "description": "The explanation when detection is disabled."
-  },
   "urlDetectionExplain": {
     "message": "Mendeteksi media dari tautan URL. Cara ini sangat cepat, namun mungkin tidak bisa mendeteksi media di situs yang menyembunyikan tautan aslinya.",
     "description": "The explanation of the URL-based detection method."
@@ -331,17 +243,9 @@
   "downloadCompleteTitle": {
     "message": "Unduhan selesai"
   },
-  "browserDownloadExplain": {
-    "message": "Mengunduh file menggunakan sistem bawaan peramban. Cara ini cepat dan bisa dilanjutkan jika terputus, tapi tidak didukung di semua situs.",
-    "description": "The explanation of the browser download method."
-  },
   "browserDownloadCheckbox": {
     "message": "Unduhan bawaan peramban",
     "description": "The label of the checkbox to enable the browser download method."
-  },
-  "fetchDownloadExplain": {
-    "message": "Mengunduh file menggunakan sistem internal aplikasi. Cara ini sangat stabil dan mendukung hampir semua situs, meski terkadang sedikit lebih lambat.",
-    "description": "The explanation of the fetch download method."
   },
   "fetchDownloadCheckbox": {
     "message": "Fetch API",
@@ -355,14 +259,6 @@
     "message": "Menyimpan data media sementara agar unduhan bisa dimulai lebih cepat tanpa membebani server situs web.",
     "description": "The explanation of the media cache option."
   },
-  "mediaCacheExplainPrivate": {
-    "message": "Fitur ini tidak digunakan karena Anda dalam mode penjelajahan pribadi.",
-    "description": "The explanation of why the media cache is disabled in private mode."
-  },
-  "mediaCacheCheckbox": {
-    "message": "Aktifkan cache media",
-    "description": "The label of the checkbox to enable media cache."
-  },
   "hideSegmentsTitle": {
     "message": "Sembunyikan segmen siaran",
     "description": "The title of the hide stream segments section in the settings tab."
@@ -370,10 +266,6 @@
   "hideSegmentsExplain": {
     "message": "Siaran langsung biasanya terpecah menjadi banyak bagian kecil. Opsi ini akan menyembunyikan bagian kecil tersebut dan hanya menampilkan file utamanya saja.",
     "description": "The explanation of the hide stream segments option."
-  },
-  "hideSegmentsCheckbox": {
-    "message": "Sembunyikan segmen siaran di daftar media",
-    "description": "The label of the checkbox to hide stream segments."
   },
   "disableDeduplicationTitle": {
     "message": "Jangan deduplikasi daftar yang terdeteksi",
@@ -521,17 +413,9 @@
     "message": "Preferensi unduhan siaran",
     "description": "The title of the stream download preference section in the settings tab."
   },
-  "streamFileDownloadExplain": {
-    "message": "Mengunduh file induk siaran langsung. Anda memerlukan pemutar video khusus seperti VLC untuk memutarnya.",
-    "description": "The explanation of the stream manifest download method."
-  },
   "streamFileDownloadCheckbox": {
     "message": "Unduh manifest siaran",
     "description": "The label of the checkbox to enable the stream manifest download method."
-  },
-  "offlineDownloadExplain": {
-    "message": "Menggabungkan siaran langsung menjadi satu file video utuh agar bisa Anda tonton nanti tanpa koneksi internet.",
-    "description": "The explanation of the offline video file download method."
   },
   "offlineDownloadChecbox": {
     "message": "Ubah ke file video luring",
@@ -541,25 +425,13 @@
     "message": "Preferensi kualitas siaran",
     "description": "The title of the stream quality preference section in the settings tab."
   },
-  "askStreamQualityExplain": {
-    "message": "Aplikasi akan selalu bertanya kepada Anda mengenai kualitas video yang ingin diunduh.",
-    "description": "The explanation of the 'Always ask' quality preference."
-  },
   "askStreamQualityCheckbox": {
     "message": "Selalu tanya saya",
     "description": "The label of the radio button to enable the 'Always ask' stream quality preference."
   },
-  "highestStreamQualityExplain": {
-    "message": "Aplikasi akan otomatis memilih dan mengunduh kualitas video yang paling tinggi dan jernih.",
-    "description": "The explanation of the 'Always highest' quality preference."
-  },
   "highestStreamQualityCheckbox": {
     "message": "Kualitas tertinggi",
     "description": "The label of the radio button to enable the 'Always highest' stream quality preference."
-  },
-  "lowestStreamQualityExplain": {
-    "message": "Aplikasi akan otomatis memilih dan mengunduh kualitas video yang paling rendah agar hemat kuota.",
-    "description": "The explanation of the 'Always lowest' quality preference."
   },
   "lowestStreamQualityCheckbox": {
     "message": "Kualitas terendah",
@@ -611,74 +483,6 @@
     "message": "Warna antarmuka",
     "description": "The title of the interface color section in the settings tab."
   },
-  "creditsTitle": {
-    "message": "Kredit",
-    "description": "The title of the credits section in the settings tab."
-  },
-  "creditsDescription1": {
-    "message": "Website Media Downloader adalah ",
-    "description": "The first part of the credits description."
-  },
-  "creditsDescription2": {
-    "message": "proyek sumber terbuka",
-    "description": "The second part of the credits description."
-  },
-  "creditsDescription3": {
-    "message": " yang dibuat oleh ",
-    "description": "The third part of the credits description."
-  },
-  "creditsDescription4": {
-    "message": "dipelihara dan dikembangkan oleh anpa26",
-    "description": "The fourth part of the credits description."
-  },
-  "creditsDescription5": {
-    "message": ".",
-    "description": "The fifth part of the credits description."
-  },
-  "rateButton": {
-    "message": "Nilai",
-    "description": "The label of the button to rate the extension."
-  },
-  "shareButton": {
-    "message": "Bagikan",
-    "description": "The label of the button to share the extension."
-  },
-  "donateButton": {
-    "message": "Donasi",
-    "description": "The label of the button to donate."
-  },
-  "mobileIncompatibleWarning": {
-    "message": "Opsi ini tidak kompatibel dengan beberapa peramban seluler, seperti Firefox Android.",
-    "description": "The mobile incompatibility warning."
-  },
-  "permissionRequestTitle": {
-    "message": "Izin Diperlukan",
-    "description": "The title of the permission request popup."
-  },
-  "permissionRequestDescription": {
-    "message": "Ekstensi memerlukan izin untuk mengakses semua URL agar berfungsi dengan baik.",
-    "description": "The description of the permission request popup."
-  },
-  "grantPermissionButton": {
-    "message": "Berikan Izin",
-    "description": "The label of the grant permission button."
-  },
-  "denyPermissionButton": {
-    "message": "Jangan ingatkan saya",
-    "description": "The label of the deny permission button."
-  },
-  "permissionGrantedMessage": {
-    "message": "Izin berhasil diberikan.",
-    "description": "The message when permission is granted."
-  },
-  "permissionDeniedMessage": {
-    "message": "Izin ditolak.",
-    "description": "The message when permission is denied."
-  },
-  "permissionGrantFailedMessage": {
-    "message": "Gagal memberikan izin.",
-    "description": "The message when permission grant fails."
-  },
   "mpdDownloadCompleteTitle": {
     "message": "Unduhan MPD Selesai",
     "description": "The title of the MPD download complete notification."
@@ -727,34 +531,6 @@
     "message": "Kualitas siaran",
     "description": "The label of the stream quality selection."
   },
-  "mediaPreviewSnackbar": {
-    "message": "Pratinjau media tidak berfungsi di semua situs.",
-    "description": "The media preview snackbar."
-  },
-  "mediaPreviewDontRemindMe": {
-    "message": "Jangan ingatkan saya",
-    "description": "The action of the media preview snackbar."
-  },
-  "helpTooltip": {
-    "message": "Buka bantuan",
-    "description": "The help tooltip."
-  },
-  "diagnosticDataPermissionDenied": {
-    "message": "Izin berbagi data diagnostik ditolak.",
-    "description": "The message when diagnostic permission is denied."
-  },
-  "diagnosticDataSent": {
-    "message": "Data diagnostik berhasil dikirim. Terima kasih!",
-    "description": "The message when diagnostic data is sent."
-  },
-  "diagnosticDataSendError": {
-    "message": "Terjadi kesalahan saat mengirim data diagnostik.",
-    "description": "The error message when sending diagnostic data fails."
-  },
-  "noRequestFoundError": {
-    "message": "Tidak dapat menemukan info permintaan dalam riwayat.",
-    "description": "The error message when a request is not found."
-  },
   "drmWarningTitle": {
     "message": "DRM Terdeteksi",
     "description": "The DRM warning title."
@@ -770,54 +546,6 @@
   "drmWarningCancelButton": {
     "message": "Batal",
     "description": "The DRM cancel button."
-  },
-  "ratingBannerText": {
-    "message": "Jika Anda menyukai add-on ini, silakan berikan nilai. Terima kasih!",
-    "description": "The rating banner text."
-  },
-  "ratingBannerRateButton": {
-    "message": "Nilai sekarang",
-    "description": "The rate now button of the rating banner."
-  },
-  "ratingBannerDismissButton": {
-    "message": "Tutup",
-    "description": "The dismiss button of the rating banner."
-  },
-  "ratingBannerDontShowAgainButton": {
-    "message": "Jangan tanya lagi",
-    "description": "The don't show again button of the rating banner."
-  },
-  "ratingBannerRemindMeLaterButton": {
-    "message": "Ingatkan lagi minggu depan",
-    "description": "The remind later button of the rating banner."
-  },
-  "youtubeDialogAskTitle": {
-    "message": "Apakah Anda mencoba mengunduh dari YouTube?",
-    "description": "The YouTube dialog title."
-  },
-  "youtubeDialogAskMessage": {
-    "message": "Mengunduh dari YouTube tidak didukung langsung di ekstensi ini.",
-    "description": "The YouTube dialog message."
-  },
-  "youtubeDialogAskOkButton": {
-    "message": "Ya",
-    "description": "The yes button of the YouTube dialog."
-  },
-  "youtubeDialogDownloaderPCTitle": {
-    "message": "Coba dengan yt-dlp",
-    "description": "The yt-dlp guide title."
-  },
-  "youtubeDialogDownloaderPCMessage": {
-    "message": "Anda dapat menggunakan yt-dlp untuk mengunduh video YouTube di PC.",
-    "description": "The yt-dlp guide message."
-  },
-  "youtubeDialogDownloaderAndroidTitle": {
-    "message": "Coba dengan Seal",
-    "description": "The Seal Android guide title."
-  },
-  "youtubeDialogDownloaderAndroidMessage": {
-    "message": "Anda dapat menggunakan Seal untuk mengunduh video YouTube di Android.",
-    "description": "The Seal Android guide message."
   },
   "filenameTemplateTitle": {
     "message": "Template nama file",
@@ -993,10 +721,6 @@
     "message": "Pindai Kode QR",
     "description": "The headline of the QR code dialog."
   },
-  "qrCodeDialogDescription": {
-    "message": "Pindai kode QR ini dengan HP Anda untuk membuka URL media.",
-    "description": "The description in the QR code dialog."
-  },
   "qrCodeDialogOpenButton": {
     "message": "Buka",
     "description": "The text of the Open button in the QR code dialog."
@@ -1079,10 +803,6 @@
     "message": "Unduhan latar belakang",
     "description": "The title of the background download setting."
   },
-  "themeColorApplied": {
-    "message": "Warna tema diterapkan!",
-    "description": "The message shown in a snackbar when a theme color is applied."
-  },
   "themeModeTitle": {
     "message": "Mode tema",
     "description": "Title for the theme mode setting."
@@ -1106,10 +826,6 @@
   "themeModePitchBlack": {
     "message": "Hitam Pekat",
     "description": "Pitch Black theme mode option."
-  },
-  "openInNewTabHelper": {
-    "message": "Buka pengaturan di tab baru",
-    "description": "The helper text for the button to open settings in a new tab."
   },
   "backgroundDownloadExplain": {
     "message": "Membiarkan proses unduhan tetap berjalan di latar belakang meskipun Anda menutup tampilan aplikasi.",
@@ -1255,10 +971,6 @@
     "message": "Buat template otomatis",
     "description": "Tooltip for the auto-generate template button."
   },
-  "downloadPreparing": {
-    "message": "Menyiapkan...",
-    "description": "Added to eliminate inline text."
-  },
   "downloadWaiting": {
     "message": "Menunggu tab lain...",
     "description": "Status text while waiting for other tabs."
@@ -1271,25 +983,13 @@
     "message": "Mengambil metadata file...",
     "description": "Status text while fetching metadata."
   },
-  "downloadProcessing": {
-    "message": "Memproses...",
-    "description": "Status title during reconstruction."
-  },
   "downloadReconstructing": {
     "message": "Menyusun ulang file media Anda dari segmen. Ini mungkin memakan waktu sejenak tergantung pada ukuran file.",
     "description": "Added to eliminate inline text."
   },
-  "downloadReadyTitle": {
-    "message": "Unduhan Siap!",
-    "description": "Status title when file is ready."
-  },
   "downloadReadyText": {
     "message": "File Anda siap untuk disimpan.",
     "description": "Status text when file is ready."
-  },
-  "downloadStartedTitle": {
-    "message": "Unduhan Dimulai!",
-    "description": "Status title when download starts."
   },
   "downloadStartedText": {
     "message": "File Anda sedang disimpan ke perangkat. Anda dapat menutup tab ini sekarang.",
@@ -1307,10 +1007,6 @@
     "message": "Kesalahan Pemrosesan",
     "description": "Title when processing fails."
   },
-  "downloadDatabaseError": {
-    "message": "Kesalahan Basis Data",
-    "description": "Title when database connection fails."
-  },
   "downloadDatabaseErrorText": {
     "message": "Tidak dapat mengambil info file dari basis data.",
     "description": "Error text for database failure."
@@ -1318,22 +1014,6 @@
   "downloadUnexpectedError": {
     "message": "Kesalahan Tak Terduga",
     "description": "Title for unexpected errors."
-  },
-  "saveToDevice": {
-    "message": "Simpan ke Perangkat",
-    "description": "Added to eliminate inline text."
-  },
-  "closeTab": {
-    "message": "Tutup Tab",
-    "description": "Added to eliminate inline text."
-  },
-  "downloadAutoCloseText": {
-    "message": "Tab ini akan tertutup secara otomatis setelah unduhan dimulai.",
-    "description": "Added to eliminate inline text."
-  },
-  "streamDownloadingTitle": {
-    "message": "Mengunduh Siaran",
-    "description": "Status header during stream download."
   },
   "streamDownloadCompleteTitle": {
     "message": "Unduhan Selesai!",
@@ -1343,10 +1023,6 @@
     "message": "File Anda telah disimpan.",
     "description": "Status text when stream is saved."
   },
-  "streamNoUrlError": {
-    "message": "URL tidak disediakan.",
-    "description": "Error when stream URL is missing."
-  },
   "searchLabel": {
     "message": "Cari berdasarkan nama atau format",
     "description": "Label for search bar."
@@ -1354,26 +1030,6 @@
   "downloadStartedSnackbar": {
     "message": "Unduhan dimulai...",
     "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadReconstructingSegments": {
-    "message": "Menyusun ulang file: terkumpul $COUNT$ segmen...",
-    "description": "Progress message while gathering segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
-  },
-  "downloadAssembling": {
-    "message": "Merakit $COUNT$ segmen...",
-    "description": "Progress message while assembling segments.",
-    "placeholders": {
-      "COUNT": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "saveFileLabel": {
     "message": "Simpan",
@@ -1403,17 +1059,9 @@
     "message": "Tipe representasi audio tidak didukung",
     "description": "Technical error for unsupported audio type."
   },
-  "zipEmptyError": {
-    "message": "Gagal mengunduh salah satu berkas yang dipilih atau ZIP kosong.",
-    "description": "Error message when ZIP creation results in an empty or failed file."
-  },
   "metadataNotFoundError": {
     "message": "Metadata pengunduhan tidak ditemukan di basis data.",
     "description": "Error message for missing DB record."
-  },
-  "sessionRequestNotFoundError": {
-    "message": "Detail permintaan tidak ditemukan di penyimpanan sesi.",
-    "description": "Error message for missing session data."
   },
   "serverErrorStatus": {
     "message": "Kesalahan server: $STATUS$",
@@ -1431,10 +1079,6 @@
   },
   "downloadButton": {
     "message": "Unduh",
-    "description": "Updated/Added during UI string localization audit."
-  },
-  "downloadErrorLabel": {
-    "message": "Kesalahan Unduhan",
     "description": "Updated/Added during UI string localization audit."
   },
   "idbOpenError": {
@@ -1462,14 +1106,6 @@
       }
     }
   },
-  "streamInitializing": {
-    "message": "Menginisialisasi Unduhan Siaran",
-    "description": "Added to eliminate inline text."
-  },
-  "fetchingDetails": {
-    "message": "Mengambil detail...",
-    "description": "Added to eliminate inline text."
-  },
   "preparingManifest": {
     "message": "Menyiapkan manifest...",
     "description": "Added to eliminate inline text."
@@ -1477,10 +1113,6 @@
   "extensionName": {
     "message": "Website Media Downloader",
     "description": "The name of the extension."
-  },
-  "leadDeveloperRole": {
-    "message": "Pengembang Utama",
-    "description": "Developer attribution string."
   },
   "leadDeveloperDescription": {
     "message": "Pengembang utama yang bertanggung jawab atas pengembangan dan evolusi ekstensi yang berkelanjutan. Mendorong peningkatan dan penambahan baru secara terus-menerus, sekaligus membentuk arahnya dan menjaga kualitasnya secara keseluruhan.",
@@ -1497,10 +1129,6 @@
   "legacyContributionsTitle": {
     "message": "Kontribusi Lama",
     "description": "About page title."
-  },
-  "legacyContributorRole": {
-    "message": "Kontributor Lama",
-    "description": "Contributor attribution string."
   },
   "legacyContributorDescription": {
     "message": "Berkontribusi pada pengembangan awal mesin inti proyek dan meletakkan fondasi bagi arsitektur serta fungsionalitas awalnya. Pekerjaan awalnya menjadi titik awal bagi evolusi proyek yang berkelanjutan.",
@@ -1627,15 +1255,6 @@
       }
     }
   },
-  "audioExtractionFailed": {
-    "message": "Gagal mengekstrak audio. $ERROR$",
-    "description": "Error message when audio extraction fails.",
-    "placeholders": {
-      "ERROR": {
-        "content": "$1"
-      }
-    }
-  },
   "qualityResolutionBandwidthSize": {
     "message": "$RESOLUTION$ ($BANDWIDTH$ kbps, $SIZE$)",
     "description": "Stream quality option label.",
@@ -1725,10 +1344,6 @@
     "message": "Period MPD tidak memiliki AdaptationSet untuk audio/video.",
     "description": "Error message when no media streams are found in MPD."
   },
-  "getStarted": {
-    "message": "Mulai Sekarang",
-    "description": "Label for the get started button"
-  },
   "applyChangesPrompt": {
     "message": "Terapkan perubahan?",
     "description": "Prompt in the bottom bar when settings are modified."
@@ -1736,10 +1351,6 @@
   "applyButton": {
     "message": "Terapkan",
     "description": "Button to confirm and save setting changes."
-  },
-  "settingsApplied": {
-    "message": "Pengaturan berhasil diterapkan",
-    "description": "Snackbar message after settings are saved."
   },
   "deleteAllConfirmTitle": {
     "message": "Konfirmasi Penghapusan",
@@ -1767,30 +1378,6 @@
     "message": "Perbarui",
     "description": "Text for the update button in the notification bar."
   },
-  "updateLaterButton": {
-    "message": "Nanti",
-    "description": "Text for the later button in the update dialog."
-  },
-  "updateDialogMessage": {
-    "message": "Versi $VERSION$ tersedia. Apakah Anda ingin memperbarui sekarang?",
-    "description": "Message shown in the update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
-  "updateDialogFirefoxMessage": {
-    "message": "Versi $VERSION$ telah terdeteksi. Ekstensi akan diperbarui secara otomatis di latar belakang jika opsi pembaruan otomatis aktif. Silakan buka kembali ekstensi setelah beberapa saat.",
-    "description": "Message shown in Firefox update dialog.",
-    "placeholders": {
-      "VERSION": {
-        "content": "$1",
-        "example": "1.7.9"
-      }
-    }
-  },
   "checkUpdateButton": {
     "message": "Cek Pembaruan",
     "description": "Text for the manual update check button in the about page."
@@ -1810,14 +1397,6 @@
   "settingsAdvancedSectionTitle": {
     "message": "Pengaturan Lanjutan",
     "description": "The title of the advanced settings section in the settings tab."
-  },
-  "cleanViewTitle": {
-    "message": "Tampilan pengaturan lebih bersih",
-    "description": "The title of the clean settings view switch in the settings tab."
-  },
-  "cleanViewExplain": {
-    "message": "Menyembunyikan pengaturan yang jarang digunakan ke dalam menu lipat agar tampilan lebih bersih dan rapi.",
-    "description": "The explanation of the clean settings view option."
   },
   "settingsLayoutTitle": {
     "message": "Tampilan menu pengaturan",
@@ -1895,97 +1474,6 @@
     "message": "Mengonversi ke MP4...",
     "description": "Message shown when muxing TS to MP4."
   },
-  "streamToMp4Title": {
-    "message": "Simpan siaran sebagai MP4",
-    "description": "Title for the stream to MP4 conversion setting."
-  },
-  "streamToMp4Explain": {
-    "message": "Mengubah format siaran menjadi MP4 agar video bisa diputar di semua perangkat seperti ponsel dan televisi.",
-    "description": "Explanation for the stream to MP4 conversion setting."
-  },
-  "settingsCloudSectionTitle": {
-    "message": "Pengaturan Cloud",
-    "description": "Title for the cloud integration settings section."
-  },
-  "saveToGDriveTitle": {
-    "message": "Simpan ke Google Drive",
-    "description": "Title for the setting to save downloads to Google Drive."
-  },
-  "saveToGDriveExplain": {
-    "message": "Mengirim file yang sudah selesai diunduh langsung ke penyimpanan Google Drive Anda.",
-    "description": "Explanation for the Google Drive saving setting."
-  },
-  "gdriveStreamTitle": {
-    "message": "Upload secara langsung",
-    "description": "Title for the stream upload setting."
-  },
-  "gdriveStreamExplain": {
-    "message": "Mengirim file ke Google Drive sedikit demi sedikit saat proses unduhan sedang berlangsung. Sangat cocok untuk file berukuran besar.",
-    "description": "Explanation for the stream upload setting."
-  },
-  "streamUploadMethodWarning": {
-    "message": "Catatan: Stream Upload bekerja paling baik dengan metode unduhan 'Fetch API'.",
-    "description": "Warning shown when stream upload is enabled but native download method is selected."
-  },
-  "gdriveAccountTitle": {
-    "message": "Akun Google Drive",
-    "description": "Title for the Google Drive account management section."
-  },
-  "gdriveLoginButton": {
-    "message": "Masuk",
-    "description": "Label for the Google Drive login button."
-  },
-  "gdriveLogoutButton": {
-    "message": "Keluar",
-    "description": "Label for the Google Drive logout button."
-  },
-  "uploadingToGDrive": {
-    "message": "Mengunggah $1 ke Google Drive...",
-    "description": "Status message when uploading a file to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadSuccessGDrive": {
-    "message": "Berhasil menyimpan $1 ke Google Drive!",
-    "description": "Status message when a file is successfully uploaded to Google Drive.",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadingToDropbox": {
-    "message": "Mengunggah $1 ke Dropbox...",
-    "description": "Snackbar message when uploading a file to Dropbox",
-    "placeholders": {
-      "1": {
-        "content": "$1"
-      }
-    }
-  },
-  "uploadFailedGDrive": {
-    "message": "Unggahan cloud gagal",
-    "description": "Status message when a Google Drive upload fails."
-  },
-  "gdriveLoginRequired": {
-    "message": "Login Google Drive diperlukan. Silakan periksa pengaturan.",
-    "description": "Error message when Google Drive login is missing."
-  },
-  "gdriveSessionExpired": {
-    "message": "Sesi Google Drive telah berakhir. Silakan login kembali di pengaturan.",
-    "description": "Error message when Google Drive session expires."
-  },
-  "uploadingToGDriveShort": {
-    "message": "Mengunggah ke Cloud...",
-    "description": "Short status message for cloud upload."
-  },
-  "uploadSuccessGDriveTitle": {
-    "message": "Unggahan Selesai!",
-    "description": "Title message for successful cloud upload."
-  },
   "uploadPausedTitle": {
     "message": "Unggahan Dijeda",
     "description": "Title shown when cloud upload is paused."
@@ -1993,10 +1481,6 @@
   "uploadCancelledTitle": {
     "message": "Unggahan Dibatalkan",
     "description": "Title shown when cloud upload is cancelled."
-  },
-  "uploadCancelledText": {
-    "message": "Unggahan cloud telah dibatalkan.",
-    "description": "Message shown when cloud upload is cancelled."
   },
   "pausedStatus": {
     "message": "Dijeda",
@@ -2033,14 +1517,6 @@
     "message": "Mulai Tes",
     "description": "Text of the run speed test button."
   },
-  "downloadSpeed": {
-    "message": "Kecepatan Unduh",
-    "description": "Label for download speed."
-  },
-  "uploadSpeed": {
-    "message": "Kecepatan Unggah",
-    "description": "Label for upload speed."
-  },
   "speedTestStatusTestingDownload": {
     "message": "Menguji kecepatan unduh...",
     "description": "Status text while testing download speed."
@@ -2068,12 +1544,6 @@
   },
   "sortOldest": {
     "message": "Terlama"
-  },
-  "sortLetter": {
-    "message": "Huruf"
-  },
-  "sortNumber": {
-    "message": "Angka"
   },
   "sortLetterAsc": {
     "message": "Huruf (A-Z)"
@@ -2104,12 +1574,6 @@
   "uploadResumedTitle": {
     "message": "Unggahan Dilanjutkan"
   },
-  "uploadingToCloudTitle": {
-    "message": "Mengunggah ke Cloud..."
-  },
-  "openSettingsButton": {
-    "message": "Buka Pengaturan"
-  },
   "downloadComplete": {
     "message": "Unduhan Selesai"
   },
@@ -2120,42 +1584,6 @@
         "content": "$1"
       }
     }
-  },
-  "dropboxLogoutButton": {
-    "message": "Keluar"
-  },
-  "dropboxLoginButton": {
-    "message": "Masuk"
-  },
-  "saveToDropboxTitle": {
-    "message": "Simpan ke Dropbox"
-  },
-  "saveToDropboxExplain": {
-    "message": "Simpan file ke Dropbox alih-alih perangkat Anda."
-  },
-  "dropboxStreamTitle": {
-    "message": "Stream Upload ke Dropbox"
-  },
-  "dropboxStreamExplain": {
-    "message": "Unggah chunk langsung ke Dropbox saat mengunduh."
-  },
-  "dropboxAccountTitle": {
-    "message": "Akun Dropbox"
-  },
-  "cloudSaveLocation": {
-    "message": "Lokasi Penyimpanan"
-  },
-  "cloudSaveLocationDesc": {
-    "message": "Pilih tempat untuk menyimpan unduhan."
-  },
-  "cloudSaveLocal": {
-    "message": "Hanya Perangkat Lokal"
-  },
-  "cloudSaveGDrive": {
-    "message": "Google Drive"
-  },
-  "cloudSaveDropbox": {
-    "message": "Dropbox"
   },
   "subtitleConversionTitle": {
     "message": "Konversi subtitle ke",
@@ -2223,18 +1651,6 @@
   "downloadReconstructingSegment": {
     "message": "Merekonstruksi segmen $1..."
   },
-  "dropboxLoginRequired": {
-    "message": "Token Dropbox tidak ditemukan. Harap login di pengaturan."
-  },
-  "dropboxSessionExpired": {
-    "message": "Sesi Dropbox kedaluwarsa. Harap login ulang di pengaturan."
-  },
-  "uploadFailedDropbox": {
-    "message": "Upload Dropbox Gagal"
-  },
-  "uploadSuccessDropbox": {
-    "message": "Berhasil menyimpan $1 ke Dropbox!"
-  },
   "customUiScaleTitle": {
     "message": "Persentase skala kustom (50% - 150%)",
     "description": "Title for custom UI scale percentage input."
@@ -2297,14 +1713,6 @@
   },
   "settingsNotificationSectionTitle": {
     "message": "Pengaturan Notifikasi"
-  },
-  "trustedUpdateSourcesTitle": {
-    "message": "Sumber Pembaruan Tepercaya",
-    "description": "Title for trusted update sources section in about page"
-  },
-  "updateSourceLabel": {
-    "message": "Sumber:",
-    "description": "Label for the update source in the update popup"
   },
   "cacheStorageTitle": {
     "message": "Penyimpanan cache"
@@ -2391,38 +1799,14 @@
   "autoDownloadVideoTitle": {
     "message": "Video"
   },
-  "autoDownloadAudioTitle": {
-    "message": "Audio"
-  },
-  "autoDownloadImageTitle": {
-    "message": "Gambar"
-  },
   "autoDownloadStreamTitle": {
     "message": "Stream"
   },
   "autoDownloadVideoExplain": {
     "message": "Unduh file video yang terdeteksi secara otomatis."
   },
-  "autoDownloadAudioExplain": {
-    "message": "Unduh file musik dan audio yang terdeteksi secara otomatis."
-  },
-  "autoDownloadImageExplain": {
-    "message": "Unduh file gambar yang terdeteksi secara otomatis."
-  },
   "autoDownloadStreamExplain": {
     "message": "Unduh stream HLS dan DASH yang terdeteksi secara otomatis."
-  },
-  "autoDownloadSubtitleTitle": {
-    "message": "Subtitle"
-  },
-  "autoDownloadSubtitleExplain": {
-    "message": "Unduh file subtitle dan teks takarir yang terdeteksi secara otomatis."
-  },
-  "autoDownloadFileTitle": {
-    "message": "File"
-  },
-  "autoDownloadFileExplain": {
-    "message": "Unduh file lain yang didukung dan tautan unduhan secara otomatis."
   },
   "autoDownloadAllDomainsTitle": {
     "message": "Hidupkan untuk semua domain / situs"
@@ -2518,42 +1902,6 @@
   "loadingQualities": {
     "message": "Memuat kualitas...",
     "description": "Text shown while loading stream qualities"
-  },
-  "qualityModalTitle": {
-    "message": "Pilih Kualitas",
-    "description": "Title of quality selection modal"
-  },
-  "qualityModalTabVideo": {
-    "message": "Video",
-    "description": "Tab label for video quality"
-  },
-  "qualityModalTabAudio": {
-    "message": "Audio Saja",
-    "description": "Tab label for audio quality"
-  },
-  "qualityModalQualityLabel": {
-    "message": "Kualitas / Resolusi",
-    "description": "Label for quality resolution"
-  },
-  "qualityModalFormatLabel": {
-    "message": "Wadah / Format",
-    "description": "Label for file format"
-  },
-  "qualityModalCodecLabel": {
-    "message": "Kodek",
-    "description": "Label for video codec"
-  },
-  "qualityModalAudioExplain": {
-    "message": "Ekstrak trek audio saja dari sumber video",
-    "description": "Explanation for audio extraction"
-  },
-  "qualityModalCancelBtn": {
-    "message": "Batal",
-    "description": "Cancel button label in quality modal"
-  },
-  "qualityModalDownloadBtn": {
-    "message": "Unduh",
-    "description": "Download button label in quality modal"
   },
   "selectButton": {
     "message": "Pilih",

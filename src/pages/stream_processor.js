@@ -91,13 +91,13 @@ const originalFinalizeDownload = globalThis.finalizeDownload;
 // blob to the same IndexedDB-backed download manager used by audio-only jobs.
 // Chrome's offscreen document keeps the native offscreen save path because
 // transferring large ArrayBuffers through runtime messaging is less reliable.
-globalThis.finalizeDownload = async function(blob, filename, downloadMethod, loadingBar, streamedToGDrive, streamedToDropbox) {
-    if (capturedStreamFiles && blob && !streamedToGDrive && !streamedToDropbox) {
+globalThis.finalizeDownload = async function(blob, filename, downloadMethod, loadingBar) {
+    if (capturedStreamFiles && blob) {
         if (typeof ensureFileExtension === 'function') filename = ensureFileExtension(filename, blob.type);
         capturedStreamFiles.push({ filename, blob });
         return;
     }
-    if (routeStreamToDownloadManager && blob && !streamedToGDrive && !streamedToDropbox) {
+    if (routeStreamToDownloadManager && blob) {
         if (typeof ensureFileExtension === 'function') filename = ensureFileExtension(filename, blob.type);
         const cacheId = 'processed_' + Date.now() + '_' + Math.random().toString(36).slice(2);
         await storeCompletedDownloadBlob(cacheId, blob, blob.type);
@@ -107,7 +107,7 @@ globalThis.finalizeDownload = async function(blob, filename, downloadMethod, loa
         if (!saved?.success) throw new Error(saved?.error || 'Unable to open download manager');
         return;
     }
-    return originalFinalizeDownload(blob, filename, downloadMethod, loadingBar, streamedToGDrive, streamedToDropbox);
+    return originalFinalizeDownload(blob, filename, downloadMethod, loadingBar);
 };
 globalThis.activeCancellations = globalThis.activeCancellations || new Set();
 globalThis.activePauses = globalThis.activePauses || new Set();
@@ -163,8 +163,7 @@ async function runPersistentStreamJob(jobId, options = {}) {
         if (!claim?.allowed) { await tutupTabProsesor(options.offscreen); return; }
     }
     runningStreamJobs.set(jobId, job);
-    routeStreamToDownloadManager = !options.offscreen && !job.zip;
-    if (job.zip) capturedStreamFiles = [];
+    routeStreamToDownloadManager = !options.offscreen;
     activeCancellations.delete(job.url);
     if (job.isPaused) activePauses.add(job.url);
 
@@ -193,19 +192,10 @@ async function runPersistentStreamJob(jobId, options = {}) {
         }
         if (activeCancellations.has(job.url)) throw new Error('Cancelled');
         await markRecoveryCompleted(key, job);
-        if (job.zip) {
-            const files = [];
-            for (const file of capturedStreamFiles || []) {
-                files.push({ filename: file.filename, mime: file.blob.type, arrayBuffer: await file.blob.arrayBuffer() });
-            }
-            if (files.length === 0) throw new Error('Stream processor produced no files');
-            await browser.runtime.sendMessage({ action: 'streamZipComplete', jobId, success: true, files });
-        } else {
-            await browser.runtime.sendMessage({
-                action: 'streamJobComplete', jobId, url: job.url,
-                filename: job.filename, success: true
-            });
-        }
+        await browser.runtime.sendMessage({
+            action: 'streamJobComplete', jobId, url: job.url,
+            filename: job.filename, success: true
+        });
     } catch (error) {
         const cancelled = activeCancellations.has(job.url) || error?.message === 'Cancelled';
         if (job.recovered && !cancelled) {
@@ -213,10 +203,7 @@ async function runPersistentStreamJob(jobId, options = {}) {
             await browser.runtime.sendMessage({ action: 'parkProcessingJob', key, error: error?.message });
             return;
         }
-        await browser.runtime.sendMessage(job.zip ? {
-            action: 'streamZipComplete', jobId, success: false,
-            error: cancelled ? 'USER_CANCELED' : (error?.message || String(error))
-        } : {
+        await browser.runtime.sendMessage({
             action: 'streamJobComplete', jobId, url: job.url,
             filename: job.filename, success: false,
             error: cancelled ? 'USER_CANCELED' : (error?.message || String(error))

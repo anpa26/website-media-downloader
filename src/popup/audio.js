@@ -16,15 +16,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-function getHumanReadableSize(size) {
-  const units = ['b', 'Kb', 'Mb', 'Gb', 'Tb'];
-  let sizeInBytes = parseInt(size);
-  if (isNaN(sizeInBytes)) return browser.i18n.getMessage("unknownSize") || "Unknown Size";
-  let i = 0;
-  while (sizeInBytes > 1024 && i < units.length - 1) { sizeInBytes /= 1024; i++; }
-  return `${sizeInBytes.toFixed(2)} ${units[i]}`;
-}
-
 async function audioBufferToWav(buffer, onProgress, checkCancel = null) {
   let numOfChan = buffer.numberOfChannels,
       length = buffer.length * numOfChan * 2 + 44,
@@ -127,7 +118,7 @@ async function extractAudioFromBlob(blob, filename, downloadMethod, loadingBar, 
 
       if (typeof finalizeDownload !== 'undefined') {
           extractionStage = 'saving output';
-          await finalizeDownload(finalBlob, finalFilename, downloadMethod, loadingBar, false, false);
+          await finalizeDownload(finalBlob, finalFilename, downloadMethod, loadingBar);
       } else {
           const finalUrl = URL.createObjectURL(finalBlob);
           if (downloadMethod === "browser") {

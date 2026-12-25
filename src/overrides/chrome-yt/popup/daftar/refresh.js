@@ -20,46 +20,6 @@
 
 let mediaListLoad = null;
 let mediaListReloadRequested = false;
-function tampilnoNotif(pesen, opsi = {}) {
-  if (pesen === undefined || pesen === null || pesen === '') return;
-  if (!document.body) return;
-  let el = document.getElementById('wmd-notif');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'wmd-notif';
-    el.className = 'wmd-notif';
-    el.setAttribute('role', 'status');
-    document.body.appendChild(el);
-  }
-  el.textContent = '';
-  const teks = document.createElement('span');
-  teks.className = 'wmd-notif-teks';
-  teks.textContent = String(pesen);
-  el.appendChild(teks);
-  if (opsi.aksi && opsi.aksi.label && typeof opsi.aksi.lakokno === 'function') {
-    const tombol = document.createElement('button');
-    tombol.type = 'button';
-    tombol.className = 'wmd-notif-aksi';
-    tombol.textContent = String(opsi.aksi.label);
-    tombol.addEventListener('click', () => {
-      try { opsi.aksi.lakokno(); } catch (_) {}
-      el.classList.remove('tampil');
-    });
-    el.appendChild(tombol);
-  }
-  el.classList.add('tampil');
-  if (el._wmdNotifTimer) clearTimeout(el._wmdNotifTimer);
-  const durasi = opsi.durasi === undefined ? 5000 : opsi.durasi;
-  if (durasi > 0) {
-    el._wmdNotifTimer = setTimeout(() => {
-      el.classList.remove('tampil');
-      el._wmdNotifTimer = null;
-    }, durasi);
-  } else {
-    el._wmdNotifTimer = null;
-  }
-}
-
 async function ambilDataMediaMentah() {
     const loadTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Wektu muat daftar media entek (10 detik)')), 10000));
     const [settings, targetWebTab] = await Promise.race([Promise.all([
