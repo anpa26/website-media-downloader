@@ -408,6 +408,17 @@ function wocoGabunganKonverter(outDir) {
 }
 
 function stripLibAvCode(outDir) {
+    const audioKonverterPath = path.join(outDir, 'converter', 'audio.js');
+    if (fs.existsSync(audioKonverterPath)) {
+        let audioKonverter = fs.readFileSync(audioKonverterPath, 'utf8');
+        audioKonverter = replaceNamedFunction(
+            audioKonverter,
+            'dekodeSwaraCadangan',
+            'async function dekodeSwaraCadangan() { throw new Error("Mesin cadangan ora kasedhiya nang edisi Light."); }'
+        ).source;
+        fs.writeFileSync(audioKonverterPath, audioKonverter, 'utf8');
+    }
+
     const muxReplacement = fs.readFileSync(path.join(SRC_DIR, 'workers', 'light_mediabunny_mux.js'), 'utf8');
     const subtitleReplacement = fs.readFileSync(path.join(SRC_DIR, 'workers', 'light_mediabunny_subtitles.js'), 'utf8');
     const youtubeMuxPath = path.join(outDir, 'converter', 'youtube', 'youtube-mux.js');

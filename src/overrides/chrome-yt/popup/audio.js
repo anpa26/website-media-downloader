@@ -69,10 +69,9 @@ async function extractAudioFromBlob(blob, filename, downloadMethod, loadingBar, 
   await new Promise(r => setTimeout(r, 200));
 
   const arrayBuffer = await blob.arrayBuffer();
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
   try {
-      const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+      const audioBuffer = await dekodeSwara(arrayBuffer, checkCancel);
       if (loadingBar) {
           loadingBar.removeAttribute('indeterminate');
           loadingBar.max = 100;
@@ -115,11 +114,8 @@ async function extractAudioFromBlob(blob, filename, downloadMethod, loadingBar, 
           setTimeout(() => URL.revokeObjectURL(finalUrl), 10000);
       }
   } catch (e) {
-      if (e.message && e.message.toLowerCase().includes("unknown content type")) {
-          throw new Error(browser.i18n.getMessage("audioExtractionFormatNotSupported") || "Your browser does not support audio extraction from this media format (typically .ts streams). Please download the full video and extract the audio manually.");
-      }
+      if (e.message === "Cancelled") throw e;
+      if (e.formatOraDidhukung) throw e;
       throw new Error("Failed to extract audio. " + e.message);
-  } finally {
-      try { audioCtx.close(); } catch(e) {}
   }
 }

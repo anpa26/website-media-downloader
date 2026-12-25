@@ -70,25 +70,10 @@ async function extractAudioFromBlob(blob, filename, downloadMethod, loadingBar, 
   await new Promise(r => setTimeout(r, 200));
 
   const arrayBuffer = await blob.arrayBuffer();
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
   try {
       extractionStage = 'audio decode';
-      const audioBuffer = await new Promise((resolve, reject) => {
-          let settled = false;
-          const resolveOnce = (value) => {
-              if (!settled) { settled = true; resolve(value); }
-          };
-          const rejectOnce = (error) => {
-              if (!settled) { settled = true; reject(error); }
-          };
-          try {
-              const result = audioCtx.decodeAudioData(arrayBuffer.slice(0), resolveOnce, rejectOnce);
-              if (result && typeof result.then === 'function') result.then(resolveOnce, rejectOnce);
-          } catch (error) {
-              rejectOnce(error);
-          }
-      });
+      const audioBuffer = await dekodeSwara(arrayBuffer, checkCancel);
       if (loadingBar) {
           loadingBar.removeAttribute('indeterminate');
           loadingBar.max = 100;
@@ -136,11 +121,8 @@ async function extractAudioFromBlob(blob, filename, downloadMethod, loadingBar, 
   } catch (e) {
       const errorMessage = e?.message || e?.error?.message || e?.name ||
           (typeof e === 'string' ? e : '') || 'Unknown browser media error';
-      if (errorMessage.toLowerCase().includes("unknown content type")) {
-          throw new Error(browser.i18n.getMessage("audioExtractionFormatNotSupported") || "Your browser does not support audio extraction from this media format (typically .ts streams). Please download the full video and extract the audio manually.");
-      }
+      if (errorMessage === "Cancelled") throw new Error("Cancelled");
+      if (e && e.formatOraDidhukung) throw e;
       throw new Error(`Failed to extract audio during ${extractionStage}: ${errorMessage}`);
-  } finally {
-      try { audioCtx.close(); } catch(e) {}
   }
 }

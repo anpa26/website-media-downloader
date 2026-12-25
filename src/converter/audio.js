@@ -105,6 +105,104 @@ async function offlineAudioBufferToWav(buffer, onProgress, checkCancel = null) {
   });
 }
 
+
+async function dekodeSwaraCadangan(arrayBuffer, checkCancel = null) {
+    if (browser.runtime.getManifest().name.includes('Light')) {
+        throw new Error('Mesin cadangan ora kasedhiya nang edisi Light.');
+    }
+    const jenengVar = 'LibAV_h264';
+    if (!window[jenengVar] || !window[jenengVar].LibAV) {
+        await new Promise((resolve, reject) => {
+            const skrip = document.createElement('script');
+            skrip.src = browser.runtime.getURL('libraries/libav.js');
+            skrip.onload = resolve;
+            skrip.onerror = () => reject(new Error('Mesin cadangan ora iso dimuat.'));
+            document.head.appendChild(skrip);
+        });
+    }
+    const mesin = await window[jenengVar].LibAV({
+        noworker: false,
+        base: browser.runtime.getURL('libraries'),
+        toImport: browser.runtime.getURL('libraries/libav.js')
+    });
+    let dibatalno = false;
+    const pamriksaBatal = checkCancel ? setInterval(() => {
+        if (checkCancel()) {
+            dibatalno = true;
+            try {
+                const janji = mesin.terminate();
+                if (janji && typeof janji.catch === 'function') janji.catch(() => {});
+            } catch (e) {}
+        }
+    }, 500) : null;
+    const dekodeHasil = async (data) => {
+        const konteks = new (window.AudioContext || window.webkitAudioContext)();
+        try {
+            return await konteks.decodeAudioData(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength));
+        } finally {
+            try { await konteks.close(); } catch (e) {}
+        }
+    };
+    try {
+        await mesin.writeFile('input_media', new Uint8Array(arrayBuffer));
+        const dalan = [
+            { args: ['-y', '-i', 'input_media', '-vn', '-c:a', 'copy', 'output_audio.mp4'], berkas: 'output_audio.mp4' },
+            { args: ['-y', '-i', 'input_media', '-vn', '-c:a', 'libmp3lame', '-b:a', '320k', 'output_audio.mp3'], berkas: 'output_audio.mp3' }
+        ];
+        let galatPungkasan = null;
+        for (const { args, berkas } of dalan) {
+            if (dibatalno || (checkCancel && checkCancel())) throw new Error('Cancelled');
+            try {
+                const kode = await mesin.ffmpeg(args);
+                if (kode !== 0) throw new Error('Mesin cadangan gagal: ' + kode);
+                const data = await mesin.readFile(berkas);
+                if (!data || !data.length) throw new Error('Mesin cadangan ora ngasilno audio.');
+                return await dekodeHasil(data);
+            } catch (e) {
+                if (dibatalno || (checkCancel && checkCancel())) throw new Error('Cancelled');
+                galatPungkasan = e;
+            }
+        }
+        throw galatPungkasan || new Error('Mesin cadangan gagal.');
+    } finally {
+        if (pamriksaBatal) clearInterval(pamriksaBatal);
+        try { await mesin.terminate(); } catch (e) {}
+    }
+}
+
+async function dekodeSwara(arrayBuffer, checkCancel = null) {
+    const konteks = new (window.AudioContext || window.webkitAudioContext)();
+    try {
+        return await new Promise((resolve, reject) => {
+            let rampung = false;
+            const rampungSukses = (nilai) => {
+                if (!rampung) { rampung = true; resolve(nilai); }
+            };
+            const rampungGagal = (galat) => {
+                if (!rampung) { rampung = true; reject(galat); }
+            };
+            try {
+                const hasil = konteks.decodeAudioData(arrayBuffer.slice(0), rampungSukses, rampungGagal);
+                if (hasil && typeof hasil.then === 'function') hasil.then(rampungSukses, rampungGagal);
+            } catch (galat) {
+                rampungGagal(galat);
+            }
+        });
+    } catch (e) {
+        if (checkCancel && checkCancel()) throw new Error('Cancelled');
+        try {
+            return await dekodeSwaraCadangan(arrayBuffer, checkCancel);
+        } catch (e2) {
+            if (e2 && e2.message === 'Cancelled') throw e2;
+            const galat = new Error(browser.i18n.getMessage('audioExtractionFormatNotSupported') || 'Your browser does not support audio extraction from this media format (typically .ts streams). Please download the full video and extract the audio manually.');
+            galat.formatOraDidhukung = true;
+            throw galat;
+        }
+    } finally {
+        try { await konteks.close(); } catch (e) {}
+    }
+}
+
 async function offlineExtractAudioToWav(blob, loadingBar, checkCancel = null) {
     let extractionStage = 'initialization';
     let statusInfo = null;
@@ -117,25 +215,10 @@ async function offlineExtractAudioToWav(blob, loadingBar, checkCancel = null) {
     await new Promise(r => setTimeout(r, 200));
 
     const arrayBuffer = await blob.arrayBuffer();
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
     try {
         extractionStage = 'audio decode';
-        const audioBuffer = await new Promise((resolve, reject) => {
-            let settled = false;
-            const resolveOnce = (value) => {
-                if (!settled) { settled = true; resolve(value); }
-            };
-            const rejectOnce = (error) => {
-                if (!settled) { settled = true; reject(error); }
-            };
-            try {
-                const result = audioCtx.decodeAudioData(arrayBuffer.slice(0), resolveOnce, rejectOnce);
-                if (result && typeof result.then === 'function') result.then(resolveOnce, rejectOnce);
-            } catch (error) {
-                rejectOnce(error);
-            }
-        });
+        const audioBuffer = await dekodeSwara(arrayBuffer, checkCancel);
         if (loadingBar) {
             loadingBar.removeAttribute('indeterminate');
             loadingBar.max = 100;
@@ -155,12 +238,8 @@ async function offlineExtractAudioToWav(blob, loadingBar, checkCancel = null) {
         const errorMessage = e?.message || e?.error?.message || e?.name ||
             (typeof e === 'string' ? e : '') || 'Unknown browser media error';
         if (errorMessage === "Cancelled") throw new Error("Cancelled");
-        if (errorMessage.toLowerCase().includes("unknown content type")) {
-            throw new Error(browser.i18n.getMessage("audioExtractionFormatNotSupported") || "Your browser does not support audio extraction from this media format (typically .ts streams). Please download the full video and extract the audio manually.");
-        }
+        if (e && e.formatOraDidhukung) throw e;
         throw new Error(`Failed to extract audio during ${extractionStage}: ${errorMessage}`);
-    } finally {
-        try { audioCtx.close(); } catch(e) {}
     }
 }
 
@@ -169,17 +248,12 @@ async function convertM4aToMp3Direct(blob, filename, loadingBar = null, checkCan
     if (!AudioContextClass) throw new Error("Web Audio API is not available");
 
     const statusInfo = loadingBar?.parentNode?.querySelector('.download-status-info');
-    const audioContext = new AudioContextClass();
-    try {
-        if (statusInfo) statusInfo.textContent = browser.i18n.getMessage("decodingAudio") || "Decoding audio...";
-        const audioBuffer = await audioContext.decodeAudioData(await blob.arrayBuffer());
-        if (checkCancel && checkCancel()) throw new Error("Cancelled");
-        const wavBlob = await offlineAudioBufferToWav(audioBuffer, null, checkCancel);
-        const wavFilename = filename.replace(/\.(wav|m4a|mp4|webm|ogg|opus|aac|mp3)$/i, '') + '.wav';
-        return convertAudioToMp3IfEnabled(wavBlob, wavFilename, loadingBar, checkCancel, true);
-    } finally {
-        try { await audioContext.close(); } catch (e) {}
-    }
+    if (statusInfo) statusInfo.textContent = browser.i18n.getMessage("decodingAudio") || "Decoding audio...";
+    const audioBuffer = await dekodeSwara(await blob.arrayBuffer(), checkCancel);
+    if (checkCancel && checkCancel()) throw new Error("Cancelled");
+    const wavBlob = await offlineAudioBufferToWav(audioBuffer, null, checkCancel);
+    const wavFilename = filename.replace(/\.(wav|m4a|mp4|webm|ogg|opus|aac|mp3)$/i, '') + '.wav';
+    return convertAudioToMp3IfEnabled(wavBlob, wavFilename, loadingBar, checkCancel, true);
 }
 
 async function convertAudioToMp3IfEnabled(blob, filename, loadingBar = null, checkCancel = null, force = false) {
