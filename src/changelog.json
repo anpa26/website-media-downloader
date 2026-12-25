@@ -1,73 +1,93 @@
 {
   "require_uninstall": false,
   "en": {
-    "headline": "What's New (v2.6.3)",
+    "headline": "What's New (v2.6.4)",
     "changes": [
-      "Improve extension performance.",
-      "Fix performance issue on 2.6.2 version."
+      "Added support for YouTube Shorts and Live.",
+      "Removed cloud upload to Google Drive and Dropbox.",
+      "Audio extraction and DASH stream downloads are more reliable now.",
+      "Fixed long notifications turning into an oval, and cleaned up unused code."
     ]
   },
   "id": {
-    "headline": "Yang Baru (v2.6.3)",
+    "headline": "Yang Baru (v2.6.4)",
     "changes": [
-      "Meningkatkan performa ekstensi.",
-      "Memperbaiki masalah performa pada versi 2.6.2."
+      "Menambah dukungan YouTube Shorts dan Live.",
+      "Menghapus unggahan cloud ke Google Drive dan Dropbox.",
+      "Ekstraksi audio dan unduhan stream DASH sekarang lebih andal.",
+      "Memperbaiki notifikasi panjang yang berubah jadi oval, dan membersihkan kode yang tidak terpakai."
     ]
   },
   "de": {
-    "headline": "Was gibt's Neues (v2.6.3)",
+    "headline": "Was gibt's Neues (v2.6.4)",
     "changes": [
-      "Leistung der Erweiterung verbessern.",
-      "Leistungsproblem in Version 2.6.2 beheben."
+      "Unterstützung für YouTube Shorts und Live hinzugefügt.",
+      "Cloud-Upload zu Google Drive und Dropbox entfernt.",
+      "Audioextraktion und DASH-Stream-Downloads sind jetzt zuverlässiger.",
+      "Lange Benachrichtigungen werden nicht mehr oval, und ungenutzter Code wurde entfernt."
     ]
   },
   "fr": {
-    "headline": "Nouveautés (v2.6.3)",
+    "headline": "Nouveautés (v2.6.4)",
     "changes": [
-      "Améliorer les performances de l'extension.",
-      "Corriger le problème de performance de la version 2.6.2."
+      "Ajout de la prise en charge de YouTube Shorts et Live.",
+      "Suppression de l'envoi vers Google Drive et Dropbox.",
+      "L'extraction audio et les téléchargements de flux DASH sont maintenant plus fiables.",
+      "Les longues notifications ne deviennent plus ovales, et le code inutilisé a été nettoyé."
     ]
   },
   "ja": {
-    "headline": "新機能 (v2.6.3)",
+    "headline": "新機能 (v2.6.4)",
     "changes": [
-      "拡張機能のパフォーマンスを改善しました。",
-      "バージョン 2.6.2 のパフォーマンス問題を修正しました。"
+      "YouTube Shorts と Live に対応しました。",
+      "Google Drive と Dropbox へのクラウドアップロードを削除しました。",
+      "音声抽出と DASH ストリームのダウンロードがより安定しました。",
+      "長い通知が楕円形になる問題を修正し、不要なコードを整理しました。"
     ]
   },
   "ko": {
-    "headline": "새로운 기능 (v2.6.3)",
+    "headline": "새로운 기능 (v2.6.4)",
     "changes": [
-      "확장 프로그램 성능을 개선했습니다.",
-      "버전 2.6.2의 성능 문제를 수정했습니다."
+      "YouTube Shorts와 Live를 지원합니다.",
+      "Google Drive와 Dropbox 클라우드 업로드를 제거했습니다.",
+      "오디오 추출과 DASH 스트림 다운로드가 더 안정적이 되었습니다.",
+      "긴 알림이 타원형으로 변하던 문제를 수정하고 사용하지 않는 코드를 정리했습니다."
     ]
   },
   "pt": {
-    "headline": "Novidades (v2.6.3)",
+    "headline": "Novidades (v2.6.4)",
     "changes": [
-      "Melhorar o desempenho da extensão.",
-      "Corrigir o problema de desempenho da versão 2.6.2."
+      "Adicionado suporte para YouTube Shorts e Live.",
+      "Removido o envio para a nuvem do Google Drive e Dropbox.",
+      "A extração de áudio e os downloads de stream DASH estão mais confiáveis agora.",
+      "Corrigidas as notificações longas que viravam um oval e limpo o código não usado."
     ]
   },
   "ru": {
-    "headline": "Что нового (v2.6.3)",
+    "headline": "Что нового (v2.6.4)",
     "changes": [
-      "Улучшена производительность расширения.",
-      "Исправлена проблема с производительностью в версии 2.6.2."
+      "Добавлена поддержка YouTube Shorts и Live.",
+      "Удалена загрузка в облако Google Drive и Dropbox.",
+      "Извлечение аудио и загрузка DASH-потоков стали надёжнее.",
+      "Исправлены длинные уведомления, превращавшиеся в овал, и удалён неиспользуемый код."
     ]
   },
   "ar": {
-    "headline": "ما الجديد (v2.6.3)",
+    "headline": "ما الجديد (v2.6.4)",
     "changes": [
-      "تحسين أداء الإضافة.",
-      "إصلاح مشكلة الأداء في الإصدار 2.6.2."
+      "تمت إضافة دعم YouTube Shorts و Live.",
+      "تمت إزالة الرفع إلى Google Drive و Dropbox.",
+      "أصبح استخراج الصوت وتنزيل بث DASH أكثر موثوقية الآن.",
+      "تم إصلاح الإشعارات الطويلة التي كانت تتحول إلى شكل بيضاوي، وتنظيف الكود غير المستخدم."
     ]
   },
   "es": {
-    "headline": "Novedades (v2.6.3)",
+    "headline": "Novedades (v2.6.4)",
     "changes": [
-      "Mejorar el rendimiento de la extensión.",
-      "Corregir el problema de rendimiento de la versión 2.6.2."
+      "Se añadió compatibilidad con YouTube Shorts y Live.",
+      "Se eliminó la subida a la nube de Google Drive y Dropbox.",
+      "La extracción de audio y las descargas de transmisiones DASH ahora son más fiables.",
+      "Se corrigieron las notificaciones largas que se volvían ovaladas y se limpió el código sin uso."
     ]
   }
 }
