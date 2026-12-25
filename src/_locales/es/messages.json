@@ -1519,14 +1519,6 @@
     "message": "Convirtiendo a MP4...",
     "description": "Message shown when muxing TS to MP4."
   },
-  "uploadPausedTitle": {
-    "message": "Subida pausada",
-    "description": "Title shown when cloud upload is paused."
-  },
-  "uploadCancelledTitle": {
-    "message": "Subida cancelada",
-    "description": "Title shown when cloud upload is cancelled."
-  },
   "pausedStatus": {
     "message": "Pausado",
     "description": "Status text for paused items."
@@ -1615,9 +1607,6 @@
   "optimizeLowEndExplain": {
     "message": "Reduce el escaneo de la página y los resultados mostrados, usa la vista limpia y desactiva la caché de medios. Puede que algunos medios no se encuentren.",
     "description": "Explanation for resource-saving mode"
-  },
-  "uploadResumedTitle": {
-    "message": "Subida reanudada"
   },
   "downloadComplete": {
     "message": "Descarga completa"

@@ -1474,14 +1474,6 @@
     "message": "Mengonversi ke MP4...",
     "description": "Message shown when muxing TS to MP4."
   },
-  "uploadPausedTitle": {
-    "message": "Unggahan Dijeda",
-    "description": "Title shown when cloud upload is paused."
-  },
-  "uploadCancelledTitle": {
-    "message": "Unggahan Dibatalkan",
-    "description": "Title shown when cloud upload is cancelled."
-  },
   "pausedStatus": {
     "message": "Dijeda",
     "description": "Status text for paused items."
@@ -1570,9 +1562,6 @@
   "optimizeLowEndExplain": {
     "message": "Mengurangi pemindaian halaman dan jumlah hasil, memakai tampilan bersih, serta menonaktifkan cache media. Sebagian media mungkin tidak ditemukan.",
     "description": "Explanation for resource-saving mode"
-  },
-  "uploadResumedTitle": {
-    "message": "Unggahan Dilanjutkan"
   },
   "downloadComplete": {
     "message": "Unduhan Selesai"

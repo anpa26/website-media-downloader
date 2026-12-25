@@ -238,9 +238,9 @@ async function addNewDownload(id, url, filename) {
           <mdui-button id="preview-${id}" variant="tonal" style="display: none; color: rgb(var(--mdui-color-primary));">${browser.i18n.getMessage("previewMedia") || "Preview"}</mdui-button>
           <div style="flex-grow: 1;"></div>
           <mdui-button id="save-${id}" variant="filled" style="display: none;">${browser.i18n.getMessage("saveFileLabel") || "Save"}</mdui-button>
-          <mdui-button id="pause-${id}" variant="tonal" style="display: none;">${browser.i18n.getMessage("uploadPausedTitle") || "Pause"}</mdui-button>
-          <mdui-button id="resume-${id}" variant="filled" style="display: none;">${browser.i18n.getMessage("uploadResumedTitle") || "Resume"}</mdui-button>
-          <mdui-button id="cancel-${id}" variant="outlined" style="display: none;">${browser.i18n.getMessage("uploadCancelledTitle") || "Cancel"}</mdui-button>
+          <mdui-button id="pause-${id}" variant="tonal" style="display: none;">${browser.i18n.getMessage("pauseButton") || "Pause"}</mdui-button>
+          <mdui-button id="resume-${id}" variant="filled" style="display: none;">${browser.i18n.getMessage("resumeButton") || "Resume"}</mdui-button>
+          <mdui-button id="cancel-${id}" variant="outlined" style="display: none;">${browser.i18n.getMessage("cancelButton") || "Cancel"}</mdui-button>
           <mdui-button id="close-${id}" variant="text">${browser.i18n.getMessage("closePreview") || "Close"}</mdui-button>
         </div>
       </div>

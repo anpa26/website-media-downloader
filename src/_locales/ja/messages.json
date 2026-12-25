@@ -1502,14 +1502,6 @@
     "message": "MP4に変換中...",
     "description": "Message shown when muxing TS to MP4."
   },
-  "uploadPausedTitle": {
-    "message": "アップロード一時停止",
-    "description": "Title shown when cloud upload is paused."
-  },
-  "uploadCancelledTitle": {
-    "message": "アップロード取り消し",
-    "description": "Title shown when cloud upload is cancelled."
-  },
   "pausedStatus": {
     "message": "一時停止中",
     "description": "Status text for paused items."
@@ -1598,9 +1590,6 @@
   "optimizeLowEndExplain": {
     "message": "ページのスキャンと表示件数を減らし、シンプル表示を使用してメディアキャッシュを無効にします。一部のメディアを検出できない場合があります。",
     "description": "Explanation for resource-saving mode"
-  },
-  "uploadResumedTitle": {
-    "message": "アップロード再開"
   },
   "downloadComplete": {
     "message": "ダウンロード完了"
