@@ -18,6 +18,34 @@
 
 
 
+function pestheknoElemenProgres(item) {
+  if (!item || !item.element) return item;
+  if (!item.progressContainer) {
+    item.progressContainer = item.element.querySelector('.download-progress-container');
+    if (!item.progressContainer) {
+      item.progressContainer = document.createElement('div');
+      item.progressContainer.className = 'download-progress-container';
+      item.element.appendChild(item.progressContainer);
+    }
+  }
+  if (!item.loadingBar) {
+    item.loadingBar = item.progressContainer.querySelector('mdui-linear-progress');
+    if (!item.loadingBar) {
+      item.loadingBar = document.createElement('mdui-linear-progress');
+      item.progressContainer.appendChild(item.loadingBar);
+    }
+  }
+  if (!item.statusInfo) {
+    item.statusInfo = item.progressContainer.querySelector('.download-status-info');
+    if (!item.statusInfo) {
+      item.statusInfo = document.createElement('div');
+      item.statusInfo.className = 'download-status-info';
+      item.progressContainer.appendChild(item.statusInfo);
+    }
+  }
+  return item;
+}
+
 function setGlobalPauseIcon(btn, paused) {
   const p = btn && btn.querySelector('svg path');
   if (p) p.setAttribute('d', paused ? 'M8 5v14l11-7z' : 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
@@ -103,6 +131,7 @@ function updateProgressUI(id, loaded, total, isParallel = false, isPaused = fals
   }
 
   if (item) {
+    pestheknoElemenProgres(item);
     prioritizeActiveDownload(item.element);
     const { loadingBar, statusInfo, dlBtn, cancelBtn, audioBtn } = item;
 

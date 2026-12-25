@@ -17,22 +17,6 @@
 */
 
 const chromeAudioJobs = new Map();
-let chromeAudioOffscreenCreating = null;
-
-async function ensureChromeAudioOffscreen() {
-    const url = chrome.runtime.getURL('pages/offscreen.html');
-    const contexts = chrome.runtime.getContexts
-        ? await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'], documentUrls: [url] })
-        : [];
-    if (contexts.length) return;
-    if (!chromeAudioOffscreenCreating) {
-        chromeAudioOffscreenCreating = chrome.offscreen.createDocument({
-            url: 'pages/offscreen.html', reasons: ['BLOBS', 'WORKERS'],
-            justification: 'Download and convert audio without opening a visible tab'
-        }).finally(() => { chromeAudioOffscreenCreating = null; });
-    }
-    await chromeAudioOffscreenCreating;
-}
 
 function broadcastChromeAudioJob(message) {
     chrome.tabs.query({}).then(tabs => {
@@ -58,7 +42,7 @@ async function startPersistentAudioJobDirect(message) {
     }
     try {
         await chrome.storage.local.set({ [`audioJob_${jobId}`]: job });
-        await ensureChromeAudioOffscreen();
+        if (!await pestheknoDokumenOffscreen()) throw new Error('Offscreen document is not available');
         await chrome.runtime.sendMessage({ action: 'startOffscreenAudioJob', jobId });
         return { success: true, jobId };
     } catch (error) {

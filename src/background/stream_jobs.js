@@ -21,7 +21,6 @@ if (typeof browser === 'undefined') var browser = chrome;
 const persistentStreamJobs = new Map();
 const cancelledPersistentStreamJobs = new Set();
 const persistentZipJobs = new Map();
-let streamOffscreenCreating = null;
 const zipNotificationTimes = new Map();
 
 async function zipNotificationsEnabled() {
@@ -89,25 +88,6 @@ function broadcastStreamJob(message) {
     }).catch(() => {});
 }
 
-async function ensureStreamOffscreenDocument() {
-    if (!browser.offscreen?.createDocument) return false;
-    const url = browser.runtime.getURL('pages/offscreen.html');
-    if (browser.runtime.getContexts) {
-        const contexts = await browser.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'], documentUrls: [url] });
-        if (contexts.length) return true;
-    } else if (browser.offscreen.hasDocument && await browser.offscreen.hasDocument().catch(() => false)) {
-        return true;
-    }
-    if (!streamOffscreenCreating) {
-        streamOffscreenCreating = browser.offscreen.createDocument({
-            url: 'pages/offscreen.html', reasons: ['BLOBS', 'WORKERS'],
-            justification: 'Download and process streams without opening a visible tab'
-        }).finally(() => { streamOffscreenCreating = null; });
-    }
-    await streamOffscreenCreating;
-    return true;
-}
-
 async function startPersistentStreamJobDirect(message) {
     const jobId = 'stream_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
     const job = { ...message, action: undefined, jobId, recoveryState: 'running' };
@@ -130,7 +110,7 @@ async function startPersistentStreamJobDirect(message) {
     try {
         await browser.storage.local.set({ [`streamJob_${jobId}`]: job });
         let processor;
-        if (await ensureStreamOffscreenDocument()) {
+        if (await pestheknoDokumenOffscreen()) {
             await browser.runtime.sendMessage({ action: 'startOffscreenStreamJob', jobId });
             processor = { offscreen: true };
         } else {
@@ -178,7 +158,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
             });
         }
         browser.storage.local.set({ [`zipJob_${jobId}`]: job }).then(async () => {
-            if (await ensureStreamOffscreenDocument()) {
+            if (await pestheknoDokumenOffscreen()) {
                 await browser.runtime.sendMessage({ action: 'startOffscreenZipJob', jobId });
                 return { offscreen: true };
             }

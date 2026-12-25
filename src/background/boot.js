@@ -44,3 +44,31 @@ let urlList = [];
 let headersSentListener, headersReceivedListener;
 const activeDownloads = new Map();
 
+let janjiGaweOffscreen = null;
+async function pestheknoDokumenOffscreen() {
+    const apiOffscreen = typeof browser !== 'undefined' ? browser.offscreen : undefined;
+    if (!apiOffscreen || !apiOffscreen.createDocument) return false;
+    if (!janjiGaweOffscreen) {
+        janjiGaweOffscreen = (async () => {
+            const url = browser.runtime.getURL('pages/offscreen.html');
+            if (browser.runtime.getContexts) {
+                const contexts = await browser.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'], documentUrls: [url] });
+                if (contexts.length) return true;
+            } else if (apiOffscreen.hasDocument && await apiOffscreen.hasDocument().catch(() => false)) {
+                return true;
+            }
+            try {
+                await apiOffscreen.createDocument({
+                    url: 'pages/offscreen.html',
+                    reasons: ['BLOBS', 'WORKERS'],
+                    justification: 'Download and process media without opening a visible tab'
+                });
+            } catch (error) {
+                if (!/single offscreen/i.test(error?.message || '')) throw error;
+            }
+            return true;
+        })().finally(() => { janjiGaweOffscreen = null; });
+    }
+    return janjiGaweOffscreen;
+}
+

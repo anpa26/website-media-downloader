@@ -102,14 +102,7 @@ async function triggerHiddenDownload(id, filename) {
 
     if (typeof browser.offscreen !== 'undefined') {
         try {
-            const hasOffscreen = await browser.offscreen.hasDocument().catch(() => false);
-            if (!hasOffscreen) {
-                await browser.offscreen.createDocument({
-                    url: 'pages/offscreen.html',
-                    reasons: ['BLOBS'],
-                    justification: 'Triggering download for fetched media blob'
-                });
-            }
+            await pestheknoDokumenOffscreen();
 
             const response = await browser.runtime.sendMessage({
                 action: 'triggerOffscreenDownload',

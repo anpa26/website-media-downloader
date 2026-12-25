@@ -95,6 +95,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
     }
     if (item) {
+        pestheknoElemenProgres(item);
         if (message.jobId) item.element.dataset.downloadId = message.jobId;
         if (!activeDownloadingElements.includes(item.element)) {
             prioritizeActiveDownload(item.element);

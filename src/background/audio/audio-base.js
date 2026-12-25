@@ -41,27 +41,6 @@ function normalizeAudioJobStatus(text, percent) {
     return { text: text || 'Processing...', percent };
 }
 
-let audioOffscreenCreating = null;
-async function ensureAudioOffscreenDocument() {
-    if (!browser.offscreen || !browser.offscreen.createDocument) return false;
-    const offscreenUrl = browser.runtime.getURL('pages/offscreen.html');
-    if (browser.runtime.getContexts) {
-        const contexts = await browser.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'], documentUrls: [offscreenUrl] });
-        if (contexts.length) return true;
-    } else if (browser.offscreen.hasDocument && await browser.offscreen.hasDocument().catch(() => false)) {
-        return true;
-    }
-    if (!audioOffscreenCreating) {
-        audioOffscreenCreating = browser.offscreen.createDocument({
-            url: 'pages/offscreen.html',
-            reasons: ['BLOBS', 'WORKERS'],
-            justification: 'Download and convert audio without opening a visible tab'
-        }).finally(() => { audioOffscreenCreating = null; });
-    }
-    await audioOffscreenCreating;
-    return true;
-}
-
 async function startPersistentAudioJobDirect(message) {
     const jobId = 'audio_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
     const job = { ...message, action: undefined, jobId, percent: 0, text: 'Starting...', status: 'running', recoveryState: 'running' };
@@ -69,7 +48,7 @@ async function startPersistentAudioJobDirect(message) {
     try {
         await browser.storage.local.set({ [`audioJob_${jobId}`]: job });
         let processor;
-        if (await ensureAudioOffscreenDocument()) {
+        if (await pestheknoDokumenOffscreen()) {
             await browser.runtime.sendMessage({ action: 'startOffscreenAudioJob', jobId });
             processor = { id: undefined, offscreen: true };
         } else {
