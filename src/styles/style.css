@@ -1736,33 +1736,36 @@ html.bottom-bar-v3 .speed-dial-container #refresh-list mdui-icon {
 .wmd-notif {
     position: fixed;
     top: 50%;
-    left: 50%;
+    left: 16px;
+    right: 16px;
     z-index: 2400;
     display: flex;
     align-items: center;
     gap: 10px;
+    width: fit-content;
     max-width: min(420px, calc(100vw - 32px));
-    padding: 12px 18px;
+    margin-inline: auto;
+    padding: 14px 16px;
     background: rgb(var(--mdui-color-surface-container-high));
     color: rgb(var(--mdui-color-on-surface));
     border: 1px solid rgb(var(--mdui-color-outline-variant));
-    border-radius: 9999px;
+    border-radius: var(--app-border-radius);
     box-shadow: var(--mdui-elevation-level3);
     font-size: 14px;
     line-height: 1.4;
     text-align: left;
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.96);
+    transform: translateY(-50%) scale(0.96);
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .wmd-notif.tampil {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translateY(-50%) scale(1);
 }
 .wmd-notif-teks {
     min-width: 0;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 .wmd-notif-aksi {
     flex: none;
