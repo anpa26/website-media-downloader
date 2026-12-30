@@ -737,10 +737,14 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                                 ...(isManualScan ? { manualScanned: true } : {})
                             }];
                             hasNew = true;
-                        } else if (items[url] && (validImageDimensions || validImageSize || isManualScan) && !isDrmMedia) {
+                        } else if (items[url] && !isDrmMedia) {
                             const existing = Array.isArray(items[url]) ? items[url] : [];
                             if (existing.length) {
                                 let requestChanged = false;
+                                if (tabId >= 0 && !existing.some(request => request && request.tabId === tabId)) {
+                                    existing.push({ ...existing[0], tabId: tabId, pageTitle: pageTitle || sender.tab?.title || existing[0].pageTitle || "", pageUrl: pageUrl || sender.tab?.url || existing[0].pageUrl || "" });
+                                    requestChanged = true;
+                                }
                                 existing.forEach(request => {
                                     if (isManualScan && !request.manualScanned) {
                                         request.manualScanned = true;

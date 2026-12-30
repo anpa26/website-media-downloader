@@ -157,6 +157,7 @@ function initListener(skipCacheReset = false) {
         );
 
         headersSentListener = async function (details) {
+            if (/^(chrome|moz)-extension:/.test(details.initiator || details.originUrl || '')) return;
             if (await detectionExclusions.shouldSkip(details)) return;
             try {
                 const mType = getMediaType(details.url);
@@ -227,6 +228,7 @@ function initListener(skipCacheReset = false) {
         );
 
         headersReceivedListener = async function (details) {
+            if (/^(chrome|moz)-extension:/.test(details.initiator || details.originUrl || '')) return;
             if (await detectionExclusions.shouldSkip(details)) return;
             try {
 
