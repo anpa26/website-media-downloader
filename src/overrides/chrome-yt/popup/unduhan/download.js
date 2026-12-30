@@ -257,16 +257,20 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
                             if (response.ok) text = await response.text();
                         }
                         if (text) {
-                            if (targetFormat === 'srt') {
-                                if (typeof window.subsrt !== 'undefined') {
+                            if (targetFormat !== 'vtt' || !text.trim().startsWith('WEBVTT')) {
+                                try {
                                     text = globalThis.mediaCompute?.run
-                                        ? await globalThis.mediaCompute.run('subtitle-convert', { text, format: 'srt' })
-                                        : window.subsrt.convert(text, { format: 'srt' });
-                                } else if (text.trim().startsWith('WEBVTT')) {
-                                    text = text.replace(/^WEBVTT[^\n]*\n+/i, '');
-                                    text = text.replace(/([0-9]{2}:[0-9]{2}:[0-9]{2})\.([0-9]{3})/g, '$1,$2');
+                                        ? await globalThis.mediaCompute.run('subtitle-convert', { text, format: targetFormat })
+                                        : window.subsrt.convert(text, { format: targetFormat });
+                                } catch (convErr) {
+                                    console.warn("subtitle conversion failed:", convErr);
+                                    if (targetFormat === 'srt' && text.trim().startsWith('WEBVTT')) {
+                                        text = text.replace(/^WEBVTT[^\n]*\n+/i, '');
+                                        text = text.replace(/([0-9]{2}:[0-9]{2}:[0-9]{2})\.([0-9]{3})/g, '$1,$2');
+                                    }
                                 }
-                            } else if (targetFormat === 'vtt') {
+                            }
+                            if (targetFormat === 'vtt') {
                                 if (!text.trim().startsWith('WEBVTT')) {
                                     text = "WEBVTT\n\n" + text.trim();
                                     text = text.replace(/([0-9]{2}:[0-9]{2}:[0-9]{2}),([0-9]{3})/g, '$1.$2');
@@ -378,13 +382,9 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
             }
 
             try {
-                if (typeof window.subsrt !== 'undefined') {
-                    text = globalThis.mediaCompute?.run
-                        ? await globalThis.mediaCompute.run('subtitle-convert', { text, format: subFormat })
-                        : window.subsrt.convert(text, { format: subFormat });
-                } else {
-                    throw new Error("subsrt not loaded");
-                }
+                text = globalThis.mediaCompute?.run
+                    ? await globalThis.mediaCompute.run('subtitle-convert', { text, format: subFormat })
+                    : window.subsrt.convert(text, { format: subFormat });
             } catch (convErr) {
                 console.warn("subsrt conversion failed, using fallback:", convErr);
                 if (subFormat === 'srt') {

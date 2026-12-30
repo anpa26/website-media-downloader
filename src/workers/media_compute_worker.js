@@ -158,8 +158,18 @@ self.onmessage = async event => {
         } else if (operation === 'subtitle-normalize') {
             result = (payload.items || []).map(item => ({ ...item, text: normalizeVtt(item.text) })).filter(item => item.text);
         } else if (operation === 'subtitle-convert') {
+            self.window = self;
             ensureLibraries('../libraries/subsrt.bundle.js');
-            result = subsrt.convert(payload.text, { format: payload.format });
+            const teksSubtitle = String(payload.text || '').replace(/\r?\n/g, '\r\n');
+            const captionSubtitle = self.subsrt.parse(teksSubtitle).filter(entri => entri && entri.type === 'caption');
+            if (payload.format === 'sub') {
+                for (const caption of captionSubtitle) {
+                    caption.frame = { start: Math.round(caption.start / 1000 * 25), end: Math.round(caption.end / 1000 * 25) };
+                }
+            }
+            result = captionSubtitle.length
+                ? self.subsrt.build(captionSubtitle, { format: payload.format })
+                : self.subsrt.convert(teksSubtitle, { format: payload.format });
         } else if (operation === 'manifest-parse') {
             result = parseManifest(payload.text, payload.kind);
         } else if (operation === 'media-sort') {
