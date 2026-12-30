@@ -20,7 +20,7 @@ if (typeof browser === 'undefined') var browser = chrome;
 
 const popupBlockerGestures = new Map();
 const popupBlockerPendingTabs = new Map();
-const POPUP_GESTURE_TTL = 2500;
+const POPUP_GESTURE_TTL = 15000;
 
 async function popupBlockerEnabled() {
     const stored = await browser.storage.local.get('block-incoming-popups').catch(() => ({}));
@@ -45,7 +45,7 @@ function popupBlockerSameDestination(intendedUrl, targetUrl) {
 async function inspectIncomingPopup(tabId, openerTabId, targetUrl) {
     if (!await popupBlockerEnabled()) return;
     const opener = await browser.tabs.get(openerTabId).catch(() => null);
-    if (!opener || popupBlockerIsTrustedInternalUrl(opener.url) || popupBlockerIsTrustedInternalUrl(targetUrl)) return;
+    if (!opener || !opener.url || popupBlockerIsTrustedInternalUrl(opener.url) || popupBlockerIsTrustedInternalUrl(targetUrl)) return;
 
     const gesture = popupBlockerGestures.get(openerTabId);
     const fresh = gesture && Date.now() - gesture.time <= POPUP_GESTURE_TTL;

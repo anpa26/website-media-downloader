@@ -22,7 +22,7 @@ let redirectGuardEnabled = true;
 let redirectGuardClicks = 2;
 let redirectGuardHideContent = false;
 const blockedNavigationAttempts = new Map();
-const SECOND_CLICK_WINDOW = 3500;
+const SECOND_CLICK_WINDOW = 15000;
 
 function setRedirectGuardEnabled(value) {
     redirectGuardEnabled = value === '1' || value === true;
@@ -33,10 +33,12 @@ browser.storage.local.get(['block-incoming-popups', 'redirect-guard-clicks', 're
     setRedirectGuardEnabled(stored['block-incoming-popups']);
     redirectGuardClicks = Math.min(3, Math.max(1, Number(stored['redirect-guard-clicks']) || 2));
     redirectGuardHideContent = stored['redirect-guard-hide-content'] === '1' || stored['redirect-guard-hide-content'] === true;
+    aturPengamatKonten();
 }).catch(() => {});
 browser.storage.onChanged?.addListener((changes, area) => {
     if (area === 'local' && changes['block-incoming-popups']) {
         setRedirectGuardEnabled(changes['block-incoming-popups'].newValue);
+        aturPengamatKonten();
     }
     if (area === 'local' && changes['redirect-guard-clicks']) {
         redirectGuardClicks = Math.min(3, Math.max(1, Number(changes['redirect-guard-clicks'].newValue) || 2));
@@ -44,6 +46,7 @@ browser.storage.onChanged?.addListener((changes, area) => {
     if (area === 'local' && changes['redirect-guard-hide-content']) {
         const value = changes['redirect-guard-hide-content'].newValue;
         redirectGuardHideContent = value === '1' || value === true;
+        aturPengamatKonten();
     }
 });
 
@@ -74,7 +77,8 @@ function showRedirectBlockedNotice(remaining) {
 
 function allowOrBlockNavigation(event, url) {
     if (!redirectGuardEnabled || !isCrossOriginHttpUrl(url)) return true;
-    const key = new URL(url, location.href).href;
+    const alamatTujuan = new URL(url, location.href);
+    const key = alamatTujuan.origin + alamatTujuan.pathname;
     const previous = blockedNavigationAttempts.get(key);
     const attempt = previous && Date.now() - previous.time <= SECOND_CLICK_WINDOW ? previous.count + 1 : 1;
     if (attempt >= redirectGuardClicks) {
@@ -92,8 +96,7 @@ function allowOrBlockNavigation(event, url) {
     if (redirectGuardHideContent) {
         const blockedElement = event.target?.closest?.('a, form, [onclick]');
         if (blockedElement && blockedElement !== document.body && blockedElement !== document.documentElement) {
-            blockedElement.style.setProperty('display', 'none', 'important');
-            blockedElement.setAttribute('data-wmd-blocked-content', 'true');
+            ndheliknoElemen(blockedElement);
         }
     }
     showRedirectBlockedNotice(redirectGuardClicks - attempt);
@@ -164,6 +167,14 @@ function reportPopupIntent(event) {
 
 document.addEventListener('click', reportPopupIntent, true);
 document.addEventListener('auxclick', reportPopupIntent, true);
+document.addEventListener('contextmenu', event => {
+    if (!event.isTrusted) return;
+    const anchor = event.target?.closest?.('a[href]');
+    if (!anchor) return;
+    let url = '';
+    try { url = new URL(anchor.href, location.href).href; } catch (_) {}
+    if (url) browser.runtime.sendMessage({ action: 'popupBlockerGesture', url }).catch(() => {});
+}, true);
 window.addEventListener('__wmdRedirectGuardBlocked', event => {
     if (!redirectGuardEnabled) return;
     showRedirectBlockedNotice(redirectGuardClicks);
@@ -179,3 +190,67 @@ document.addEventListener('submit', event => {
         browser.runtime.sendMessage({ action: 'popupBlockerGesture', url: form.action }).catch(() => {});
     }
 }, true);
+
+const kontenDidhelikno = new Map();
+let pengamatKonten = null;
+let jadwalPindaiKonten = 0;
+
+function kuduDidhelikno(elemen) {
+    if (!elemen || elemen === document.body || elemen === document.documentElement) return false;
+    if (elemen.id === '__wmd_redirect_guard_notice') return false;
+    const alamat = elemen.getAttribute?.('href') || elemen.getAttribute?.('action') || '';
+    if (alamat && !/^javascript:/i.test(alamat)) return isCrossOriginHttpUrl(alamat);
+    const alamatSkrip = scriptedRedirectUrl(elemen);
+    return !!alamatSkrip && isCrossOriginHttpUrl(alamatSkrip);
+}
+
+function ndheliknoElemen(elemen) {
+    if (!kontenDidhelikno.has(elemen)) {
+        kontenDidhelikno.set(elemen, {
+            display: elemen.style.getPropertyValue('display'),
+            prioritas: elemen.style.getPropertyPriority('display')
+        });
+    }
+    elemen.style.setProperty('display', 'none', 'important');
+    elemen.setAttribute('data-wmd-blocked-content', 'true');
+}
+
+function baleknoKontenDidhelikno() {
+    for (const [elemen, asal] of kontenDidhelikno) {
+        if (asal.display) elemen.style.setProperty('display', asal.display, asal.prioritas);
+        else elemen.style.removeProperty('display');
+        elemen.removeAttribute('data-wmd-blocked-content');
+    }
+    kontenDidhelikno.clear();
+}
+
+function pindaiKontenKeblokir() {
+    if (!redirectGuardEnabled || !redirectGuardHideContent) {
+        baleknoKontenDidhelikno();
+        return;
+    }
+    document.querySelectorAll('a[href], form[action], [onclick]').forEach(elemen => {
+        if (kuduDidhelikno(elemen)) ndheliknoElemen(elemen);
+    });
+}
+
+function jadwalnoPindaiKonten() {
+    clearTimeout(jadwalPindaiKonten);
+    jadwalPindaiKonten = setTimeout(pindaiKontenKeblokir, 250);
+}
+
+function aturPengamatKonten() {
+    const aktif = redirectGuardEnabled && redirectGuardHideContent;
+    if (aktif && !pengamatKonten && document.documentElement) {
+        pengamatKonten = new MutationObserver(jadwalnoPindaiKonten);
+        pengamatKonten.observe(document.documentElement, {
+            childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'action']
+        });
+    } else if (!aktif && pengamatKonten) {
+        pengamatKonten.disconnect();
+        pengamatKonten = null;
+    }
+    pindaiKontenKeblokir();
+}
+
+document.addEventListener('DOMContentLoaded', aturPengamatKonten);
