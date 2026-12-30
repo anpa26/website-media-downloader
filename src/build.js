@@ -54,6 +54,10 @@ const BERKAS_CADANGAN_FIREFOX = ['download_recovery.js', 'audio_processor.html']
 const BERKAS_RINGAN_BERSAMA = ['libav.js', ...LIGHT_MP3_FILES, ...LIGHT_STREAM_CONVERSION_FILES];
 
 const FIREFOX_BASED_TARGETS = new Set(['firefox', 'firefox-amo', 'firefox-light', 'firefox-light-amo']);
+const VARIAN_LOCALE_WILAYAH = {
+    ar: ['ar_EG'], de: ['de_DE'], es: ['es_ES', 'es_419'], fr: ['fr_FR'],
+    id: ['id_ID'], ja: ['ja_JP'], ko: ['ko_KR'], pt: ['pt_BR', 'pt_PT'], ru: ['ru_RU']
+};
 const TARGET_AMO = new Set(['firefox-amo', 'firefox-light-amo']);
 
 const EXCLUDE_PER_TARGET = {
@@ -653,6 +657,21 @@ function removeDebugSections(filePath) {
     fs.writeFileSync(filePath, content, 'utf8');
 }
 
+function gaweVarianLocaleWilayah(outDir) {
+    const folderLocale = path.join(outDir, '_locales');
+    if (!fs.existsSync(folderLocale)) return;
+    for (const [basa, daftarVarian] of Object.entries(VARIAN_LOCALE_WILAYAH)) {
+        const berkasAsal = path.join(folderLocale, basa, 'messages.json');
+        if (!fs.existsSync(berkasAsal)) continue;
+        for (const jenengVarian of daftarVarian) {
+            const folderTujuan = path.join(folderLocale, jenengVarian);
+            if (fs.existsSync(folderTujuan)) continue;
+            fs.mkdirSync(folderTujuan, { recursive: true });
+            fs.copyFileSync(berkasAsal, path.join(folderTujuan, 'messages.json'));
+        }
+    }
+}
+
 function stripDebugFeatures(outDir) {
     for (const htmlName of ['pages/popup.html', 'pages/download.html', 'pages/offscreen.html', 'pages/stream_processor.html', 'pages/audio_processor.html']) {
         const htmlPath = path.join(outDir, htmlName);
@@ -972,6 +991,7 @@ function buildTarget(target) {
     if (!FIREFOX_BASED_TARGETS.has(baseTarget)) stripChromeUnsupportedMediaCache(outDir);
     if (!isDebug) stripDebugFeatures(outDir);
     if (LIGHT_TARGETS.has(baseTarget)) stripLightFeatures(outDir);
+    if (!FIREFOX_BASED_TARGETS.has(baseTarget)) gaweVarianLocaleWilayah(outDir);
     finalizeManifest(baseTarget, outDir, isDebug);
     validateTarget(baseTarget, outDir, isDebug);
 
