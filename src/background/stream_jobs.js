@@ -317,6 +317,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
             persistentStreamJobs.delete(message.jobId);
             if (typeof activeDownloads !== 'undefined') activeDownloads.delete(message.jobId);
             browser.storage.local.remove(`streamJob_${message.jobId}`);
+            cancelledPersistentStreamJobs.add(message.jobId);
+            setTimeout(() => cancelledPersistentStreamJobs.delete(message.jobId), 60000);
         }
         sendResponse({ success: true });
         return;

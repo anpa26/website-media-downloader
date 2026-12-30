@@ -23,15 +23,21 @@ class ParallelQueue {
     this.concurrency = concurrency;
     this.running = 0;
     this.queue = [];
+    this.failed = null;
   }
 
   add(task) {
     return new Promise((resolve, reject) => {
       this.queue.push(async () => {
+        if (this.failed) {
+          reject(this.failed);
+          return;
+        }
         try {
           const result = await task();
           resolve(result);
         } catch (err) {
+          if (!this.failed) this.failed = err;
           reject(err);
         }
       });
