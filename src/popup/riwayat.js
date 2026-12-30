@@ -136,7 +136,8 @@ function gaweKartuRiwayat(item, indeksAsli) {
         browser.downloads.download({
           url: item.url,
           filename: item.filename,
-          saveAs: false
+          saveAs: false,
+          conflictAction: 'uniquify'
         });
       }
     });

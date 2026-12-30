@@ -299,7 +299,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                     browser.downloads.download({
                         url: url,
                         filename: sanitizeFilename(finalName),
-                        saveAs: false
+                        saveAs: false,
+                        conflictAction: 'uniquify'
                     });
                 }
             });
@@ -970,7 +971,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.action === 'downloadOffscreenBlob') {
         const downloadsApi = (chrome && chrome.downloads) || (browser && browser.downloads);
         if (downloadsApi && downloadsApi.download) {
-            downloadsApi.download({ url: message.url, filename: message.filename, saveAs: false }, (id) => {
+            downloadsApi.download({ url: message.url, filename: message.filename, saveAs: false, conflictAction: 'uniquify' }, (id) => {
                 const err = chrome.runtime.lastError;
                 if (err) sendResponse({ success: false, error: err.message });
                 else sendResponse({ success: true, downloadId: id });

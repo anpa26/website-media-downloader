@@ -83,7 +83,8 @@ async function triggerHiddenDownload(id, filename) {
                 await browser.downloads.download({
                     url: blobUrl,
                     filename: sanitizeFilename(finalDownloadFilename),
-                    saveAs: false
+                    saveAs: false,
+                    conflictAction: 'uniquify'
                 });
 
                 setTimeout(() => {
@@ -113,7 +114,8 @@ async function triggerHiddenDownload(id, filename) {
                 await browser.downloads.download({
                     url: response.url,
                     filename: sanitizeFilename(response.filename || filename),
-                    saveAs: false
+                    saveAs: false,
+                    conflictAction: 'uniquify'
                 });
 
                 setTimeout(() => {

@@ -412,7 +412,7 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
                 await finalizeDownload(blob, newName, downloadMethod, loadingBar);
             } else {
                 if (downloadMethod === 'browser') {
-                    const id = await browser.downloads.download({ url: blobUrl, filename: newName, saveAs: false });
+                    const id = await browser.downloads.download({ url: blobUrl, filename: newName, saveAs: false, conflictAction: 'uniquify' });
                     if (mediaDiv) mediaDiv.dataset.downloadId = id;
                 } else {
                     const a = document.createElement("a");
@@ -642,7 +642,8 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
         const id = await browser.downloads.download({
           url: downloadUrl,
           filename: newName,
-          saveAs: false
+          saveAs: false,
+          conflictAction: 'uniquify'
         });
         if (mediaDiv) mediaDiv.dataset.downloadId = id;
       } else {

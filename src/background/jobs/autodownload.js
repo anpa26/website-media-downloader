@@ -132,12 +132,12 @@ async function maybeAutoDownloadMedia(details, settings, requestItem = null) {
             } else {
                 await addToHistory({ url: details.url, filename, timestamp: Date.now(), pageUrl, pageTitle, mediaType });
                 if ((stored['download-method'] || 'fetch') === 'fetch') handleFetchDownload(details.url, filename, requestItem, null, false, false, null, mediaType);
-                else await browser.downloads.download({ url: details.url, filename: sanitizeFilename(filename), saveAs: false });
+                else await browser.downloads.download({ url: details.url, filename: sanitizeFilename(filename), saveAs: false, conflictAction: 'uniquify' });
             }
         } else {
             await addToHistory({ url: details.url, filename, timestamp: Date.now(), pageUrl, pageTitle, mediaType });
             if ((stored['download-method'] || 'fetch') === 'fetch') handleFetchDownload(details.url, filename, requestItem, null, false, false, null, mediaType);
-            else await browser.downloads.download({ url: details.url, filename: sanitizeFilename(filename), saveAs: false });
+            else await browser.downloads.download({ url: details.url, filename: sanitizeFilename(filename), saveAs: false, conflictAction: 'uniquify' });
         }
     } catch (error) {
         autoDownloadedMedia.delete(key);
@@ -365,7 +365,8 @@ browser.notifications.onButtonClicked.addListener((notificationId, buttonIndex) 
                         browser.downloads.download({
                             url: data.url,
                             filename: sanitizeFilename(finalName),
-                            saveAs: false
+                            saveAs: false,
+                            conflictAction: 'uniquify'
                         });
                     }
                 });

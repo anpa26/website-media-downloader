@@ -107,7 +107,7 @@ async function extractAudioFromBlob(blob, filename, downloadMethod, loadingBar, 
       } else {
           const finalUrl = URL.createObjectURL(finalBlob);
           if (downloadMethod === "browser") {
-            await browser.downloads.download({ url: finalUrl, filename: finalFilename });
+            await browser.downloads.download({ url: finalUrl, filename: finalFilename, conflictAction: 'uniquify' });
           } else {
             const a = document.createElement("a");
             a.href = finalUrl;

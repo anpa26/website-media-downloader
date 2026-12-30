@@ -395,7 +395,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                     browser.downloads.download({
                         url: url,
                         filename: sanitizeFilename(finalName),
-                        saveAs: false
+                        saveAs: false,
+                        conflictAction: 'uniquify'
                     });
                 }
             });
@@ -1065,7 +1066,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.action === 'downloadOffscreenBlob') {
         const downloadsApi = (browser && browser.downloads) || (chrome && chrome.downloads);
         if (downloadsApi && downloadsApi.download) {
-            Promise.resolve(downloadsApi.download({ url: message.url, filename: message.filename, saveAs: false }))
+            Promise.resolve(downloadsApi.download({ url: message.url, filename: message.filename, saveAs: false, conflictAction: 'uniquify' }))
                 .then(id => sendResponse({ success: true, downloadId: id }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;

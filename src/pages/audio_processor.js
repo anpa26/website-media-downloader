@@ -56,7 +56,7 @@ async function saveOffscreenAudioBlob(blob, filename) {
     const objectUrl = URL.createObjectURL(blob);
     try {
         if (browser.downloads && browser.downloads.download) {
-            await browser.downloads.download({ url: objectUrl, filename, saveAs: false });
+            await browser.downloads.download({ url: objectUrl, filename, saveAs: false, conflictAction: 'uniquify' });
         } else {
             const res = await browser.runtime.sendMessage({
                 action: 'downloadOffscreenBlob',

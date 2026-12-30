@@ -65,7 +65,7 @@ async function finalizeDownload(blob, filename, downloadMethod, loadingBar = nul
 
             if (downloadMethod === "browser" && typeof browser !== 'undefined' && browser.downloads) {
                 try {
-                    browser.downloads.download({ url: objectUrl, filename: filename }, (downloadId) => {
+                    browser.downloads.download({ url: objectUrl, filename: filename, conflictAction: 'uniquify' }, (downloadId) => {
                         if (browser.runtime.lastError) {
                             console.warn("browser.downloads.download failed:", browser.runtime.lastError.message);
                             fallbackDownload();
