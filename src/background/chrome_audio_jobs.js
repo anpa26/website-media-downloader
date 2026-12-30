@@ -75,19 +75,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             return true;
         }
     }
-    if (message.action === 'downloadOffscreenBlob') {
-        const downloadsApi = (chrome && chrome.downloads) || (browser && browser.downloads);
-        if (downloadsApi && downloadsApi.download) {
-            downloadsApi.download({ url: message.url, filename: message.filename, saveAs: false }, (id) => {
-                const err = chrome.runtime.lastError;
-                if (err) sendResponse({ success: false, error: err.message });
-                else sendResponse({ success: true, downloadId: id });
-            });
-            return true;
-        }
-        sendResponse({ success: false, error: 'Downloads API not available' });
-        return;
-    }
     if (message.action === 'startPersistentAudioJob') {
         startPersistentAudioJobDirect(message).then(sendResponse);
         return true;
