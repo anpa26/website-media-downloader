@@ -280,6 +280,17 @@ async function addNewDownload(id, url, filename) {
 
 // Receive new downloads from background service worker
 browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.action === 'downloadComplete') {
+        const statusText = document.getElementById(`status-text-${message.id}`);
+        const saveButton = document.getElementById(`save-${message.id}`);
+        if (statusText) statusText.textContent = browser.i18n.getMessage("downloadStartedText") || "Download Started";
+        if (saveButton) {
+            saveButton.disabled = true;
+            saveButton.style.opacity = "0.5";
+        }
+        removeStoredDownload(message.id).catch(() => {});
+        return false;
+    }
     if (message.action !== 'startDownload') return false;
     addNewDownload(message.id, message.url, message.filename)
         .then(() => sendResponse({ success: true }))

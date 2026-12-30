@@ -87,7 +87,7 @@ async function prosesAntreanSimpen() {
     const isAndroid = /Android/i.test(navigator.userAgent);
     const item = pendingSaveQueue[0];
 
-    if (activeBridgeTabId !== null) {
+    if (activeBridgeTabId !== null && isAndroid) {
         if (await jembatanIsihUrip()) {
             try {
                 await ngenteniWates(browser.tabs.sendMessage(activeBridgeTabId, {
