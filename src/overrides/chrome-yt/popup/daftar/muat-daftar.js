@@ -74,7 +74,7 @@ async function loadMediaListOnce() {
 
   try {
     const activeDownloadsPromise = getActiveDownloadSnapshot();
-    const { mediaRequests, settings, targetWebTab, currentActiveTabId, currentActiveHost } = await ambilDataMediaMentah();
+    const { mediaRequests, settings, targetWebTab, currentActiveTabId, currentActiveHost, currentActivePageUrl } = await ambilDataMediaMentah();
     let activeDownloads = activeDownloadSnapshot || {};
     const quickActiveDownloads = await Promise.race([activeDownloadsPromise, new Promise(resolve => setTimeout(() => resolve(null), 100))]);
     if (quickActiveDownloads) activeDownloads = quickActiveDownloads;
@@ -127,7 +127,7 @@ async function loadMediaListOnce() {
       if (isGroupingEnabled && activeGroup === null && !document.getElementById('search-bar')?.value.trim()) {
         segarkanKartuGrupBertahap(hitungan);
       }
-    });
+    }, currentActivePageUrl);
     if (loadingSpinner) loadingSpinner.style.display = 'none';
     selarasnoSeleksi(allMediaRequests, daftarMediaAnyar);
     allMediaRequests = daftarMediaAnyar;
@@ -148,7 +148,7 @@ async function loadMediaListOnce() {
     }
     sudahMuatListAwal = true;
     setelanStrukturalPalingAnyar = settings;
-    const tugasSidikJari = () => segarnoSidikJariSawiseMuat(mediaRequests, settings, currentActiveTabId, currentActiveHost, activeItems, activeDownloads, daftarMediaAnyar);
+    const tugasSidikJari = () => segarnoSidikJariSawiseMuat(mediaRequests, settings, currentActiveTabId, currentActiveHost, activeItems, activeDownloads, daftarMediaAnyar, currentActivePageUrl);
     if (typeof window.requestIdleCallback === 'function') {
       window.requestIdleCallback(tugasSidikJari, { timeout: 2000 });
     } else {

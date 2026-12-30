@@ -846,14 +846,27 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
       return false;
     }
 
-    function saringPermintaanMiturutTab(items, tabId, host) {
-      if (tabId == null && !host) return items;
+    function kunciKaca(url) {
+      try {
+        const u = new URL(url);
+        return u.protocol + '//' + u.hostname.toLowerCase().replace(/^www\./, '') + (u.port ? ':' + u.port : '') + u.pathname + u.search;
+      } catch (e) { return ''; }
+    }
+
+    function saringPermintaanMiturutTab(items, tabId, host, pageUrl) {
+      if (tabId == null && !host && !pageUrl) return items;
+      const kunciKacaSaiki = pageUrl ? kunciKaca(pageUrl) : '';
       const hasil = {};
       for (const [url, requests] of Object.entries(items || {})) {
         if (!Array.isArray(requests) || requests.length === 0) continue;
         const cocok = requests.some(r => {
           if (!r) return false;
-          if (r.isManual || r.manualScanned) return true;
+          if (r.isManual) return true;
+          if (kunciKacaSaiki && r.pageUrl) {
+            if (kunciKaca(r.pageUrl) !== kunciKacaSaiki) return false;
+            return r.tabId == null || r.tabId < 0 || tabId == null || r.tabId === tabId;
+          }
+          if (r.manualScanned) return true;
           if (tabId != null && r.tabId === tabId) return true;
           if (host && hostCocok(r, host)) return true;
           return false;
@@ -877,7 +890,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
             items = Object.fromEntries(Object.entries(items || {}).map(([url, requests]) => [
                 url, Array.isArray(requests) ? requests.filter(request => !detectionExclusions.matches({ ...request, url })) : []
             ]).filter(([, requests]) => requests.length));
-            if (!onlyUrl && (message.tabId != null || message.host)) items = saringPermintaanMiturutTab(items, message.tabId, message.host);
+            if (!onlyUrl && (message.tabId != null || message.host)) items = saringPermintaanMiturutTab(items, message.tabId, message.host, message.pageUrl);
             if (cachedSettings.ignoreDisabledTypes) {
                 const filtered = {};
                 for (const [url, reqs] of Object.entries(items || {})) {

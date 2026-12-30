@@ -18,6 +18,16 @@
 
 
 
+function kunciKaca(url) {
+    try {
+      const u = new URL(url);
+      return u.protocol + '//' + u.hostname.toLowerCase().replace(/^www\./, '') + (u.port ? ':' + u.port : '') + u.pathname + u.search;
+    } catch (e) { return ''; }
+}
+function kacaPadha(a, b) {
+    const kunciA = kunciKaca(a);
+    return !!kunciA && kunciA === kunciKaca(b);
+}
 let mediaListLoad = null;
 let mediaListReloadRequested = false;
 async function ambilDataMediaMentah() {
@@ -29,9 +39,10 @@ async function ambilDataMediaMentah() {
     const currentActiveTabId = targetWebTab?.id;
     let currentActiveHost = '';
     try { if (targetWebTab?.url) currentActiveHost = new URL(targetWebTab.url).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) {}
+    const currentActivePageUrl = targetWebTab?.url || '';
     const perluSaringTab = !isFlagEnabled(settings['manual-scan-keep-tabs'], false) && (currentActiveTabId != null || currentActiveHost);
-    const mediaRequests = await Promise.race([browser.runtime.sendMessage({ action: "getMediaRequests", ...(perluSaringTab ? { tabId: currentActiveTabId, host: currentActiveHost } : {}) }), loadTimeout]);
-  return { mediaRequests, settings, targetWebTab, currentActiveTabId, currentActiveHost };
+    const mediaRequests = await Promise.race([browser.runtime.sendMessage({ action: "getMediaRequests", ...(perluSaringTab ? { tabId: currentActiveTabId, host: currentActiveHost, pageUrl: currentActivePageUrl } : {}) }), loadTimeout]);
+  return { mediaRequests, settings, targetWebTab, currentActiveTabId, currentActiveHost, currentActivePageUrl };
 }
 
 function kumpulkanActiveItems() {
@@ -210,7 +221,7 @@ function bangunPaketAwal(mediaGroups, settings, activeDownloads) {
   return { items: tampilAwal.slice(0, 20), activeCount };
 }
 
-async function hitungDaftarMediaBaru(mediaRequests, settings, currentActiveTabId, currentActiveHost, activeItems, activeDownloads, onAwal, jedaYield, onHitunganBertahap) {
+async function hitungDaftarMediaBaru(mediaRequests, settings, currentActiveTabId, currentActiveHost, activeItems, activeDownloads, onAwal, jedaYield, onHitunganBertahap, currentActivePageUrl) {
     const langkahYield = jedaYield > 0 ? jedaYield : 20;
     let wektuKerjaPungkasan = performance.now();
     async function ngasoNalikaPerlu() {
@@ -287,6 +298,11 @@ async function hitungDaftarMediaBaru(mediaRequests, settings, currentActiveTabId
       if (!isManualItem) {
         const matchesCurrentActiveScope = requests.some(r => {
           if (!r) return false;
+
+          if (currentActivePageUrl && r.pageUrl) {
+            if (!kacaPadha(r.pageUrl, currentActivePageUrl)) return false;
+            return r.tabId == null || r.tabId < 0 || currentActiveTabId == null || r.tabId === currentActiveTabId;
+          }
 
           let matchesHost = false;
           let hasHostCandidate = false;

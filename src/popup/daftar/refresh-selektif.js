@@ -155,7 +155,7 @@ function sidikJariTajuk(tajuk) {
   return hasil;
 }
 
-async function hitungSidikJariRefreshMentah(mediaRequests, settings, tabId, host, itemAktif, unduhanAktif) {
+async function hitungSidikJariRefreshMentah(mediaRequests, settings, tabId, host, itemAktif, unduhanAktif, pageUrl) {
   let hash = 2166136261;
   let wektuKerjaPungkasan = performance.now();
   const ngasoNalikaPerlu = async () => {
@@ -168,6 +168,7 @@ async function hitungSidikJariRefreshMentah(mediaRequests, settings, tabId, host
   const campur = (nilai) => { hash = campurSidikJari(nilai, hash); };
   campur(tabId);
   campur(host);
+  campur(pageUrl || '');
   const kunciUrl = Object.keys(mediaRequests || {}).sort();
   campur(kunciUrl.length);
   for (const urlMentah of kunciUrl) {
@@ -311,9 +312,9 @@ async function cekKahananMedia() {
   return kahanan;
 }
 
-async function segarnoSidikJariSawiseMuat(mediaRequests, settings, tabId, host, itemAktif, unduhanAktif, itemsAkhir) {
+async function segarnoSidikJariSawiseMuat(mediaRequests, settings, tabId, host, itemAktif, unduhanAktif, itemsAkhir, pageUrl) {
   try {
-    sidikJariRefreshMentahPalingAnyar = await hitungSidikJariRefreshMentah(mediaRequests, settings, tabId, host, itemAktif, unduhanAktif);
+    sidikJariRefreshMentahPalingAnyar = await hitungSidikJariRefreshMentah(mediaRequests, settings, tabId, host, itemAktif, unduhanAktif, pageUrl);
     sidikJariModelTampilPungkasan = await sidikJariModelTampil(itemsAkhir, unduhanAktif);
     tandhaniKahananSaiki(null, settings, unduhanAktif);
     takoVersiDataMedia().then(versi => { if (typeof versi === 'number') versiDataMediaPalingAnyar = versi; }).catch(() => {});
@@ -330,7 +331,7 @@ async function refreshListMediaSelektif(opsional = {}) {
   refreshSelektifMlaku = true;
   const generasiSadurunge = generasiModelMedia;
   try {
-    const { mediaRequests, settings, currentActiveTabId, currentActiveHost } = await ambilDataMediaMentah();
+    const { mediaRequests, settings, currentActiveTabId, currentActiveHost, currentActivePageUrl } = await ambilDataMediaMentah();
     if (setelanStrukturalPalingAnyar && KUNCI_SETELAN_STRUKTURAL.some(k => String(settings[k] ?? '') !== String(setelanStrukturalPalingAnyar[k] ?? ''))) {
       await loadMediaList().catch(() => {});
       return 'muat-penuh';
@@ -340,12 +341,12 @@ async function refreshListMediaSelektif(opsional = {}) {
     const quickActiveDownloads = await Promise.race([activeDownloadsPromise, new Promise(resolve => setTimeout(() => resolve(null), 100))]);
     if (quickActiveDownloads) activeDownloads = quickActiveDownloads;
     const itemAktif = kumpulkanActiveItems();
-    const sidikJariMentah = await hitungSidikJariRefreshMentah(mediaRequests, settings, currentActiveTabId, currentActiveHost, itemAktif, activeDownloads);
+    const sidikJariMentah = await hitungSidikJariRefreshMentah(mediaRequests, settings, currentActiveTabId, currentActiveHost, itemAktif, activeDownloads, currentActivePageUrl);
     if (sidikJariMentah === sidikJariRefreshMentahPalingAnyar) {
       tandhaniKahananSaiki(kahanan.versi, settings, activeDownloads);
       return 'ora-owah';
     }
-    const { items: itemsBaru, activeCount } = await hitungDaftarMediaBaru(mediaRequests, settings, currentActiveTabId, currentActiveHost, itemAktif, activeDownloads, undefined, 100);
+    const { items: itemsBaru, activeCount } = await hitungDaftarMediaBaru(mediaRequests, settings, currentActiveTabId, currentActiveHost, itemAktif, activeDownloads, undefined, 100, undefined, currentActivePageUrl);
     if (generasiModelMedia !== generasiSadurunge || mediaListLoad) {
       if (mediaListLoad) butuhRefreshSelektifSawiseLoad = true;
       return 'tunda';
