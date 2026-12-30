@@ -54,11 +54,11 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
     return out.join("/");
   }
 
-  const resp = await fetchWithCache(mpdUrl, {
+  const resp = await fetchSegmentWithRetry(mpdUrl, {
     method: request.method,
     headers: Object.fromEntries(headers.map(h => [h.name, h.value])),
     referrer: request.requestHeaders?.find(h => h.name.toLowerCase() === "referer")?.value || ""
-  });
+  }, () => !!(window.activeCancellations && window.activeCancellations.has(mpdUrl)), mpdUrl);
   throwIfCancelled();
   if (!resp.ok) throw new Error(browser.i18n.getMessage("mpdFetchError", [resp.status.toString()]));
   let mpdXmlText = await resp.text();

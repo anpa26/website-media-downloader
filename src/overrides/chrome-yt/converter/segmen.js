@@ -30,7 +30,7 @@ function waitForSegmentRetry(delay, checkCancel) {
   });
 }
 
-let segmentRetryNotBefore = 0;
+const segmentRetryNotBeforePerStream = new Map();
 const segmentFatalErrors = new Map();
 
 function throwIfSegmentFatal(pauseKey) {
@@ -60,9 +60,17 @@ function getSegmentRetryDelay(response, attempt) {
   return Math.min(15000, 750 * (2 ** (attempt - 1))) + Math.floor(Math.random() * 500);
 }
 
-async function waitForStreamCooldown(checkCancel) {
-  const delay = segmentRetryNotBefore - Date.now();
+async function waitForStreamCooldown(checkCancel, pauseKey) {
+  if (!pauseKey) return;
+  const delay = (segmentRetryNotBeforePerStream.get(pauseKey) || 0) - Date.now();
   if (delay > 0) await waitForSegmentRetry(delay, checkCancel);
+}
+function cathetCooldownStream(pauseKey, delay) {
+  if (!pauseKey) return;
+  const nganti = Date.now() + delay;
+  if (nganti > (segmentRetryNotBeforePerStream.get(pauseKey) || 0)) {
+    segmentRetryNotBeforePerStream.set(pauseKey, nganti);
+  }
 }
 
 async function waitForSegmentPause(pauseKey, checkCancel) {
@@ -79,8 +87,7 @@ async function fetchSegmentWithRetry(url, options, checkCancel, pauseKey = null,
     if (checkCancel?.()) throw new Error("Cancelled");
     try {
       await waitForSegmentPause(pauseKey, checkCancel);
-      await waitForSegmentPause(pauseKey, checkCancel);
-      await waitForStreamCooldown(checkCancel);
+      await waitForStreamCooldown(checkCancel, pauseKey);
       const response = await fetchWithCache(url, { ...options, signal: options?.signal || AbortSignal.timeout(60000) });
       if (response.ok) return response;
       const error = new Error(`HTTP ${response.status} while downloading segment: ${url}`);
@@ -93,7 +100,7 @@ async function fetchSegmentWithRetry(url, options, checkCancel, pauseKey = null,
       if (!retryable) rememberSegmentFatal(pauseKey, error, status);
       if (!retryable || attempt === maxAttempts) break;
       const delay = getSegmentRetryDelay(error.response, attempt);
-      segmentRetryNotBefore = Math.max(segmentRetryNotBefore, Date.now() + delay);
+      cathetCooldownStream(pauseKey, delay);
       console.warn(`Segment retry ${attempt}/${maxAttempts - 1} in ${delay}ms: ${url}`, error);
       await waitForSegmentRetry(delay, checkCancel);
     }
@@ -107,7 +114,7 @@ async function fetchSegmentBufferWithRetry(url, options, checkCancel, pauseKey =
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     if (checkCancel?.()) throw new Error("Cancelled");
     try {
-      await waitForStreamCooldown(checkCancel);
+      await waitForStreamCooldown(checkCancel, pauseKey);
       const response = await fetchWithCache(url, { ...options, signal: options?.signal || AbortSignal.timeout(60000) });
       if (!response.ok) { const error = new Error(`HTTP ${response.status} while downloading segment: ${url}`); error.status = response.status; error.response = response; throw error; }
       if (!response.body) return await response.arrayBuffer();
@@ -132,7 +139,7 @@ async function fetchSegmentBufferWithRetry(url, options, checkCancel, pauseKey =
       if (!retryable) rememberSegmentFatal(pauseKey, error, status);
       if (!retryable || attempt === maxAttempts) break;
       const delay = getSegmentRetryDelay(error.response, attempt);
-      segmentRetryNotBefore = Math.max(segmentRetryNotBefore, Date.now() + delay);
+      cathetCooldownStream(pauseKey, delay);
       console.warn(`Segment body retry ${attempt}/${maxAttempts - 1} in ${delay}ms: ${url}`, error);
       await waitForSegmentRetry(delay, checkCancel);
     }
