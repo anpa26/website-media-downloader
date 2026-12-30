@@ -488,6 +488,14 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
         element.value = (value !== undefined && value !== null && value !== '') ? value : defVal;
         element.oninput = () => {
             pendingChanges[setting] = element.value;
+            if (setting === 'ui-scale-custom') {
+                const scaleSelect = document.getElementById('ui-scale');
+                const nilaiSkala = Math.min(150, Math.max(50, parseInt(element.value, 10) || 80));
+                if (scaleSelect && scaleSelect.value === 'custom') {
+                    document.documentElement.style.zoom = nilaiSkala + '%';
+                    pendingChanges['ui-scale'] = nilaiSkala + '%';
+                }
+            }
             showApplyBar();
         };
         if (!wisDikabel && setting === 'limit-media-list-custom') {
@@ -668,6 +676,7 @@ async function initializeSettings(akar, kanggoSeksi) {
     const scaleSelectInitial = document.getElementById('ui-scale');
     const scaleCustomInitial = document.getElementById('setting-ui-scale-custom');
     if (scaleSelectInitial && scaleCustomInitial) {
+        if (!scaleSelectInitial.value) scaleSelectInitial.value = 'custom';
         scaleCustomInitial.style.display = scaleSelectInitial.value === 'custom' ? 'flex' : 'none';
     }
 

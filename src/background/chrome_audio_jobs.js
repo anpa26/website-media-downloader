@@ -121,9 +121,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
                     broadcastChromeAudioJob({ action: 'audioJobUpdate', jobId: message.jobId, filename: job?.filename, text: 'Downloading...', percent, loaded, total, indeterminate: !total });
                     chrome.runtime.sendMessage({ action: 'customStatus', id: message.url, jobId: message.jobId, text: total ? `Downloading ${(loaded / 1048576).toFixed(1)} MB / ${(total / 1048576).toFixed(1)} MB` : `Downloaded ${(loaded / 1048576).toFixed(1)} MB`, percent, indeterminate: !total }).catch(() => {});
                 }
-                const bytes = new Uint8Array(loaded); let offset = 0;
-                for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-                sendResponse({ success: true, arrayBuffer: bytes.buffer, mime: response.headers.get('content-type') || 'application/octet-stream' });
+                const mime = response.headers.get('content-type') || 'application/octet-stream';
+                const blob = new Blob(chunks, { type: mime });
+                const cacheId = 'audio_fetch_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+                await storeInCache(cacheId, blob, mime);
+                sendResponse({ success: true, cacheId, mime, size: blob.size });
             } catch (error) { sendResponse({ success: false, error: error.message }); }
         })();
         return true;

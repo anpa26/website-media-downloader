@@ -484,8 +484,8 @@ function createMediaItem(item) {
     getVariantsPromise.then(async (variants) => {
         resSelect.innerHTML = '';
         if (variants && variants.length > 0) {
-            const settings = await browser.storage.local.get(["stream-quality", "auto-download-quality"]);
-            const preference = settings["auto-download-quality"] || settings["stream-quality"] || "highest";
+            const settings = await browser.storage.local.get(["stream-quality"]);
+            const preference = settings["stream-quality"] || "highest";
 
             const askOpt = document.createElement('option');
             askOpt.value = "";

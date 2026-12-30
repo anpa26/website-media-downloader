@@ -18,7 +18,7 @@
 
 
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
     const extensionsMap = {
         video: [".3g2", ".3gp", ".asx", ".avi", ".divx", ".4v", ".flv", ".ismv", ".m2t", ".m2ts", ".m2v", ".m4s", ".m4v", ".mk3d", ".mkv", ".mng", ".mov", ".mp2v", ".mp4", ".mp4v", ".mpe", ".mpeg", ".mpeg1", ".mpeg2", ".mpeg4", ".mpg", ".mxf", ".ogm", ".ogv", ".qt", ".rm", ".swf", ".ts", ".vob", ".vp9", ".webm", ".wmv"],
         audio: [".3ga", ".aac", ".ac3", ".adts", ".aif", ".aiff", ".alac", ".ape", ".asf", ".au", ".dts", ".f4a", ".f4b", ".flac", ".isma", ".it", ".m4a", ".m4b", ".m4r", ".mid", ".mka", ".mod", ".mp1", ".mp2", ".mp3", ".mp4a", ".mpa", ".mpga", ".oga", ".ogg", ".ogx", ".opus", ".ra", ".shn", ".spx", ".vorbis", ".wav", ".weba", ".wma", ".xm"],
@@ -28,8 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
         file: [".zip", ".rar", ".7z", ".tar", ".gz", ".exe", ".msi", ".apk", ".dmg", ".iso", ".bin", ".pdf", ".epub", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx"]
     };
 
-    document.querySelectorAll('.info-extensions').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest ? e.target.closest('.info-extensions') : null;
+        if (!btn) return;
+        {
             e.stopPropagation();
             const type = btn.getAttribute('data-type');
             if (extensionsMap[type]) {
@@ -59,6 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     parentItem.appendChild(listDiv);
                 }
             }
-        });
+        }
     });
-});
+})();

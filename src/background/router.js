@@ -129,13 +129,10 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                     }
                 }
 
-                const bytes = new Uint8Array(loaded);
-                let offset = 0;
-                for (const chunk of chunks) {
-                    bytes.set(chunk, offset);
-                    offset += chunk.byteLength;
-                }
-                sendResponse({ success: true, arrayBuffer: bytes.buffer, mime });
+                const blob = new Blob(chunks, { type: mime });
+                const cacheId = 'audio_fetch_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+                await storeInCache(cacheId, blob, mime);
+                sendResponse({ success: true, cacheId, mime, size: blob.size });
             } catch (error) {
                 sendResponse({ success: false, error: error?.message || String(error) });
             }

@@ -18,6 +18,20 @@
 
 
 
+
+async function rampungnoKualitasStream(mediaDiv, selectedRes) {
+  if (selectedRes) return selectedRes;
+  const setelan = await browser.storage.local.get('stream-quality');
+  const pilihan = setelan['stream-quality'] || 'highest';
+  if (pilihan !== 'ask') return pilihan;
+  const pilih = mediaDiv ? mediaDiv.querySelector('.stream-resolution-row select') : null;
+  if (pilih) {
+    pilih.focus();
+    try { pilih.showPicker(); } catch (e) {}
+  }
+  return null;
+}
+
 async function downloadAudioOnly(url, mediaDiv, specificSize) {
   const kunciDownloadAudio = `audio-only::${url}`;
   if (downloadFileAktif.has(kunciDownloadAudio)) return;
@@ -146,9 +160,11 @@ try {
               loadingBar.max = 100;
               loadingBar.setAttribute('indeterminate', 'true');
               statusInfo.textContent = browser.i18n.getMessage('preparingManifest') || 'Preparing stream...';
+              const kualitasStream = await rampungnoKualitasStream(mediaDiv, selectedRes);
+              if (!kualitasStream) { finishDownloadUI(url); return; }
               const streamJob = await browser.runtime.sendMessage({
                   action: 'startPersistentStreamJob', url, filename: newName,
-                  quality: selectedRes || 'highest', audioOnly: true,
+                  quality: kualitasStream, audioOnly: true,
                   request: targetRequest, downloadMethod
               });
               if (!streamJob?.success) throw new Error(streamJob?.error || 'Unable to start stream download');

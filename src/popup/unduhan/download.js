@@ -612,9 +612,11 @@ async function downloadFile(url, mediaDiv, specificSize, silent = false, audioUr
         }
         if (!subDataStream.length) subDataStream = null;
       }
+      const kualitasStream = await rampungnoKualitasStream(mediaDiv, selectedRes);
+      if (!kualitasStream) { finishDownloadUI(downloadId); return; }
       const streamJob = await browser.runtime.sendMessage({
         action: 'startPersistentStreamJob', recoveryJobId, url, filename: newName,
-        quality: selectedRes || 'highest', request: targetRequest, downloadMethod, subData: subDataStream
+        quality: kualitasStream, request: targetRequest, downloadMethod, subData: subDataStream
       });
       if (!streamJob?.success) throw new Error(streamJob?.error || 'Unable to start stream download');
       if (streamJob.jobId && mediaDiv) {

@@ -79,6 +79,11 @@ function safeTrackName(value, fallback) {
 async function fetchProcessorBlob(url, jobId, request) {
     const fetched = await browser.runtime.sendMessage({ action: 'fetchMediaForAudio', url, request, jobId });
     if (!fetched?.success) throw new Error(fetched?.error || 'Media download failed');
+    if (fetched.cacheId && typeof jupukBlobCache === 'function') {
+        const blob = await jupukBlobCache(fetched.cacheId);
+        if (blob) return blob.type ? blob : new Blob([blob], { type: fetched.mime || 'application/octet-stream' });
+        throw new Error('Media download failed');
+    }
     return new Blob([fetched.arrayBuffer], { type: fetched.mime || 'application/octet-stream' });
 }
 

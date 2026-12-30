@@ -54,11 +54,13 @@ function applySettingsLayout(layoutType) {
 
     if (layoutType === 'default') {
         container.classList.add('layout-default');
+        if (typeof window.antreKabehSeksiPengaturan === 'function') window.antreKabehSeksiPengaturan();
     }
     else if (layoutType === 'clean') {
         container.classList.add('layout-clean', 'clean-view-enabled');
         groups.forEach(group => group.classList.add('collapsed'));
         icons.forEach(icon => icon.style.display = 'block');
+        if (typeof window.antreKabehSeksiPengaturan === 'function') window.antreKabehSeksiPengaturan();
     }
     else if (layoutType === 'sidebar') {
         container.classList.add('layout-sidebar');

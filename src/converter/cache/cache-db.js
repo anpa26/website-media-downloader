@@ -69,6 +69,22 @@ async function storeCompletedDownloadBlob(cacheId, blob, mime) {
   });
 }
 
+async function jupukBlobCache(cacheId) {
+  const db = await openCacheDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([STORE_NAME], "readwrite");
+    const store = tx.objectStore(STORE_NAME);
+    const req = store.get(cacheId);
+    req.onsuccess = () => {
+      const item = req.result;
+      if (item) store.delete(cacheId);
+      resolve(item ? item.data : null);
+    };
+    req.onerror = () => reject(req.error);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
 async function storeConversionChunk(sessionId, index, data) {
   const db = await openCacheDB();
   return new Promise((resolve, reject) => {

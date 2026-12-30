@@ -160,6 +160,21 @@ function olahAntreSeksiPengaturan() {
   else setTimeout(langkah, 75);
 }
 
+function antreKabehSeksiPengaturan() {
+  const wadahSetelan = document.getElementById('settings-container');
+  if (!wadahSetelan) return;
+  wadahSetelan.querySelectorAll('.settings-group').forEach((grup, indeks) => {
+    if (grup.dataset.seksiDimuat === '1') return;
+    if ((isiSeksiPengaturan[indeks] || []).length === 0) {
+      grup.dataset.seksiDimuat = '1';
+      return;
+    }
+    if (!antreSeksiPengaturan.includes(indeks)) antreSeksiPengaturan.push(indeks);
+  });
+  olahAntreSeksiPengaturan();
+}
+window.antreKabehSeksiPengaturan = antreKabehSeksiPengaturan;
+
 function amatiSeksiPengaturan() {
   const wadahSetelan = document.getElementById('settings-container');
   if (!wadahSetelan || pengamatSeksiPengaturan) return;
@@ -183,6 +198,9 @@ function amatiSeksiPengaturan() {
     }
     pengamatSeksiPengaturan.observe(grup);
   });
+  if (!wadahSetelan.classList.contains('layout-tabs') && !wadahSetelan.classList.contains('layout-sidebar')) {
+    antreKabehSeksiPengaturan();
+  }
 }
 
 async function muatSeksiNgantiGulir(target) {
