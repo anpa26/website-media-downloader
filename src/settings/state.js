@@ -39,7 +39,7 @@ const DAFTAR_BAWAAN_AKTIF = [
     'document-scan', 'url-detection', 'youtube-detection', 'mime-detection', 'hide-page-components', 'hide-segments',
     'media-notification', 'audio-process-notification', 'media-system-notification', 'only-video', 'only-audio', 'only-stream', 'only-image', 'only-subtitle',
     'background-download', 'only-file', 'gabung-stream', 'auto-check-update', 'badge-counter',
-    'detect-download-links', 'disable-deduplication', 'fetch-notification', 'group-by-type', 'group-download-progress'
+    'detect-download-links', 'disable-deduplication', 'fetch-notification', 'group-by-type', 'group-download-progress', 'mpd-fix'
 ];
 const DAFTAR_BAWAAN_MATI = [
     'auto-download-media', 'auto-download-all-domains', 'manual-scan', 'manual-scan-keep-tabs', 'remove-on-tab-close', 'ignore-disabled-types', 'hide-image-without-size', 'history-page', 'stack-notifications', 'mux-all-audios', 'embed-subtitles-mkv', 'embed-subtitles-nonyt', 'mpd-to-mp4', 'block-incoming-popups', 'redirect-guard-hide-content', 'audio-to-mp3'

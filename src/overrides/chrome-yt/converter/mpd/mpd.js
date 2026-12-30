@@ -613,7 +613,7 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
     loadingBar._max += n;
   }
 
-  const mpdFixEnabled = (await browser.storage.local.get("mpd-fix").then((result) => result["mpd-fix"])) === "1";
+  const mpdFixEnabled = (await browser.storage.local.get("mpd-fix").then((result) => result["mpd-fix"])) !== "0";
   const repIdToLocalName = {};
 
   const parallelSettings = await browser.storage.local.get(['speed-boost', 'connections']);
@@ -651,6 +651,7 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
         });
       });
       await Promise.all(segTasks);
+      if (mpdFixEnabled) repIdToLocalName[t.rep.id] = { type: "template", init: t.info.initZipPath, segments: t.info.mediaZipPaths };
 
     } else if (t.type === "base") {
       const baseIdx = currentChunkGlobalIndex++;
@@ -751,6 +752,23 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
             else repNode.appendChild(baseNode);
           }
           baseNode.textContent = meta;
+        } else if (meta?.type === "template") {
+          const wadah = repNode.getElementsByTagNameNS(NS, "SegmentTemplate")[0] ? repNode : repNode.parentElement;
+          const templateNode = wadah?.getElementsByTagNameNS(NS, "SegmentTemplate")[0];
+          if (templateNode) {
+            const listNode = xmlDoc.createElementNS(NS, "SegmentList");
+            const timescale = templateNode.getAttribute("timescale");
+            if (timescale) listNode.setAttribute("timescale", timescale);
+            const initNode = xmlDoc.createElementNS(NS, "Initialization");
+            initNode.setAttribute("sourceURL", meta.init);
+            listNode.appendChild(initNode);
+            for (const segmen of meta.segments) {
+              const segNode = xmlDoc.createElementNS(NS, "SegmentURL");
+              segNode.setAttribute("media", segmen);
+              listNode.appendChild(segNode);
+            }
+            templateNode.parentElement.replaceChild(listNode, templateNode);
+          }
         } else if (meta?.type === "list") {
           const initNode = repNode.getElementsByTagNameNS(NS, "Initialization")[0];
           if (initNode) {
@@ -766,6 +784,9 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
         }
       }
 
+      for (const baseNode of Array.from(xmlDoc.getElementsByTagNameNS(NS, "BaseURL"))) {
+        if (/^https?:\/\//i.test((baseNode.textContent || "").trim())) baseNode.remove();
+      }
       const serializer = new XMLSerializer();
       mpdXmlText = serializer.serializeToString(xmlDoc);
       zipEntries[0].input = new TextEncoder().encode(mpdXmlText);
