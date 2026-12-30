@@ -108,7 +108,9 @@ async function handleParallelFetchDownload(url, filename, total, connections, ba
                             const partSt = response.status;
                             const skipPartSetting = await browser.storage.local.get('skip-http-errors');
                             if (skipPartSetting['skip-http-errors'] === '1' && (partSt === 403 || partSt === 404)) {
-                                browser.runtime.sendMessage({ action: 'skipHttpError', url: url, status: partSt }).catch(() => {});
+                                const itemSkip = activeDownloads.get(downloadId);
+                                if (itemSkip) itemSkip.skipHttp = true;
+                                browser.runtime.sendMessage({ action: 'skipHttpError', id: downloadId, url: url, status: partSt }).catch(() => {});
                                 abortController.abort();
                                 throw new DOMException(`Part ${pIdx} skipped (HTTP ${partSt})`, 'AbortError');
                             }
@@ -306,6 +308,12 @@ async function handleParallelFetchDownload(url, filename, total, connections, ba
                 return;
             }
 
+            if (item && item.skipHttp) {
+                activeDownloads.delete(downloadId);
+                cleanupDownload(downloadId);
+                removeDownloadState(downloadId);
+                return;
+            }
             broadcastAudioJob({
                 action: 'audioJobUpdate',
                 jobId: downloadId,

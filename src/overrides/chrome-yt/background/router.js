@@ -1116,6 +1116,11 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return;
     }
 
+    if (message.action === 'removeMedia') {
+        if (message.url) removeMediaRequest(message.url);
+        return;
+    }
+
     if (message.action === 'downloadComplete' || message.action === 'downloadError') {
         const id = message.id || message.url;
         if (id) {

@@ -90,7 +90,17 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         (async () => {
             try {
                 const response = await fetch(message.url, { headers, credentials: 'include', signal: controller.signal });
-                if (!response.ok) throw new Error(`Server error: ${response.status}`);
+                if (!response.ok) {
+                    const st = response.status;
+                    const skipSetting = await chrome.storage.local.get('skip-http-errors');
+                    if (skipSetting['skip-http-errors'] === '1' && (st === 403 || st === 404)) {
+                        chrome.runtime.sendMessage({ action: 'skipHttpError', id: message.jobId, url: message.url, status: st }).catch(() => {});
+                        if (typeof activeDownloads !== 'undefined') activeDownloads.delete(message.jobId);
+                        chromeAudioJobs.delete(message.jobId);
+                        return sendResponse({ error: 'SKIPPED_HTTP_ERROR' });
+                    }
+                    throw new Error(`Server error: ${st}`);
+                }
                 const total = Number(response.headers.get('content-length')) || 0;
                 const reader = response.body.getReader();
                 const chunks = [];

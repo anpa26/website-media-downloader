@@ -342,7 +342,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     allFilteredRequests = allFilteredRequests.filter(item => item.bestRequest.originalUrl !== skipUrl);
     const skipEl = document.querySelector(`.media-item[data-url="${CSS.escape(skipUrl)}"]`);
     if (skipEl) { skipEl.remove(); kurangiRenderedCount(1); }
-    finishDownloadUI(skipUrl, false);
+    finishDownloadUI(message.id || skipUrl, false);
+    if (message.id) finishDownloadUI(skipUrl, false);
     if (typeof mdui !== 'undefined' && mdui.snackbar) {
       tampilnoNotif(`Skipped (HTTP ${message.status || '4xx'}): ${skipUrl.split('/').pop() || skipUrl}`);
     }

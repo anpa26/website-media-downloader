@@ -94,7 +94,12 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                     const st = response.status;
                     const skipSetting = await browser.storage.local.get('skip-http-errors');
                     if (skipSetting['skip-http-errors'] === '1' && (st === 403 || st === 404)) {
-                        browser.runtime.sendMessage({ action: 'skipHttpError', url: message.url, status: st }).catch(() => {});
+                        browser.runtime.sendMessage({ action: 'skipHttpError', id: message.jobId, url: message.url, status: st }).catch(() => {});
+                        if (message.jobId) {
+                            activeDownloads.delete(message.jobId);
+                            removeDownloadState(message.jobId);
+                        }
+                        await removeMediaRequest(message.url).catch(() => {});
                         return sendResponse({ error: 'SKIPPED_HTTP_ERROR' });
                     }
                     throw new Error(browser.i18n.getMessage("serverErrorStatus", [st.toString()]) || (`Server error: ${st}`));
@@ -1283,6 +1288,11 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
             sendResponse(downloadsObj);
         });
         return true;
+    }
+
+    if (message.action === 'removeMedia') {
+        if (message.url) removeMediaRequest(message.url);
+        return;
     }
 
     if (message.action === 'downloadComplete' || message.action === 'downloadError') {

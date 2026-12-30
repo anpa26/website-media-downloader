@@ -167,6 +167,7 @@ function handleSkippedHttpError(url, status) {
     kurangiRenderedCount(1);
   }
   finishDownloadUI(url, false);
+  browser.runtime.sendMessage({ action: 'removeMedia', url }).catch(() => {});
   if (typeof mdui !== 'undefined' && mdui.snackbar) {
     tampilnoNotif(`Skipped (HTTP ${status || '4xx'}): ${url.split('/').pop() || url}`);
   }

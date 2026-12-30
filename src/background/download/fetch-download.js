@@ -117,7 +117,12 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             const fetchSt = response.status;
             const skipHttpSetting = await browser.storage.local.get('skip-http-errors');
             if (skipHttpSetting['skip-http-errors'] === '1' && (fetchSt === 403 || fetchSt === 404)) {
-                browser.runtime.sendMessage({ action: 'skipHttpError', url: url, status: fetchSt }).catch(() => {});
+                try { browser.notifications.clear(downloadId); } catch (e) {}
+                activeDownloads.delete(downloadId);
+                removeDownloadState(downloadId);
+                await cleanupDownload(downloadId).catch(() => {});
+                await removeMediaRequest(url).catch(() => {});
+                browser.runtime.sendMessage({ action: 'skipHttpError', id: downloadId, url: url, status: fetchSt }).catch(() => {});
                 return;
             }
             throw new Error(browser.i18n.getMessage("serverErrorStatus", [fetchSt.toString()]) || ("Server error: " + fetchSt));
