@@ -308,7 +308,7 @@ const URUTAN_MODUL_LATAR = [
     'boot.js', 'detection/m3u8-youtube.js', 'jobs/persistent-jobs.js', 'cache/cache-db.js', 'detection/media-types.js',
     'detection/headers.js', 'settings.js', 'ui/toast.js', 'ui/notifikasi.js', 'jobs/history.js', 'jobs/autodownload.js',
     'detection/listeners.js', 'audio/audio.js', 'audio/audio-base.js', 'router.js',
-    'download/fetch-core.js', 'download/save-queue.js', 'download/fetch-download.js', 'init.js', 'cache/cache.js'
+    'download/fetch-core.js', 'download/save-queue.js', 'download/fetch-paralel.js', 'download/fetch-download.js', 'init.js', 'cache/cache.js'
 ];
 
 function dhaftarJsRekursif(dir, awalan = '') {

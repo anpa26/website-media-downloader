@@ -67,6 +67,7 @@
             "background/router.js",
             "background/download/fetch-core.js",
             "background/download/save-queue.js",
+            "background/download/fetch-paralel.js",
             "background/download/fetch-download.js",
             "background/init.js",
             "background/cache/cache.js",
