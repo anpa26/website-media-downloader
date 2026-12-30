@@ -20,18 +20,25 @@
 
 async function bukakPengelolaUnduhan() {
     const urlPengelola = browser.runtime.getURL('pages/download.html');
+    let wisKebukak = false;
     try {
         const kabehTab = await browser.tabs.query({});
         for (const tab of kabehTab || []) {
             if (!tab.url || !tab.url.startsWith(urlPengelola)) continue;
             await browser.tabs.update(tab.id, { active: true });
+            wisKebukak = true;
             if (tab.windowId !== undefined && browser.windows && typeof browser.windows.update === 'function') {
-                await browser.windows.update(tab.windowId, { focused: true });
+                await browser.windows.update(tab.windowId, { focused: true }).catch(() => {});
             }
-            return;
+            break;
         }
     } catch (_) {}
-    await browser.tabs.create({ url: urlPengelola });
+    if (!wisKebukak) {
+        await browser.tabs.create({ url: urlPengelola, active: true });
+    }
+    if (/Android/i.test(navigator.userAgent) && /Firefox/i.test(navigator.userAgent)) {
+        window.close();
+    }
 }
 
 function setupDownloadManagerControls() {

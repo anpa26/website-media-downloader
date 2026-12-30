@@ -155,9 +155,11 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         };
         activeDownloads.set(downloadId, item);
         pendingSaveQueue.push({ id: downloadId, url: downloadId, filename: message.filename });
-        processSaveQueue();
-        sendResponse({ success: true });
-        return false;
+        simpenAntreanSimpen().then(() => {
+            processSaveQueue();
+            sendResponse({ success: true });
+        });
+        return true;
     }
     if (message.action === 'download_arraybuffer') {
         const blob = new Blob([message.arrayBuffer], { type: message.mime || 'application/octet-stream' });
@@ -172,6 +174,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                 url: downloadId,
                 filename: message.filename
             });
+            await simpenAntreanSimpen();
             processSaveQueue();
             sendResponse({ success: true });
         }).catch(err => {
@@ -1315,6 +1318,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.action === 'registerDownloadManagerTab') {
         if (sender.tab) {
             activeBridgeTabId = sender.tab.id;
+            simpenAntreanSimpen();
+            processSaveQueue();
         }
         return;
     }

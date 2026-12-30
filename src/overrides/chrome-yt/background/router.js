@@ -63,19 +63,29 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         };
         activeDownloads.set(downloadId, item);
         pendingSaveQueue.push({ id: downloadId, url: downloadId, filename: message.filename });
-        processSaveQueue();
-        sendResponse({ success: true });
-        return false;
+        simpenAntreanSimpen().then(() => {
+            processSaveQueue();
+            sendResponse({ success: true });
+        });
+        return true;
     }
     if (message.action === 'download_arraybuffer') {
         const blob = new Blob([message.arrayBuffer], { type: message.mime || 'application/octet-stream' });
         const downloadId = 'tab_' + Date.now();
-        storeInCache(downloadId, blob, message.mime).then(() => {
+        storeInCache(downloadId, blob, message.mime).then(async () => {
             const isAndroid = /Android/i.test(navigator.userAgent);
-            browser.tabs.create({
-                url: browser.runtime.getURL(`pages/download.html?id=${downloadId}&url=${encodeURIComponent(downloadId)}&filename=${encodeURIComponent(message.filename)}`),
-                active: isAndroid
-            });
+            try {
+                const tab = await browser.tabs.create({
+                    url: browser.runtime.getURL(`pages/download.html?id=${downloadId}&url=${encodeURIComponent(downloadId)}&filename=${encodeURIComponent(message.filename)}`),
+                    active: isAndroid
+                });
+                activeBridgeTabId = tab.id;
+                await simpenAntreanSimpen();
+            } catch (_) {
+                pendingSaveQueue.push({ id: downloadId, url: downloadId, filename: message.filename });
+                await simpenAntreanSimpen();
+                processSaveQueue();
+            }
             sendResponse({ success: true });
         }).catch(err => {
             sendResponse({ success: false, error: err.message });
@@ -1136,6 +1146,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.action === 'registerDownloadManagerTab') {
         if (sender.tab) {
             activeBridgeTabId = sender.tab.id;
+            simpenAntreanSimpen();
+            processSaveQueue();
         }
         return;
     }

@@ -22,6 +22,10 @@ const statusPopupPungkasan = new Map();
 
 browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (sender && sender.id && sender.id !== browser.runtime.id) return;
+  if (message.action === 'tutupPopupPengelola') {
+    if (/Android/i.test(navigator.userAgent) && /Firefox/i.test(navigator.userAgent)) window.close();
+    return;
+  }
   if (message.action === 'imageMetadataUpdated') {
     if (document.getElementById('navbar')?.value === 'home') updateMissingImageSizes(message.urls).catch(() => {});
     return;
