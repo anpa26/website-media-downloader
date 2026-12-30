@@ -793,7 +793,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                         }
                     }
 
-                    if (settings.mediaNotification && (!settings.manualScan || isManualScan)) {
+                    if ((settings.mediaNotification || settings.mediaSystemNotification) && (!settings.manualScan || isManualScan)) {
                         for (const url in updates) {
                             const req = updates[url][0];
                             let type = 'video';

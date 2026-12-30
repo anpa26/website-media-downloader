@@ -171,7 +171,7 @@ function scheduleExistingMediaAutoDownload(settings) {
 
 async function showMediaNotification(details, settings) {
     if (await detectionExclusions.shouldSkip(details, true)) return;
-    if (!settings.mediaNotification) return;
+    if (!settings.mediaNotification && !settings.mediaSystemNotification) return;
 
     const url = details.url;
     const tabId = details.tabId;
@@ -282,7 +282,7 @@ async function showMediaNotification(details, settings) {
     const finalDisplayFilename = isDrm ? drmMsg : displayFilename;
     const notificationTitle = isDrm ? (browser.i18n.getMessage("drmWarningTitle") || "DRM Detected") : (browser.i18n.getMessage("mediaNotificationTitle") || "Media detected!");
 
-    injectNotificationScript(tabId, finalDisplayFilename, url, mediaType, notificationTitle, settings.themeColor, isDrm, ytFormats, settings.stackNotifications, settings.uiScale || cachedSettings.uiScale || '85%');
+    if (settings.mediaNotification) injectNotificationScript(tabId, finalDisplayFilename, url, mediaType, notificationTitle, settings.themeColor, isDrm, ytFormats, settings.stackNotifications, settings.uiScale || cachedSettings.uiScale || '85%');
 
     const notificationButtons = isDrm ? [] : [
         { title: browser.i18n.getMessage("mediaNotificationDownloadAction") || "Download" }
