@@ -225,6 +225,11 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
       pauseGlobalBtn.onclick = () => {
         const paused = progressContainer?.dataset.paused === '1';
         browser.runtime.sendMessage({ action: paused ? 'resumeActiveDownload' : 'pauseDownload', id: message.id }).catch(() => {});
+        if (window.activePauses) {
+          if (paused) { window.activePauses.delete(String(message.id)); window.activePauses.delete(message.id); }
+          else window.activePauses.add(String(message.id));
+        }
+        if (typeof laliSnapshotUnduhan === 'function') laliSnapshotUnduhan();
         if (progressContainer) progressContainer.dataset.paused = paused ? '0' : '1';
         setGlobalPauseIcon(pauseGlobalBtn, !paused);
       };

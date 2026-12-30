@@ -21,11 +21,18 @@
 let activeDownloadSnapshot = null;
 let activeDownloadSnapshotTime = 0;
 let activeDownloadSnapshotRead = null;
+let generasiSnapshotUnduhan = 0;
+function laliSnapshotUnduhan() {
+  generasiSnapshotUnduhan++;
+  activeDownloadSnapshot = null;
+  activeDownloadSnapshotTime = 0;
+}
 function getActiveDownloadSnapshot() {
   if (activeDownloadSnapshotRead) return activeDownloadSnapshotRead;
   if (activeDownloadSnapshot && Date.now() - activeDownloadSnapshotTime < 1000) {
     return Promise.resolve(activeDownloadSnapshot);
   }
+  const generasiWektuMaca = generasiSnapshotUnduhan;
   activeDownloadSnapshotRead = Promise.all([
     browser.runtime.sendMessage({ action: 'getActiveDownloads' }).catch(() => null),
     browser.tabs.query({ active: true, currentWindow: true }).then(async tabs => {
@@ -34,9 +41,12 @@ function getActiveDownloadSnapshot() {
       return browser.tabs.sendMessage(tab.id, { action: 'get_active_downloads' }).catch(() => null);
     }).catch(() => null)
   ]).then(([background, tab]) => {
-    activeDownloadSnapshot = { ...tab, ...background };
-    activeDownloadSnapshotTime = Date.now();
-    return activeDownloadSnapshot;
+    const snapshotAnyar = { ...tab, ...background };
+    if (generasiWektuMaca === generasiSnapshotUnduhan) {
+      activeDownloadSnapshot = snapshotAnyar;
+      activeDownloadSnapshotTime = Date.now();
+    }
+    return snapshotAnyar;
   }).finally(() => { activeDownloadSnapshotRead = null; });
   return activeDownloadSnapshotRead;
 }
@@ -183,6 +193,8 @@ async function syncActiveDownloadsUI(activeDownloadsPassed = null) {
     }
 
     lastNonZipEntry = { id, downloadData };
+    const diPauseUser = !!(window.activePauses && (window.activePauses.has(String(id)) || window.activePauses.has(id) || (url && window.activePauses.has(url))));
+    const pausedEfektif = !!downloadData.isPaused || diPauseUser;
 
     let item = itemsById.get(String(id)) || itemsByUrl.get(url) || null;
     if (!item && url) {
@@ -201,13 +213,13 @@ async function syncActiveDownloadsUI(activeDownloadsPassed = null) {
         item.dataset.downloadMode = downloadData.mediaType;
       }
       const dlBtn = item.querySelector('#download-button');
-      if (dlBtn) updatePausePlayUI(dlBtn, downloadData.isPaused);
+      if (dlBtn) updatePausePlayUI(dlBtn, pausedEfektif);
       const cancelBtn = item.querySelector('#cancel-button');
       if (cancelBtn) cancelBtn.style.display = 'inline-flex';
       const audioBtn = item.querySelector('#audio-only-button');
       if (audioBtn) audioBtn.style.display = 'none';
       if (downloadData.isAudioJob || downloadData.isStreamJob) {
-        updateProgressUI(id, downloadData.percent || 0, 100, false, downloadData.isPaused, downloadData.status, downloadData.percent, null, null, downloadData.mediaType, downloadData.filename);
+        updateProgressUI(id, downloadData.percent || 0, 100, false, pausedEfektif, downloadData.status, downloadData.percent, null, null, downloadData.mediaType, downloadData.filename);
         const progressItem = uiCache.get(id);
         if (progressItem?.statusInfo) {
           let text = downloadData.status || 'Processing...';
@@ -216,7 +228,7 @@ async function syncActiveDownloadsUI(activeDownloadsPassed = null) {
           progressItem.statusInfo.textContent = text;
         }
       } else {
-        updateProgressUI(id, downloadData.loaded, downloadData.total, downloadData.isParallel, downloadData.isPaused, downloadData.status, downloadData.percent, downloadData.finishedParts ?? null, downloadData.totalParts ?? null, downloadData.mediaType, downloadData.filename);
+        updateProgressUI(id, downloadData.loaded, downloadData.total, downloadData.isParallel, pausedEfektif, downloadData.status, downloadData.percent, downloadData.finishedParts ?? null, downloadData.totalParts ?? null, downloadData.mediaType, downloadData.filename);
       }
 
       if (!activeDownloadingElements.includes(item)) {
@@ -224,9 +236,9 @@ async function syncActiveDownloadsUI(activeDownloadsPassed = null) {
       }
     } else {
       if (downloadData.isAudioJob || downloadData.isStreamJob) {
-        updateProgressUI(id, downloadData.percent || 0, 100, false, downloadData.isPaused, downloadData.status, downloadData.percent, null, null, downloadData.mediaType, downloadData.filename);
+        updateProgressUI(id, downloadData.percent || 0, 100, false, pausedEfektif, downloadData.status, downloadData.percent, null, null, downloadData.mediaType, downloadData.filename);
       } else {
-        updateProgressUI(id, downloadData.loaded, downloadData.total, downloadData.isParallel, downloadData.isPaused, downloadData.status, downloadData.percent, downloadData.finishedParts ?? null, downloadData.totalParts ?? null, downloadData.mediaType, downloadData.filename);
+        updateProgressUI(id, downloadData.loaded, downloadData.total, downloadData.isParallel, pausedEfektif, downloadData.status, downloadData.percent, downloadData.finishedParts ?? null, downloadData.totalParts ?? null, downloadData.mediaType, downloadData.filename);
       }
     }
   });

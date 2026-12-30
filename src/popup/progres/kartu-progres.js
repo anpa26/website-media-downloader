@@ -146,6 +146,7 @@ function syncGroupProgressCard(groupType) {
           if (targetUrl) window.activePauses.delete(targetUrl);
         }
       }
+      if (typeof laliSnapshotUnduhan === 'function') laliSnapshotUnduhan();
       const dlBtn = downloadData?.el?.querySelector("#download-button");
       if (dlBtn) updatePausePlayUI(dlBtn, !isCurrentlyPaused);
       if (downloadData) {

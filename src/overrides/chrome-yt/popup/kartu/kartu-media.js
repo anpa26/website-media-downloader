@@ -850,6 +850,7 @@ function createMediaItem(item) {
       const dlId = mediaDiv.dataset.downloadId;
       if (dlId) {
         browser.runtime.sendMessage({ action: 'resumeActiveDownload', id: dlId });
+        if (typeof laliSnapshotUnduhan === 'function') laliSnapshotUnduhan();
         updatePausePlayUI(dlBtn, false);
         if (window.activePauses) {
           window.activePauses.delete(dlId);
@@ -861,6 +862,7 @@ function createMediaItem(item) {
       const dlId = mediaDiv.dataset.downloadId;
       if (dlId) {
         browser.runtime.sendMessage({ action: 'pauseDownload', id: dlId });
+        if (typeof laliSnapshotUnduhan === 'function') laliSnapshotUnduhan();
         updatePausePlayUI(dlBtn, true);
         if (window.activePauses) {
           window.activePauses.add(dlId);

@@ -84,6 +84,7 @@ function entriUnduhanSelesai(downloadData) {
 }
 
 function updateProgressUI(id, loaded, total, isParallel = false, isPaused = false, status = 'downloading', percent = null, finishedParts = null, totalParts = null, mediaTypeHint = null, filenameHint = null) {
+  if (!isPaused && window.activePauses && (window.activePauses.has(String(id)) || window.activePauses.has(id))) isPaused = true;
   let item = uiCache.get(id);
   const statusNormal = String(status || 'downloading').trim().toLowerCase();
   const persenAkhir = percent !== undefined && percent !== null && !isNaN(percent)
