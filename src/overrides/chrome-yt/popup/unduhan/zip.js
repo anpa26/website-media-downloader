@@ -96,6 +96,7 @@ async function downloadAllAsZip(items) {
     // Keep the work in this UI when background downloading is disabled.
     if (!backgroundDownloadEnabled || !browser.tabs?.create) {
 
+      if (window.activeCancellations) window.activeCancellations.delete('global_zip');
       try {
         let skipAllErrors = false;
         progressBar.max = downloadItems.length;

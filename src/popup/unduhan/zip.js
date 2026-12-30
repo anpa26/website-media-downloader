@@ -98,6 +98,7 @@ async function downloadAllAsZip(items) {
     if (!backgroundDownloadEnabled || !browser.tabs?.create) {
       recoveryJobId = await rememberPopupDownload('zip', 'zip://local', null, null, 'downloads.zip', { items });
 
+      if (window.activeCancellations) window.activeCancellations.delete('global_zip');
       try {
         let skipAllErrors = false;
         progressBar.max = downloadItems.length;
@@ -233,6 +234,7 @@ async function downloadAllAsZip(items) {
       progressContainer.style.display = 'none';
     }, 5000);
   } finally {
+    if (window.activeCancellations) window.activeCancellations.delete('global_zip');
     await forgetPopupDownload(recoveryJobId);
   }
 }

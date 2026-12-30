@@ -264,7 +264,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  document.getElementById('cancel-all').addEventListener('click', () => {
+  document.getElementById('cancel-all').addEventListener('click', async () => {
+    if (window.activeCancellations) window.activeCancellations.add('global_zip');
     const sudahDibatalkan = new Set();
     const activeItems = document.querySelectorAll('.media-item mdui-linear-progress');
     activeItems.forEach(progress => {
@@ -273,6 +274,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       const dlId = itemElement.dataset.downloadId;
       if (dlId) sudahDibatalkan.add(String(dlId));
       if (url) sudahDibatalkan.add(url);
+      if (window.activeCancellations) {
+        if (url) window.activeCancellations.add(url);
+        if (dlId) window.activeCancellations.add(dlId);
+      }
+      if (window.activePauses) {
+        if (url) window.activePauses.delete(url);
+        if (dlId) window.activePauses.delete(dlId);
+      }
+      if (url && window.activeAbortControllers?.has(url)) window.activeAbortControllers.get(url).abort();
       browser.runtime.sendMessage({ action: 'cancelDownload', url: url, id: dlId });
       finishDownloadUI(dlId || url, false);
     });
