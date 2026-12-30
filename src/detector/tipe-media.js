@@ -114,6 +114,7 @@
             if (type && isTypeDisabled(type, settings)) {
                 return false;
             }
+            if (type === 'file' && !extraExtensions.length) return false;
             if (type) return true;
 
             const extensionsToCheck = allExtensions.concat(extraExtensions);

@@ -338,15 +338,13 @@ function kabelnoKunciSetelan(setting, value, akar, kanggoSeksi) {
             }
 
             if (setting === 'detect-download-links') {
+                if (!element.checked) {
+                    pendingChanges['only-file'] = '0';
+                    if (onlyFile) onlyFile.checked = false;
+                }
                 if (onlyFile) {
                     const item = onlyFile.closest('.setting-item');
-                    if (item) {
-                        item.style.display = element.checked ? 'flex' : 'none';
-                        if (!element.checked) {
-                            onlyFile.checked = false;
-                            pendingChanges['only-file'] = '0';
-                        }
-                    }
+                    if (item) item.style.display = element.checked ? 'flex' : 'none';
                 }
             }
 
