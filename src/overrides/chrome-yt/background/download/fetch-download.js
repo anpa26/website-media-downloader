@@ -48,6 +48,8 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             abortController: abortController, 
             url: url,
             filename: filename,
+            originalRequest,
+            chunkIndexMode: "bytes",
             isParallel: false,
             isManualResume: isManualResume,
             isPaused: false,
@@ -65,52 +67,21 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
     let nextChunkIndex = isByteOffsetMode ? resumeOffset : Math.floor(resumeOffset / (1024 * 1024));
 
     if (isResuming) {
-        try {
-            const db = await getDB();
-            const tx = db.transaction([CHUNK_STORE_NAME], "readonly");
-            const store = tx.objectStore(CHUNK_STORE_NAME);
-            const range = IDBKeyRange.bound([downloadId, 0], [downloadId, Infinity]);
-            
-            const cursorRequest = store.openCursor(range, "prev");
-            const lastChunk = await new Promise((resolve) => {
-                cursorRequest.onsuccess = (e) => resolve(e.target.result ? e.target.result.value : null);
-                cursorRequest.onerror = () => resolve(null);
-            });
-
-            if (lastChunk) {
-                const dbIsByteOffsetMode = lastChunk.chunkIndex > 10000; 
-
-                const dbResumeOffset = await new Promise((resolve) => {
-                    let sum = 0;
-                    const countTx = db.transaction([CHUNK_STORE_NAME], "readonly");
-                    const countStore = countTx.objectStore(CHUNK_STORE_NAME);
-                    const countReq = countStore.openCursor(range);
-                    countReq.onsuccess = (e) => {
-                        const cursor = e.target.result;
-                        if (cursor) {
-                            sum += cursor.value.data.length;
-                            cursor.continue();
-                        } else resolve(sum);
-                    };
-                    countReq.onerror = () => resolve(0);
-                });
-
-
-                if (dbResumeOffset > resumeOffset) {
-                    resumeOffset = dbResumeOffset;
-                    isByteOffsetMode = dbIsByteOffsetMode;
-                    if (isByteOffsetMode) {
-                        nextChunkIndex = resumeOffset; 
-                    } else {
-                        nextChunkIndex = lastChunk.chunkIndex + 1;
-                    }
-                }
-            }
-        } catch (e) {
-            console.error("Failed to calculate resume offset from DB:", e);
+        const checkpoint = await golekWatesKesimpen(downloadId,
+            activeDownloads.get(downloadId)?.chunkIndexMode);
+        resumeOffset = checkpoint.offset;
+        isByteOffsetMode = checkpoint.mode === 'bytes';
+        nextChunkIndex = checkpoint.nextIndex;
+        const saved = activeDownloads.get(downloadId);
+        if (saved) saved.loaded = resumeOffset;
+        if (saved?.total > 0 && resumeOffset === Number(saved.total)) {
+            await storeInCache(downloadId, null, 'application/octet-stream');
+            pendingSaveQueue.push({ id: downloadId, url, filename });
+            processSaveQueue();
+            return;
         }
     } else {
-        isByteOffsetMode = true; 
+        isByteOffsetMode = true;
     }
 
     try {
@@ -220,6 +191,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
 
         if (resumeOffset > 0 && response.status !== 206) {
             console.warn("Server ignored Range header, restarting download from byte 0");
+            await cleanupDownload(downloadId);
             currentResumeOffset = 0;
             activeChunkIndex = 0;
             activeByteOffsetMode = true; 
@@ -229,6 +201,9 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         let total = (contentLength ? parseInt(contentLength, 10) : 0) + currentResumeOffset;
 
         const contentRange = response.headers.get('content-range');
+        if (currentResumeOffset > 0 && (!contentRange || Number(contentRange.match(/^bytes (\d+)-/)?.[1]) !== currentResumeOffset)) {
+            throw new Error('Server returned an unexpected resume range');
+        }
         if (contentRange) {
             const match = contentRange.match(/\/(\d+)/);
             if (match) {
@@ -240,7 +215,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         const supportsRanges = acceptRanges === 'bytes' || response.status === 206;
         const contentType = response.headers.get('content-type');
 
-        const canUseSpeedBoost = speedBoostEnabled && supportsRanges && total > 2 * 1024 * 1024 && connections > 1;
+        const canUseSpeedBoost = speedBoostEnabled && supportsRanges && (currentResumeOffset === 0 || activeByteOffsetMode) && total > 2 * 1024 * 1024 && connections > 1;
 
         const speedBoostAllowed = isManualResume ? speedBoostResumeEnabled : true;
 
@@ -276,6 +251,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             existingItem.isPaused = false;
             updateActiveDownloadsBadge().catch(() => {});
             existingItem.chunkIndex = activeChunkIndex;
+            existingItem.chunkIndexMode = activeByteOffsetMode ? 'bytes' : 'ordinal';
         } else {
             activeDownloads.set(downloadId, { 
                 loaded: currentResumeOffset, 
@@ -288,6 +264,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
                 isManualResume: isManualResume,
                 isPaused: false,
                 chunkIndex: activeChunkIndex,
+                chunkIndexMode: activeByteOffsetMode ? 'bytes' : 'ordinal',
                 mediaType: providedMediaType || getMediaType(url, contentType)
             });
         }
@@ -338,11 +315,10 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
                 reader.cancel();
                 break;
             }
-            currentItem.loaded = loaded;
-
             currentBuffer.push(value);
             currentBufferSize += value.length;
             loaded += value.length;
+            currentItem.loaded = loaded;
 
             const now = Date.now();
             if (now - lastReportTime > 100) {
@@ -375,11 +351,14 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         }
 
 
-        if (total <= 0) total = loaded;
-        
         await flushBuffer();
 
         await Promise.all(writeQueue);
+
+        const itemSakwiseLoop = activeDownloads.get(downloadId);
+        if (!itemSakwiseLoop || itemSakwiseLoop.isPaused) return;
+
+        if (total <= 0) total = loaded;
 
 
         

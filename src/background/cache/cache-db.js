@@ -95,3 +95,32 @@ async function storeChunkInCache(downloadId, chunkIndex, data) {
         throw e;
     }
 }
+
+async function golekWatesKesimpen(downloadId, modeKesimpen) {
+    const db = await getDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction([CHUNK_STORE_NAME], 'readwrite');
+        const range = IDBKeyRange.bound([downloadId, 0], [downloadId, Infinity]);
+        const request = tx.objectStore(CHUNK_STORE_NAME).openCursor(range);
+        let offset = 0, count = 0, mode = modeKesimpen, onoBolong = false;
+        request.onsuccess = () => {
+            const cursor = request.result;
+            if (!cursor) return;
+            const chunk = cursor.value;
+            const size = chunk.data?.size ?? chunk.data?.byteLength ?? chunk.data?.length ?? 0;
+            if (!mode && count > 0) mode = chunk.chunkIndex === count && count !== offset ? 'ordinal' : 'bytes';
+            const dikarepno = mode === 'ordinal' ? count : offset;
+            if (onoBolong || chunk.chunkIndex !== dikarepno || size <= 0) {
+                onoBolong = true;
+                cursor.delete();
+            } else {
+                offset += size;
+                count++;
+            }
+            cursor.continue();
+        };
+        tx.oncomplete = () => resolve({ offset, mode: mode || 'bytes', nextIndex: mode === 'ordinal' ? count : offset });
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error || new Error('Checkpoint transaction aborted'));
+    });
+}

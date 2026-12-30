@@ -260,6 +260,9 @@ async function handleParallelFetchDownload(url, filename, total, connections, ba
 
         await Promise.all(partPromises);
 
+        const itemSakwiseParalel = activeDownloads.get(downloadId);
+        if (!itemSakwiseParalel || itemSakwiseParalel.isPaused) return;
+
         browser.runtime.sendMessage({
             action: 'downloadProgress',
             id: downloadId,

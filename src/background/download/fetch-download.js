@@ -72,8 +72,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         let nextChunkIndex = isByteOffsetMode ? resumeOffset : Math.floor(resumeOffset / (1024 * 1024));
 
         if (isResuming) {
-            // Only resume after the contiguous prefix committed to IndexedDB.
-            const checkpoint = await getCommittedDownloadPrefix(downloadId,
+            const checkpoint = await golekWatesKesimpen(downloadId,
                 activeDownloads.get(downloadId)?.chunkIndexMode);
             resumeOffset = checkpoint.offset;
             isByteOffsetMode = checkpoint.mode === 'bytes';
@@ -204,6 +203,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
                 isManualResume: isManualResume,
                 isPaused: false,
                 chunkIndex: activeChunkIndex,
+                chunkIndexMode: activeByteOffsetMode ? 'bytes' : 'ordinal',
                 mediaType: providedMediaType || getMediaType(url, contentType)
             });
         }
@@ -254,11 +254,10 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
                 reader.cancel();
                 break;
             }
-            currentItem.loaded = loaded;
-
             currentBuffer.push(value);
             currentBufferSize += value.length;
             loaded += value.length;
+            currentItem.loaded = loaded;
 
             const now = Date.now();
             if (now - lastReportTime > 100) {
@@ -293,11 +292,14 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         }
 
 
-        if (total <= 0) total = loaded;
-        
         await flushBuffer();
 
         await Promise.all(writeQueue);
+
+        const itemSakwiseLoop = activeDownloads.get(downloadId);
+        if (!itemSakwiseLoop || itemSakwiseLoop.isPaused) return;
+
+        if (total <= 0) total = loaded;
 
 
         
