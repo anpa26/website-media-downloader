@@ -188,6 +188,7 @@ async function loadAboutPage() {
     if (data.authors.length > 1) {
       html += `
         <h2 style="font-size: 0.75rem; font-weight: 700; text-transform: none; letter-spacing: 0.02em; color: var(--on-surface-variant); margin: 12px 8px 0;">${browser.i18n.getMessage("legacyContributionsTitle") || "Legacy Contributions"}</h2>
+        <mdui-card variant="outlined" style="background: transparent; box-shadow: none; border: 1px solid rgb(var(--mdui-color-outline-variant)); border-radius: var(--app-border-radius); width: 100%; box-sizing: border-box; padding: 8px;">
         <mdui-list style="background: transparent;">
       `;
 
@@ -204,7 +205,7 @@ async function loadAboutPage() {
         `;
       });
 
-      html += `</mdui-list>`;
+      html += `</mdui-list></mdui-card>`;
     }
 
     html += `
