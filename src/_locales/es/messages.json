@@ -1675,6 +1675,9 @@
   "closePreview": {
     "message": "Cerrar vista previa"
   },
+  "closeButton": {
+    "message": "Cerrar"
+  },
   "downloadAssemblingParts": {
     "message": "Ensamblando $1 partes..."
   },

@@ -32,6 +32,11 @@
     box-sizing: border-box;
 }
 
+mdui-icon svg {
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
 html,
 body {
     width: 550px;

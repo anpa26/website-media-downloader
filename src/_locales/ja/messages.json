@@ -1658,6 +1658,9 @@
   "closePreview": {
     "message": "プレビューを閉じる"
   },
+  "closeButton": {
+    "message": "閉じる"
+  },
   "downloadAssemblingParts": {
     "message": "$1 個のパーツを組み立て中..."
   },

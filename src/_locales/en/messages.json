@@ -1663,6 +1663,9 @@
   "closePreview": {
     "message": "Close Preview"
   },
+  "closeButton": {
+    "message": "Close"
+  },
   "downloadAssemblingParts": {
     "message": "Assembling $1 parts..."
   },

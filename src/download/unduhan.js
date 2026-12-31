@@ -19,6 +19,82 @@
 
 const activeJobs = new Map();
 
+const DALAN_IKON = {
+    video: 'M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z',
+    audio: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
+    gambar: 'M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z',
+    subtitle: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-1 12H5V8h14v8zM7 10h2v2H7v-2zm4 0h6v2h-6v-2z',
+    arsip: 'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V7h2v2zm0-4H8V3h2v2zm4 12h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm0-4h-2V3h2v2z',
+    berkas: 'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
+    mripat: 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z',
+    unduh: 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
+    putar: 'M8 5v14l11-7z',
+    mandheg: 'M6 19h4V5H6v14zm8-14v14h4V5h-4z',
+    tutup: 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'
+};
+
+function svgIkon(dalan) {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${dalan}"/></svg>`;
+}
+
+function ikonTombol(dalan) {
+    return `<mdui-icon slot="icon">${svgIkon(dalan)}</mdui-icon>`;
+}
+
+function jenisTekoJeneng(jeneng, mime) {
+    const jinisMime = String(mime || '');
+    if (jinisMime.startsWith('video/')) return 'video';
+    if (jinisMime.startsWith('audio/')) return 'audio';
+    if (jinisMime.startsWith('image/')) return 'gambar';
+    const jenengCilik = String(jeneng || '').toLowerCase();
+    if (/\.(mp4|webm|mkv|mov|avi|flv|m4v)$/.test(jenengCilik)) return 'video';
+    if (/\.(mp3|wav|ogg|aac|flac|m4a|opus)$/.test(jenengCilik)) return 'audio';
+    if (/\.(jpg|jpeg|png|gif|webp|avif|bmp|svg)$/.test(jenengCilik)) return 'gambar';
+    if (/\.(srt|vtt|ass|ssa|sub|smi|lrc|sbv|ttml)$/.test(jenengCilik)) return 'subtitle';
+    if (/\.(zip|rar|7z|tar|gz)$/.test(jenengCilik)) return 'arsip';
+    return 'berkas';
+}
+
+function gawePratinjauVideo(urlObjek) {
+    const bungkus = document.createElement('div');
+    bungkus.className = 'pratinjau-bungkus';
+    const video = document.createElement('video');
+    video.src = urlObjek;
+    video.controls = true;
+    video.playsInline = true;
+    video.className = 'pratinjau-video';
+    const tombolPutar = document.createElement('button');
+    tombolPutar.type = 'button';
+    tombolPutar.className = 'pratinjau-putar';
+    tombolPutar.setAttribute('aria-label', browser.i18n.getMessage('previewMedia') || 'Preview');
+    tombolPutar.innerHTML = svgIkon(DALAN_IKON.putar);
+    const aturTombol = () => {
+        tombolPutar.style.display = video.paused || video.ended ? 'flex' : 'none';
+    };
+    tombolPutar.onclick = () => {
+        video.play().catch(() => {});
+    };
+    video.addEventListener('play', aturTombol);
+    video.addEventListener('pause', aturTombol);
+    video.addEventListener('ended', aturTombol);
+    bungkus.appendChild(video);
+    bungkus.appendChild(tombolPutar);
+    video.autoplay = true;
+    return bungkus;
+}
+
+function gawePratinjauAudio(urlObjek) {
+    const bungkus = document.createElement('div');
+    bungkus.className = 'pratinjau-audio-bungkus';
+    const audio = document.createElement('audio');
+    audio.src = urlObjek;
+    audio.controls = true;
+    audio.className = 'pratinjau-audio';
+    bungkus.appendChild(audio);
+    audio.autoplay = true;
+    return bungkus;
+}
+
 async function triggerDownload(id, url, filename) {
     const statusText = document.getElementById(`status-text-${id}`);
     const progressContainer = document.getElementById(`progress-container-${id}`);
@@ -126,37 +202,28 @@ async function triggerDownload(id, url, filename) {
                     const previewBtn = document.getElementById(`preview-${id}`);
                     const previewContainer = document.getElementById(`preview-container-${id}`);
 
-                    const isVideo = mimeType.startsWith("video/") || /\.(mp4|webm|ogg|mkv|mov|avi|flv)$/i.test(filename);
-                    const isAudio = mimeType.startsWith("audio/") || /\.(mp3|wav|ogg|aac|flac|m4a)$/i.test(filename);
+                    const jenis = jenisTekoJeneng(filename, mimeType);
+                    const isVideo = jenis === 'video';
+                    const isAudio = jenis === 'audio';
+                    const wadhahIkon = document.getElementById(`icon-${id}`);
+                    if (wadhahIkon) {
+                        wadhahIkon.innerHTML = `<mdui-icon>${svgIkon(DALAN_IKON[jenis])}</mdui-icon>`;
+                    }
 
                     if (previewBtn && previewContainer && (isVideo || isAudio)) {
                         previewBtn.style.display = "inline-block";
+                        const labelPratinjau = previewBtn.querySelector('span');
                         previewBtn.onclick = () => {
                             if (previewContainer.style.display === "none") {
                                 previewContainer.innerHTML = "";
-                                if (isVideo) {
-                                    const video = document.createElement("video");
-                                    video.src = objectUrl;
-                                    video.controls = true;
-                                    video.style.width = "100%";
-                                    video.style.maxHeight = "360px";
-                                    video.autoplay = true;
-                                    previewContainer.appendChild(video);
-                                } else if (isAudio) {
-                                    const audio = document.createElement("audio");
-                                    audio.src = objectUrl;
-                                    audio.controls = true;
-                                    audio.style.width = "100%";
-                                    audio.style.padding = "10px";
-                                    audio.autoplay = true;
-                                    previewContainer.appendChild(audio);
-                                }
+                                previewContainer.classList.toggle('pratinjau-audio-wadhah', isAudio);
+                                previewContainer.appendChild(isVideo ? gawePratinjauVideo(objectUrl) : gawePratinjauAudio(objectUrl));
                                 previewContainer.style.display = "block";
-                                previewBtn.textContent = browser.i18n.getMessage("closePreview") || "Close Preview";
+                                if (labelPratinjau) labelPratinjau.textContent = browser.i18n.getMessage("closePreview") || "Close Preview";
                             } else {
                                 previewContainer.innerHTML = "";
                                 previewContainer.style.display = "none";
-                                previewBtn.textContent = browser.i18n.getMessage("previewMedia") || "Preview";
+                                if (labelPratinjau) labelPratinjau.textContent = browser.i18n.getMessage("previewMedia") || "Preview";
                             }
                         };
                     }
@@ -220,10 +287,8 @@ async function addNewDownload(id, url, filename) {
       <div class="card-content">
         <div class="card-header" style="align-items: center;">
           <mdui-checkbox class="card-select-checkbox" data-id="${id}" style="margin-right: -4px;"></mdui-checkbox>
-          <div class="icon-wrapper">
-            <mdui-icon>
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-            </mdui-icon>
+          <div class="icon-wrapper" id="icon-${id}">
+            <mdui-icon>${svgIkon(DALAN_IKON[jenisTekoJeneng(filename)])}</mdui-icon>
           </div>
           <div class="info-wrapper">
             <h4 class="file-name">${escapeHtmlDownload(filename || browser.i18n.getMessage("defaultMediaName"))}</h4>
@@ -233,15 +298,15 @@ async function addNewDownload(id, url, filename) {
         <div class="progress-bar-wrapper">
           <mdui-linear-progress id="progress-${id}" value="0" style="display: none;"></mdui-linear-progress>
         </div>
-        <div id="preview-container-${id}" style="display: none; margin-top: 10px; width: 100%; border-radius: 8px; overflow: hidden; background: #000; line-height: 0;"></div>
+        <div id="preview-container-${id}" class="preview-container" style="display: none;"></div>
         <div class="button-group">
-          <mdui-button id="preview-${id}" variant="tonal" style="display: none; color: rgb(var(--mdui-color-primary));">${browser.i18n.getMessage("previewMedia") || "Preview"}</mdui-button>
+          <mdui-button id="preview-${id}" variant="tonal" style="display: none; color: rgb(var(--mdui-color-primary));">${ikonTombol(DALAN_IKON.mripat)}<span>${browser.i18n.getMessage("previewMedia") || "Preview"}</span></mdui-button>
           <div style="flex-grow: 1;"></div>
-          <mdui-button id="save-${id}" variant="filled" style="display: none;">${browser.i18n.getMessage("saveFileLabel") || "Save"}</mdui-button>
-          <mdui-button id="pause-${id}" variant="tonal" style="display: none;">${browser.i18n.getMessage("pauseButton") || "Pause"}</mdui-button>
-          <mdui-button id="resume-${id}" variant="filled" style="display: none;">${browser.i18n.getMessage("resumeButton") || "Resume"}</mdui-button>
-          <mdui-button id="cancel-${id}" variant="outlined" style="display: none;">${browser.i18n.getMessage("cancelButton") || "Cancel"}</mdui-button>
-          <mdui-button id="close-${id}" variant="text">${browser.i18n.getMessage("closePreview") || "Close"}</mdui-button>
+          <mdui-button id="save-${id}" variant="filled" style="display: none;">${ikonTombol(DALAN_IKON.unduh)}<span>${browser.i18n.getMessage("saveFileLabel") || "Save"}</span></mdui-button>
+          <mdui-button id="pause-${id}" variant="tonal" style="display: none;">${ikonTombol(DALAN_IKON.mandheg)}<span>${browser.i18n.getMessage("pauseButton") || "Pause"}</span></mdui-button>
+          <mdui-button id="resume-${id}" variant="filled" style="display: none;">${ikonTombol(DALAN_IKON.putar)}<span>${browser.i18n.getMessage("resumeButton") || "Resume"}</span></mdui-button>
+          <mdui-button id="cancel-${id}" variant="outlined" style="display: none;">${ikonTombol(DALAN_IKON.tutup)}<span>${browser.i18n.getMessage("cancelButton") || "Cancel"}</span></mdui-button>
+          <mdui-button id="close-${id}" variant="text">${ikonTombol(DALAN_IKON.tutup)}<span>${browser.i18n.getMessage("closeButton") || "Close"}</span></mdui-button>
         </div>
       </div>
     `;

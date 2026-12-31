@@ -1658,6 +1658,9 @@
   "closePreview": {
     "message": "미리보기 닫기"
   },
+  "closeButton": {
+    "message": "닫기"
+  },
   "downloadAssemblingParts": {
     "message": "$1개 부품 조립 중..."
   },

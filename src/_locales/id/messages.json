@@ -1630,6 +1630,9 @@
   "closePreview": {
     "message": "Tutup Pratinjau"
   },
+  "closeButton": {
+    "message": "Tutup"
+  },
   "downloadAssemblingParts": {
     "message": "Menggabungkan $1 bagian..."
   },
