@@ -1,93 +1,143 @@
 {
   "require_uninstall": false,
   "en": {
-    "headline": "What's New (v2.6.4)",
+    "headline": "What's New (v2.6.6)",
     "changes": [
-      "Added support for YouTube Shorts and Live.",
-      "Removed cloud upload to Google Drive and Dropbox.",
-      "Audio extraction and DASH stream downloads are more reliable now.",
-      "Fixed long notifications turning into an oval, and cleaned up unused code."
+      "Add real-time media detection so YouTube videos and Shorts, dynamically loaded media and content that appears after page changes are found sooner without reloading the page.",
+      "Fix Speed Boost and resumed downloads so parallel downloading works again for large files and paused downloads resume from the correct point without corrupting the file.",
+      "Fix the download manager on mobile so it opens more reliably, saved items clear correctly and icons and previews display properly in Chromium browsers.",
+      "Fix Settings options including the default layout, custom UI scale, stream quality choices, MIME detection, download link detection and notification options so they behave as expected.",
+      "Improve subtitle conversion and offline DASH packages so subtitles convert correctly to every supported format and offline packages reference their included files without depending on the original server.",
+      "Fix Cancel All, failed stream parts and duplicate filenames so active downloads stop properly, failed parts stop quickly with a clear error and files with the same name are saved with unique names instead of overwriting each other.",
+      "Fix Redirect Guard, remove on tab close and skipped HTTP error handling so these protections and cleanup options work more reliably.",
+      "Improve stacked media notifications and History search so notifications stack neatly above each other and the History search bar stays visible while you scroll through older downloads.",
+      "Simplify the About page with a clear outline card for the legacy contributor and remove the GitHub Repository and Rate on Add-ons links."
     ]
   },
   "id": {
-    "headline": "Yang Baru (v2.6.4)",
+    "headline": "Yang Baru (v2.6.6)",
     "changes": [
-      "Menambah dukungan YouTube Shorts dan Live.",
-      "Menghapus unggahan cloud ke Google Drive dan Dropbox.",
-      "Ekstraksi audio dan unduhan stream DASH sekarang lebih andal.",
-      "Memperbaiki notifikasi panjang yang berubah jadi oval, dan membersihkan kode yang tidak terpakai."
+      "Tambahkan deteksi media real time agar video dan Shorts YouTube, media yang dimuat dinamis dan konten yang muncul setelah halaman berubah ditemukan lebih cepat tanpa memuat ulang halaman.",
+      "Perbaiki Speed Boost dan unduhan lanjutan agar unduhan paralel untuk file besar berfungsi lagi dan unduhan yang dijeda dilanjutkan dari titik yang benar tanpa merusak file.",
+      "Perbaiki pengelola unduhan di ponsel agar terbuka lebih andal, item yang sudah tersimpan terhapus dengan benar dan ikon serta pratinjau tampil semestinya di browser Chromium.",
+      "Perbaiki opsi Pengaturan termasuk tata letak bawaan, skala UI kustom, pilihan kualitas stream, deteksi MIME, deteksi tautan unduhan dan opsi notifikasi agar berperilaku semestinya.",
+      "Tingkatkan konversi subtitle dan paket DASH offline agar subtitle terkonversi dengan benar ke semua format yang didukung dan paket offline merujuk file di dalamnya tanpa bergantung pada server asal.",
+      "Perbaiki Batalkan Semua, bagian stream yang gagal dan nama file yang sama agar unduhan aktif berhenti semestinya, bagian yang gagal berhenti cepat dengan pesan kesalahan yang jelas dan file dengan nama sama disimpan dengan nama unik, bukan saling menimpa.",
+      "Perbaiki Redirect Guard, hapus saat tab ditutup dan penanganan kesalahan HTTP yang dilewati agar perlindungan dan opsi pembersihan ini bekerja lebih andal.",
+      "Tingkatkan notifikasi media bertumpuk dan pencarian Riwayat agar notifikasi bertumpuk rapi di atas satu sama lain dan bilah pencarian Riwayat tetap terlihat saat Anda menggulir unduhan lama.",
+      "Sederhanakan halaman Tentang dengan kartu outline yang jelas untuk kontributor lama dan hapus tautan GitHub Repository serta Rate on Add-ons."
     ]
   },
   "de": {
-    "headline": "Was gibt's Neues (v2.6.4)",
+    "headline": "Was gibt's Neues (v2.6.6)",
     "changes": [
-      "Unterstützung für YouTube Shorts und Live hinzugefügt.",
-      "Cloud-Upload zu Google Drive und Dropbox entfernt.",
-      "Audioextraktion und DASH-Stream-Downloads sind jetzt zuverlässiger.",
-      "Lange Benachrichtigungen werden nicht mehr oval, und ungenutzter Code wurde entfernt."
+      "Füge Echtzeit-Medienerkennung hinzu, damit YouTube-Videos und Shorts, dynamisch geladene Medien und Inhalte nach Seitenwechseln schneller gefunden werden, ohne die Seite neu zu laden.",
+      "Behebe Speed Boost und fortgesetzte Downloads, damit parallele Downloads für große Dateien wieder funktionieren und pausierte Downloads an der richtigen Stelle fortgesetzt werden, ohne die Datei zu beschädigen.",
+      "Behebe den Download-Manager auf Mobilgeräten, damit er sich zuverlässiger öffnet, gespeicherte Einträge korrekt entfernt werden und Symbole sowie Vorschauen in Chromium-Browsern richtig angezeigt werden.",
+      "Behebe Einstellungsoptionen wie das Standardlayout, die benutzerdefinierte UI-Skalierung, die Stream-Qualität, die MIME-Erkennung, die Erkennung von Download-Links und die Benachrichtigungsoptionen, damit sie sich wie erwartet verhalten.",
+      "Verbessere die Untertitelumwandlung und Offline-DASH-Pakete, damit Untertitel korrekt in jedes unterstützte Format umgewandelt werden und Offline-Pakete korrekt auf ihre enthaltenen Dateien verweisen, ohne vom ursprünglichen Server abzuhängen.",
+      "Behebe Alle abbrechen, fehlgeschlagene Stream-Teile und doppelte Dateinamen, damit aktive Downloads richtig stoppen, fehlgeschlagene Teile schnell mit einer klaren Fehlermeldung stoppen und Dateien mit gleichem Namen mit eindeutigen Namen gespeichert werden, statt sich gegenseitig zu überschreiben.",
+      "Behebe Redirect Guard, das Entfernen beim Schließen des Tabs und den Umgang mit übersprungenen HTTP-Fehlern, damit diese Schutz- und Aufräumoptionen zuverlässiger funktionieren.",
+      "Verbessere gestapelte Medienbenachrichtigungen und die Verlaufssuche, damit sich Benachrichtigungen ordentlich übereinander stapeln und die Suchleiste im Verlauf sichtbar bleibt, während Sie durch ältere Downloads scrollen.",
+      "Vereinfache die Info-Seite mit einer klaren Umrisskarte für den früheren Mitwirkenden und entferne die Links GitHub Repository und Rate on Add-ons."
     ]
   },
   "fr": {
-    "headline": "Nouveautés (v2.6.4)",
+    "headline": "Nouveautés (v2.6.6)",
     "changes": [
-      "Ajout de la prise en charge de YouTube Shorts et Live.",
-      "Suppression de l'envoi vers Google Drive et Dropbox.",
-      "L'extraction audio et les téléchargements de flux DASH sont maintenant plus fiables.",
-      "Les longues notifications ne deviennent plus ovales, et le code inutilisé a été nettoyé."
+      "Ajouter la détection des médias en temps réel pour trouver plus vite les vidéos et Shorts YouTube, les médias chargés dynamiquement et le contenu qui apparaît après un changement de page, sans recharger la page.",
+      "Corriger Speed Boost et les téléchargements repris pour que le téléchargement parallèle des gros fichiers fonctionne à nouveau et que les téléchargements en pause reprennent au bon endroit sans corrompre le fichier.",
+      "Corriger le gestionnaire de téléchargements sur mobile pour qu'il s'ouvre de façon plus fiable, que les éléments enregistrés disparaissent correctement et que les icônes et aperçus s'affichent bien dans les navigateurs Chromium.",
+      "Corriger les options des Paramètres, dont la disposition par défaut, l'échelle d'interface personnalisée, les choix de qualité de flux, la détection MIME, la détection des liens de téléchargement et les options de notification, pour qu'elles se comportent comme prévu.",
+      "Améliorer la conversion des sous-titres et les paquets DASH hors ligne pour que les sous-titres se convertissent correctement vers chaque format pris en charge et que les paquets hors ligne référencent correctement leurs fichiers inclus sans dépendre du serveur d'origine.",
+      "Corriger Tout annuler, les parties de flux en échec et les noms de fichiers en double pour que les téléchargements actifs s'arrêtent correctement, que les parties en échec s'arrêtent vite avec une erreur claire et que les fichiers portant le même nom soient enregistrés avec des noms uniques au lieu de s'écraser.",
+      "Corriger Redirect Guard, la suppression à la fermeture de l'onglet et la gestion des erreurs HTTP ignorées pour que ces protections et options de nettoyage fonctionnent de façon plus fiable.",
+      "Améliorer les notifications de médias empilées et la recherche dans l'Historique pour que les notifications s'empilent proprement les unes au-dessus des autres et que la barre de recherche reste visible pendant le défilement des anciens téléchargements.",
+      "Simplifier la page À propos avec une carte au contour bien visible pour l'ancien contributeur et retirer les liens GitHub Repository et Rate on Add-ons."
     ]
   },
   "ja": {
-    "headline": "新機能 (v2.6.4)",
+    "headline": "新機能 (v2.6.6)",
     "changes": [
-      "YouTube Shorts と Live に対応しました。",
-      "Google Drive と Dropbox へのクラウドアップロードを削除しました。",
-      "音声抽出と DASH ストリームのダウンロードがより安定しました。",
-      "長い通知が楕円形になる問題を修正し、不要なコードを整理しました。"
+      "YouTube の動画と Shorts、動的に読み込まれるメディア、ページ変更後に表示されるコンテンツをページの再読み込みなしで早く見つけられるよう、リアルタイムのメディア検出を追加しました。",
+      "大きなファイル向けの並列ダウンロードが再び動作し、一時停止したダウンロードがファイルを壊さず正しい位置から再開されるよう、Speed Boost と再開ダウンロードを修正しました。",
+      "より確実に開き、保存済み項目が正しく消え、Chromium ブラウザでアイコンとプレビューが正しく表示されるよう、モバイルのダウンロードマネージャーを修正しました。",
+      "既定のレイアウト、カスタム UI スケール、ストリーム画質の選択、MIME 検出、ダウンロードリンク検出、通知オプションが期待どおりに動作するよう、設定オプションを修正しました。",
+      "字幕が対応するすべての形式へ正しく変換され、オフライン DASH パッケージが元のサーバーに依存せず同梱ファイルを正しく参照するよう、字幕変換とオフライン DASH パッケージを改善しました。",
+      "進行中のダウンロードが正しく止まり、失敗したストリーム部分が分かりやすいエラーですぐ止まり、同名ファイルが上書きされず一意の名前で保存されるよう、すべてキャンセル、失敗したストリーム部分、同名ファイルを修正しました。",
+      "これらの保護とクリーンアップのオプションがより確実に動作するよう、Redirect Guard、タブを閉じたときの削除、スキップした HTTP エラーの処理を修正しました。",
+      "通知がきれいに縦に積み重なり、古いダウンロードをスクロールしている間も履歴の検索バーが表示されたままになるよう、積み重なるメディア通知と履歴検索を改善しました。",
+      "旧貢献者に分かりやすいアウトラインカードを付け、GitHub Repository と Rate on Add-ons のリンクを削除して、About ページをシンプルにしました。"
     ]
   },
   "ko": {
-    "headline": "새로운 기능 (v2.6.4)",
+    "headline": "새로운 기능 (v2.6.6)",
     "changes": [
-      "YouTube Shorts와 Live를 지원합니다.",
-      "Google Drive와 Dropbox 클라우드 업로드를 제거했습니다.",
-      "오디오 추출과 DASH 스트림 다운로드가 더 안정적이 되었습니다.",
-      "긴 알림이 타원형으로 변하던 문제를 수정하고 사용하지 않는 코드를 정리했습니다."
+      "YouTube 동영상과 Shorts, 동적으로 불러오는 미디어, 페이지가 바뀐 뒤 나타나는 콘텐츠를 새로고침 없이 더 빨리 찾을 수 있도록 실시간 미디어 감지를 추가했습니다.",
+      "큰 파일을 위한 병렬 다운로드가 다시 작동하고 일시 중지한 다운로드가 파일을 손상시키지 않고 올바른 지점에서 이어지도록 Speed Boost와 이어받기 다운로드를 수정했습니다.",
+      "더 안정적으로 열리고 저장된 항목이 올바르게 사라지며 Chromium 브라우저에서 아이콘과 미리보기가 제대로 표시되도록 모바일 다운로드 관리자를 수정했습니다.",
+      "기본 레이아웃, 사용자 지정 UI 배율, 스트림 품질 선택, MIME 감지, 다운로드 링크 감지, 알림 옵션이 예상대로 동작하도록 설정 옵션을 수정했습니다.",
+      "자막이 지원되는 모든 형식으로 올바르게 변환되고 오프라인 DASH 패키지가 원래 서버에 의존하지 않고 포함된 파일을 올바르게 참조하도록 자막 변환과 오프라인 DASH 패키지를 개선했습니다.",
+      "진행 중인 다운로드가 제대로 중지되고 실패한 스트림 부분이 명확한 오류와 함께 빠르게 멈추며 이름이 같은 파일이 서로 덮어쓰지 않고 고유한 이름으로 저장되도록 모두 취소, 실패한 스트림 부분, 중복 파일 이름을 수정했습니다.",
+      "이러한 보호와 정리 옵션이 더 안정적으로 작동하도록 Redirect Guard, 탭을 닫을 때 제거, 건너뛴 HTTP 오류 처리를 수정했습니다.",
+      "알림이 서로 위에 깔끔하게 쌓이고 오래된 다운로드를 스크롤하는 동안에도 기록 검색창이 계속 보이도록 쌓이는 미디어 알림과 기록 검색을 개선했습니다.",
+      "이전 기여자에게 명확한 외곽선 카드를 제공하고 GitHub Repository와 Rate on Add-ons 링크를 제거해 정보 페이지를 간소화했습니다."
     ]
   },
   "pt": {
-    "headline": "Novidades (v2.6.4)",
+    "headline": "Novidades (v2.6.6)",
     "changes": [
-      "Adicionado suporte para YouTube Shorts e Live.",
-      "Removido o envio para a nuvem do Google Drive e Dropbox.",
-      "A extração de áudio e os downloads de stream DASH estão mais confiáveis agora.",
-      "Corrigidas as notificações longas que viravam um oval e limpo o código não usado."
+      "Adicionar detecção de mídia em tempo real para encontrar mais rápido vídeos e Shorts do YouTube, mídia carregada dinamicamente e conteúdo que aparece após mudanças de página, sem recarregar a página.",
+      "Corrigir o Speed Boost e os downloads retomados para que o download paralelo de arquivos grandes volte a funcionar e downloads pausados continuem do ponto certo sem corromper o arquivo.",
+      "Corrigir o gerenciador de downloads no celular para que ele abra com mais confiabilidade, itens salvos somem corretamente e ícones e pré-visualizações apareçam direito em navegadores Chromium.",
+      "Corrigir opções das Configurações, incluindo o layout padrão, a escala de interface personalizada, as escolhas de qualidade de stream, a detecção MIME, a detecção de links de download e as opções de notificação, para que se comportem como esperado.",
+      "Melhorar a conversão de legendas e os pacotes DASH offline para que as legendas convertam corretamente para todos os formatos suportados e os pacotes offline referenciem seus arquivos incluídos sem depender do servidor original.",
+      "Corrigir Cancelar tudo, partes de stream com falha e nomes de arquivo duplicados para que downloads ativos parem corretamente, partes com falha parem rápido com um erro claro e arquivos com o mesmo nome sejam salvos com nomes únicos em vez de se sobrescreverem.",
+      "Corrigir o Redirect Guard, remover ao fechar a aba e o tratamento de erros HTTP ignorados para que essas proteções e opções de limpeza funcionem com mais confiabilidade.",
+      "Melhorar as notificações de mídia empilhadas e a busca do Histórico para que as notificações se empilhem de forma organizada umas sobre as outras e a barra de busca continue visível enquanto você rola downloads antigos.",
+      "Simplificar a página Sobre com um cartão de contorno claro para o contribuidor antigo e remover os links GitHub Repository e Rate on Add-ons."
     ]
   },
   "ru": {
-    "headline": "Что нового (v2.6.4)",
+    "headline": "Что нового (v2.6.6)",
     "changes": [
-      "Добавлена поддержка YouTube Shorts и Live.",
-      "Удалена загрузка в облако Google Drive и Dropbox.",
-      "Извлечение аудио и загрузка DASH-потоков стали надёжнее.",
-      "Исправлены длинные уведомления, превращавшиеся в овал, и удалён неиспользуемый код."
+      "Добавьте обнаружение медиа в реальном времени, чтобы видео и Shorts на YouTube, динамически загружаемые медиа и содержимое после смены страницы находились быстрее без перезагрузки страницы.",
+      "Исправьте Speed Boost и продолженные загрузки, чтобы параллельная загрузка для больших файлов снова работала, а загрузки на паузе продолжались с правильного места и не повреждали файл.",
+      "Исправьте менеджер загрузок на мобильных устройствах, чтобы он надёжнее открывался, сохранённые элементы корректно исчезали, а значки и предпросмотры правильно отображались в браузерах Chromium.",
+      "Исправьте параметры в Настройках, включая макет по умолчанию, пользовательский масштаб интерфейса, выбор качества потока, обнаружение MIME, обнаружение ссылок на загрузку и параметры уведомлений, чтобы они работали как ожидается.",
+      "Улучшите преобразование субтитров и офлайн-пакеты DASH, чтобы субтитры корректно преобразовывались во все поддерживаемые форматы, а офлайн-пакеты правильно ссылались на включённые файлы и не зависели от исходного сервера.",
+      "Исправьте Отменить всё, неудачные части потока и повторяющиеся имена файлов, чтобы активные загрузки останавливались правильно, неудачные части быстро останавливались с понятной ошибкой, а файлы с одинаковым именем сохранялись с уникальными именами вместо перезаписи друг друга.",
+      "Исправьте Redirect Guard, удаление при закрытии вкладки и обработку пропущенных ошибок HTTP, чтобы эти средства защиты и параметры очистки работали надёжнее.",
+      "Улучшите складывающиеся уведомления о медиа и поиск в Истории, чтобы уведомления аккуратно складывались друг над другом, а строка поиска оставалась видимой, пока вы прокручиваете старые загрузки.",
+      "Упростите страницу О программе с понятной карточкой с контуром для прежнего участника и удалите ссылки GitHub Repository и Rate on Add-ons."
     ]
   },
   "ar": {
-    "headline": "ما الجديد (v2.6.4)",
+    "headline": "ما الجديد (v2.6.6)",
     "changes": [
-      "تمت إضافة دعم YouTube Shorts و Live.",
-      "تمت إزالة الرفع إلى Google Drive و Dropbox.",
-      "أصبح استخراج الصوت وتنزيل بث DASH أكثر موثوقية الآن.",
-      "تم إصلاح الإشعارات الطويلة التي كانت تتحول إلى شكل بيضاوي، وتنظيف الكود غير المستخدم."
+      "أضف اكتشاف الوسائط في الوقت الفعلي للعثور بسرعة أكبر على فيديوهات YouTube وShorts والوسائط التي تُحمّل ديناميكيًا والمحتوى الذي يظهر بعد تغيير الصفحة، دون إعادة تحميل الصفحة.",
+      "أصلح Speed Boost والتنزيلات المستأنفة ليعمل التنزيل المتوازي للملفات الكبيرة من جديد وتستأنف التنزيلات المتوقفة مؤقتًا من النقطة الصحيحة دون إتلاف الملف.",
+      "أصلح مدير التنزيلات على الهاتف ليفتح بموثوقية أكبر وتختفي العناصر المحفوظة بشكل صحيح وتظهر الأيقونات والمعاينات كما يجب في متصفحات Chromium.",
+      "أصلح خيارات الإعدادات، بما فيها التخطيط الافتراضي وحجم واجهة المستخدم المخصص وخيارات جودة البث واكتشاف MIME واكتشاف روابط التنزيل وخيارات الإشعارات، لتعمل كما هو متوقع.",
+      "حسّن تحويل الترجمات وحزم DASH دون اتصال لتُحوّل الترجمات بشكل صحيح إلى كل الصيغ المدعومة وتشير الحزم دون اتصال إلى ملفاتها المضمّنة بشكل صحيح دون الاعتماد على الخادم الأصلي.",
+      "أصلح إلغاء الكل وأجزاء البث الفاشلة وأسماء الملفات المكررة لتتوقف التنزيلات النشطة كما يجب وتتوقف الأجزاء الفاشلة بسرعة مع خطأ واضح، وتُحفظ الملفات ذات الاسم نفسه بأسماء فريدة بدل الكتابة فوق بعضها.",
+      "أصلح Redirect Guard والإزالة عند إغلاق علامة التبويب ومعالجة أخطاء HTTP المتخطاة لتعمل وسائل الحماية وخيارات التنظيف هذه بموثوقية أكبر.",
+      "حسّن تكديس إشعارات الوسائط وبحث السجل لتتكدس الإشعارات بشكل مرتب فوق بعضها ويبقى شريط بحث السجل ظاهرًا أثناء التمرير عبر التنزيلات القديمة.",
+      "بسّط صفحة حول ببطاقة ذات إطار واضح للمساهم السابق وأزل رابطي GitHub Repository وRate on Add-ons."
     ]
   },
   "es": {
-    "headline": "Novedades (v2.6.4)",
+    "headline": "Novedades (v2.6.6)",
     "changes": [
-      "Se añadió compatibilidad con YouTube Shorts y Live.",
-      "Se eliminó la subida a la nube de Google Drive y Dropbox.",
-      "La extracción de audio y las descargas de transmisiones DASH ahora son más fiables.",
-      "Se corrigieron las notificaciones largas que se volvían ovaladas y se limpió el código sin uso."
+      "Añadir detección de medios en tiempo real para encontrar antes los videos y Shorts de YouTube, los medios cargados dinámicamente y el contenido que aparece tras cambiar de página, sin recargar la página.",
+      "Corregir Speed Boost y las descargas reanudadas para que la descarga paralela de archivos grandes vuelva a funcionar y las descargas pausadas continúen desde el punto correcto sin dañar el archivo.",
+      "Corregir el gestor de descargas en el móvil para que se abra con más fiabilidad, los elementos guardados desaparezcan correctamente y los iconos y vistas previas se muestren bien en navegadores Chromium.",
+      "Corregir las opciones de Ajustes, incluidos el diseño predeterminado, la escala de interfaz personalizada, las opciones de calidad de transmisión, la detección MIME, la detección de enlaces de descarga y las opciones de notificación, para que se comporten como se espera.",
+      "Mejorar la conversión de subtítulos y los paquetes DASH sin conexión para que los subtítulos se conviertan correctamente a todos los formatos compatibles y los paquetes sin conexión hagan referencia correctamente a sus archivos incluidos sin depender del servidor original.",
+      "Corregir Cancelar todo, las partes de transmisión con error y los nombres de archivo duplicados para que las descargas activas se detengan correctamente, las partes con error se detengan rápido con un error claro y los archivos con el mismo nombre se guarden con nombres únicos en lugar de sobrescribirse.",
+      "Corregir Redirect Guard, eliminar al cerrar la pestaña y el tratamiento de errores HTTP omitidos para que estas protecciones y opciones de limpieza funcionen con más fiabilidad.",
+      "Mejorar las notificaciones de medios apiladas y la búsqueda del Historial para que las notificaciones se apilen ordenadamente unas sobre otras y la barra de búsqueda siga visible mientras te desplazas por descargas antiguas.",
+      "Simplificar la página Acerca de con una tarjeta de contorno claro para el colaborador anterior y eliminar los enlaces GitHub Repository y Rate on Add-ons."
     ]
   }
 }
