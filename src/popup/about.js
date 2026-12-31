@@ -217,8 +217,6 @@ async function loadAboutPage() {
     const linkTranslationMap = {
       "Official Website": "officialWebsite",
       "Star on GitHub": "starOnGithub",
-      "Rate on Add-ons": "rateOnAddons",
-      "GitHub Repository": "githubRepositoryLabel",
       "Report Issue": "reportIssue"
     };
 

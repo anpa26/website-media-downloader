@@ -1187,10 +1187,6 @@
     "message": "Dar estrella en GitHub",
     "description": "Label for external link or section title."
   },
-  "rateOnAddons": {
-    "message": "Calificar en Add-ons",
-    "description": "Label for external link or section title."
-  },
   "releasedUnderLicense": {
     "message": "Publicado bajo la licencia $LICENSE$",
     "description": "About page footer/error message.",

@@ -1170,10 +1170,6 @@
     "message": "GitHubでスターを付ける",
     "description": "Label for external link or section title."
   },
-  "rateOnAddons": {
-    "message": "アドオンを評価する",
-    "description": "Label for external link or section title."
-  },
   "releasedUnderLicense": {
     "message": "$LICENSE$ ライセンスの下でリリースされました",
     "description": "About page footer/error message.",

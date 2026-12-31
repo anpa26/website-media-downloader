@@ -1142,10 +1142,6 @@
     "message": "Beri Bintang di GitHub",
     "description": "Label for external link or section title."
   },
-  "rateOnAddons": {
-    "message": "Nilai di Add-ons",
-    "description": "Label for external link or section title."
-  },
   "releasedUnderLicense": {
     "message": "Dirilis di bawah Lisensi $LICENSE$",
     "description": "About page footer/error message.",

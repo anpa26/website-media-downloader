@@ -1170,10 +1170,6 @@
     "message": "Поставить звезду на GitHub",
     "description": "Label for external link or section title."
   },
-  "rateOnAddons": {
-    "message": "Оценить расширение",
-    "description": "Label for external link or section title."
-  },
   "releasedUnderLicense": {
     "message": "Выпущено под лицензией $LICENSE$",
     "description": "About page footer/error message.",
