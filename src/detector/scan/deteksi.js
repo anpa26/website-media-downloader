@@ -26,6 +26,7 @@
         reportedUrls.clear();
         detectedImageDimensions.clear();
         detectedImageSizes.clear();
+        if (typeof window.mdu_scan === 'function') window.mdu_scan();
     }
     ['pushState', 'replaceState'].forEach((method) => {
         const asli = history[method].bind(history);

@@ -40,7 +40,7 @@
             await processElement(node, result, detectDownloads, extraExts);
             try {
                 const isOpt = result && (result['optimize-low-end'] === '1' || result['optimize-low-end'] === true);
-                const selector = isOpt ? 'img, video, audio, source, track, a, iframe, object, embed, [data-src], [data-url], [data-href], [data-original], [style*="background"]' : '*';
+                const selector = (isOpt || !maximalDocumentScanEnabled(result)) ? 'img, video, audio, source, track, a, iframe, object, embed, [data-src], [data-url], [data-href], [data-original], [style*="background"]' : '*';
                 const elements = node.querySelectorAll(selector);
                 for (const el of elements) {
                     if (!contentDetectionEnabled() || !documentScanEnabled()) break;
@@ -64,7 +64,7 @@
 
         if (detected.size > initialSize || initialSize === 0) {
             if (reportTimeout) clearTimeout(reportTimeout);
-            reportTimeout = setTimeout(report, 500);
+            reportTimeout = setTimeout(report, 200);
         }
     }
 
@@ -74,12 +74,19 @@
         scanTimeout = setTimeout(processPendingNodes, 100);
     }
 
+    const pamilihMediaEntheng = 'img, video, audio, source, track, a, iframe, object, embed, [data-src], [data-url], [data-href], [data-original]';
     const observer = new MutationObserver((mutations) => {
-        if (!contentDetectionEnabled() || !maximalDocumentScanEnabled()) return;
+        if (!contentDetectionEnabled() || !documentScanEnabled()) return;
+        const maximal = maximalDocumentScanEnabled();
         const addedElements = [];
         for (const mutation of mutations) {
+            if (mutation.type === 'attributes') {
+                addedElements.push(mutation.target);
+                continue;
+            }
             for (const node of mutation.addedNodes) {
-                if (node.nodeType === Node.ELEMENT_NODE) {
+                if (node.nodeType !== Node.ELEMENT_NODE) continue;
+                if (maximal || node.matches?.(pamilihMediaEntheng) || node.querySelector?.(pamilihMediaEntheng)) {
                     addedElements.push(node);
                 }
             }
@@ -97,12 +104,13 @@
         const isOpt = cachedContentSettings['optimize-low-end'] === '1' || cachedContentSettings['optimize-low-end'] === true;
         isGlobalOpt = isOpt;
         window.postMessage({ type: 'MDU_UPDATE_SETTINGS', optimizeLowEnd: isOpt, detectionEnabled: enabled, documentScanEnabled: scanEnabled, documentScanMaximal: maximalScan }, '*');
-        if ((!enabled || !maximalScan || isOpt) && isObserving) {
+        const kuduNgamati = enabled && scanEnabled && !!document.body && (maximalScan ? !isOpt : true);
+        if (!kuduNgamati && isObserving) {
             observer.disconnect();
             isObserving = false;
             pendingNodesToScan.clear();
-        } else if (enabled && maximalScan && !isOpt && !isObserving && document.body) {
-            observer.observe(document.body, { childList: true, subtree: true });
+        } else if (kuduNgamati && !isObserving) {
+            observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'data-src', 'data-original'] });
             isObserving = true;
         }
     }

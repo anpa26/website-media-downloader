@@ -91,9 +91,24 @@ if (typeof YoutubeMultiTrack === 'undefined' && typeof importScripts !== 'undefi
 }
 
 let youtubeExtractor = null;
+const simpenanExtractYoutube = new Map();
+const extractYoutubeMlaku = new Map();
 function getYoutubeExtractor() {
     if (!youtubeExtractor && typeof YoutubeMultiTrack !== 'undefined') {
         youtubeExtractor = new YoutubeMultiTrack({ useCookies: true });
+        const extractAsli = youtubeExtractor.extractAllStreams.bind(youtubeExtractor);
+        youtubeExtractor.extractAllStreams = (videoId) => {
+            const kesimpen = simpenanExtractYoutube.get(videoId);
+            if (kesimpen && Date.now() - kesimpen.wektu < 300000) return Promise.resolve(kesimpen.data);
+            if (extractYoutubeMlaku.has(videoId)) return extractYoutubeMlaku.get(videoId);
+            const janji = extractAsli(videoId).then((data) => {
+                simpenanExtractYoutube.set(videoId, { wektu: Date.now(), data });
+                if (simpenanExtractYoutube.size > 20) simpenanExtractYoutube.delete(simpenanExtractYoutube.keys().next().value);
+                return data;
+            }).finally(() => extractYoutubeMlaku.delete(videoId));
+            extractYoutubeMlaku.set(videoId, janji);
+            return janji;
+        };
     }
     return youtubeExtractor;
 }

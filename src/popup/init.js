@@ -334,12 +334,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   let sessionChangeReloadTimer = null;
   function jadwalRefreshListMedia() {
     clearTimeout(sessionChangeReloadTimer);
-    sessionChangeReloadTimer = setTimeout(() => { loadMediaList().catch(() => {}); }, 600);
+    sessionChangeReloadTimer = setTimeout(() => { loadMediaList().catch(() => {}); }, 200);
   }
   let refreshSelektifTimer = null;
   function jadwalRefreshSelektif() {
     clearTimeout(refreshSelektifTimer);
-    refreshSelektifTimer = setTimeout(() => { refreshListMediaSelektif().catch(() => {}); }, 600);
+    refreshSelektifTimer = setTimeout(() => { refreshListMediaSelektif().catch(() => {}); }, 200);
   }
   if (browser.tabs?.onActivated) {
     browser.tabs.onActivated.addListener(() => {

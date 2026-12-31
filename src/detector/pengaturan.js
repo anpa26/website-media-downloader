@@ -89,7 +89,7 @@
                             detected.add(absolute);
                             if (!manualScanEnabled() || window.__wmdForceManualScan) {
                                 if (reportTimeout) clearTimeout(reportTimeout);
-                                reportTimeout = setTimeout(() => report(!!window.__wmdForceManualScan), 500);
+                                reportTimeout = setTimeout(() => report(!!window.__wmdForceManualScan), 200);
                             }
                         }
                     }
@@ -111,7 +111,7 @@
                     });
                     if (addedAny || window.__wmdForceManualScan) {
                         if (reportTimeout) clearTimeout(reportTimeout);
-                        reportTimeout = setTimeout(() => report(!!window.__wmdForceManualScan), window.__wmdForceManualScan ? 100 : 500);
+                        reportTimeout = setTimeout(() => report(!!window.__wmdForceManualScan), window.__wmdForceManualScan ? 100 : 200);
                     }
                 }
             }

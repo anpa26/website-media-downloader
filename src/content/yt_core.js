@@ -20,6 +20,7 @@ let youtubeDetectionEnabled = true;
 let youtubeDetectionTimer = null;
 let lastVideoId = '';
 let extractLagiMlaku = false;
+let onoVideoNgenteni = false;
 
 const flagEnabled = (value, fallback = true) => value == null ? fallback : value === '1' || value === true;
 
@@ -118,9 +119,12 @@ function checkForVideoChange(forceManual = false) {
     if (!youtubeDetectionEnabled) return;
     const videoId = getYoutubeVideoId();
     if (!videoId || (!forceManual && videoId === lastVideoId)) return;
-    if (extractLagiMlaku) return;
+    if (extractLagiMlaku) { onoVideoNgenteni = true; return; }
     extractLagiMlaku = true;
-    const extractTimeout = setTimeout(() => { extractLagiMlaku = false; }, 10000);
+    const extractTimeout = setTimeout(() => {
+        extractLagiMlaku = false;
+        if (onoVideoNgenteni) { onoVideoNgenteni = false; checkForVideoChange(false); }
+    }, 10000);
     const videoIdDicoba = videoId;
     chrome.runtime.sendMessage({ action: 'extract', videoId }, response => {
         clearTimeout(extractTimeout);
@@ -128,11 +132,12 @@ function checkForVideoChange(forceManual = false) {
         if (!youtubeDetectionEnabled) return;
         if (response?.success) {
             lastVideoId = videoIdDicoba;
-            reportYoutubeData(response.data, forceManual);
+            if (forceManual || getYoutubeVideoId() === videoIdDicoba) reportYoutubeData(response.data, forceManual);
         } else if (!response?.disabled) {
             if (lastVideoId === videoIdDicoba) lastVideoId = '';
             console.error('[website-media-downloader] Extraction failed:', response?.error || 'No response');
         }
+        if (onoVideoNgenteni) { onoVideoNgenteni = false; checkForVideoChange(false); }
     });
 }
 
@@ -144,9 +149,14 @@ function syncYoutubeDetection(ytValue) {
         lastVideoId = '';
         return;
     }
-    if (!youtubeDetectionTimer) youtubeDetectionTimer = setInterval(() => checkForVideoChange(false), 1500);
+    if (!youtubeDetectionTimer) youtubeDetectionTimer = setInterval(() => checkForVideoChange(false), 5000);
     checkForVideoChange(false);
 }
+
+for (const jenengAcara of ['yt-navigate-finish', 'yt-page-data-updated']) {
+    document.addEventListener(jenengAcara, () => checkForVideoChange(false), true);
+}
+window.addEventListener('popstate', () => checkForVideoChange(false));
 
 chrome.storage.local.get(['youtube-detection'], result => syncYoutubeDetection(result['youtube-detection']));
 chrome.storage.onChanged.addListener((changes, area) => {

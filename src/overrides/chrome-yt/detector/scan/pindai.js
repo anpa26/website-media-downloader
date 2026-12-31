@@ -58,7 +58,7 @@
                                     detectedImageDimensions.set(loadedUrl, { width: el.naturalWidth, height: el.naturalHeight });
                                     recordImageResourceSize(loadedUrl, el);
                                     if (reportTimeout) clearTimeout(reportTimeout);
-                                    reportTimeout = setTimeout(() => report(!!window.__wmdForceManualScan), 500);
+                                    reportTimeout = setTimeout(() => report(!!window.__wmdForceManualScan), 200);
                                 });
                             }
                         }
@@ -180,7 +180,7 @@
 
             if (forceManual || detected.size > initialSize || initialSize === 0) {
                 if (reportTimeout) clearTimeout(reportTimeout);
-                reportTimeout = setTimeout(() => report(forceManual), forceManual ? 100 : 500);
+                reportTimeout = setTimeout(() => report(forceManual), forceManual ? 100 : 200);
             }
 
             scanPending = false;
