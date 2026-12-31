@@ -237,9 +237,7 @@ async function showMediaNotification(details, settings) {
 
     const now = Date.now();
 
-    if (lastNotificationTime.has(tabId) && (now - lastNotificationTime.get(tabId) < 2000)) {
-        return;
-    }
+    let kenoThrottleSistem = lastNotificationTime.has(tabId) && (now - lastNotificationTime.get(tabId) < 2000);
 
     let displayFilename = getFileName(url, 180);
     try {
@@ -261,10 +259,9 @@ async function showMediaNotification(details, settings) {
     }
 
     const notificationTime = Date.now();
-    if (tabNotified.has(baseUrl) ||
-        (lastNotificationTime.has(tabId) && notificationTime - lastNotificationTime.get(tabId) < 2000)) return;
+    if (tabNotified.has(baseUrl)) return;
     tabNotified.add(baseUrl);
-    lastNotificationTime.set(tabId, notificationTime);
+    if (!kenoThrottleSistem) lastNotificationTime.set(tabId, notificationTime);
 
     let pageUrl = "";
     try {
@@ -299,7 +296,7 @@ async function showMediaNotification(details, settings) {
         notificationOptions.buttons = notificationButtons;
     }
 
-    if (settings.mediaSystemNotification) {
+    if (settings.mediaSystemNotification && !kenoThrottleSistem) {
         browser.notifications.create(notificationOptions, (notificationId) => {
             if (browser.runtime.lastError) {
                 console.warn("Notification error (normal in some mobile browsers):", browser.runtime.lastError.message);

@@ -72,7 +72,8 @@ function injectNotificationScript(tabId, filename, url, mediaType, title, themeC
                  if (existingModal) existingModal.remove();
              } else {
                  const existingToasts = document.querySelectorAll('.mdu-toast');
-                 existingToasts.forEach(t => {
+                 existingToasts.forEach((t, i) => {
+                     if (existingToasts.length - i > 4) { t.remove(); return; }
                      const currentBottom = parseInt(t.style.bottom || '24');
                      t.style.bottom = (currentBottom + 90) + 'px';
                  });
