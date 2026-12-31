@@ -63,6 +63,18 @@ function injectNotificationScript(tabId, filename, url, mediaType, title, themeC
              const btnTextColor = getContrastColor(safeColor);
              const encodedColor = encodeURIComponent(safeColor);
 
+             const skalaToastMentah = parseFloat(uiScale);
+             const skalaToast = Number.isFinite(skalaToastMentah) && skalaToastMentah > 0 ? (skalaToastMentah > 3 ? skalaToastMentah / 100 : skalaToastMentah) : 0.85;
+             const tataToast = () => {
+                 let ngisor = 24;
+                 [...document.querySelectorAll('.mdu-toast')].reverse().forEach((t, i) => {
+                     const dhuwur = t.offsetHeight || t.getBoundingClientRect().height / skalaToast;
+                     if (i > 0 && ngisor + dhuwur > window.innerHeight / skalaToast - 12) { t.remove(); return; }
+                     t.style.setProperty('--wmd-toast-bottom', ngisor + 'px');
+                     t.style.bottom = ngisor + 'px';
+                     ngisor += dhuwur + 10;
+                 });
+             };
              if (!stack) {
                  const existingToasts = document.querySelectorAll('.mdu-toast');
                  existingToasts.forEach(t => {
@@ -73,9 +85,7 @@ function injectNotificationScript(tabId, filename, url, mediaType, title, themeC
              } else {
                  const existingToasts = document.querySelectorAll('.mdu-toast');
                  existingToasts.forEach((t, i) => {
-                     if (existingToasts.length - i > 4) { t.remove(); return; }
-                     const currentBottom = parseInt(t.style.bottom || '24');
-                     t.style.bottom = (currentBottom + 90) + 'px';
+                     if (existingToasts.length - i > 4) t.remove();
                  });
              }
 
@@ -498,7 +508,7 @@ function injectNotificationScript(tabId, filename, url, mediaType, title, themeC
                     }
                     toast.style.opacity = '0';
                     toast.style.transform = 'translateX(-50%) translateY(10px) scale(0.95)';
-                    setTimeout(() => toast.remove(), 300);
+                    setTimeout(() => { toast.remove(); tataToast(); }, 300);
                 };
             }
 
@@ -513,8 +523,8 @@ function injectNotificationScript(tabId, filename, url, mediaType, title, themeC
             style.id = 'mdu-toast-style';
             style.textContent = `
                 @keyframes mdu-toast-in {
-                    from { bottom: -80px; opacity: 0; transform: translateX(-50%) scale(0.9); }
-                    to { bottom: 24px; opacity: 1; transform: translateX(-50%) scale(1); }
+                    from { opacity: 0; transform: translateX(-50%) translateY(80px) scale(0.9); }
+                    to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
                 }
             `;
             if (!document.getElementById('mdu-toast-style')) document.head.appendChild(style);
@@ -560,6 +570,7 @@ function injectNotificationScript(tabId, filename, url, mediaType, title, themeC
                     toast.style.opacity = '0';
                     setTimeout(() => {
                         if (toast.parentNode) toast.remove();
+                        tataToast();
                     }, 300);
                 } else {
                     toast.style.transform = 'translateX(-50%)';
@@ -608,13 +619,14 @@ function injectNotificationScript(tabId, filename, url, mediaType, title, themeC
             });
 
             document.body.appendChild(toast);
+            tataToast();
 
             setTimeout(() => { progressBar.style.width = '0%'; }, 10);
             setTimeout(() => {
                 if (toast.parentNode) {
                     toast.style.opacity = '0';
                     toast.style.transform = 'translateX(-50%) translateY(10px) scale(0.95)';
-                    setTimeout(() => toast.remove(), 300);
+                    setTimeout(() => { toast.remove(); tataToast(); }, 300);
                 }
             }, 6000);
         },
