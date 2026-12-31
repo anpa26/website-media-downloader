@@ -171,22 +171,7 @@ function initListener(skipCacheReset = false) {
 
                 const urlMatches = detectionRegex.test(decodeURI(details.url));
 
-                if (!mimeEnabled && !urlEnabled) {
-                    return;
-                } else {
-
-                    if (!urlEnabled || (urlEnabled && !urlMatches)) {
-
-                        if (urlEnabled && mimeEnabled && !urlMatches) {
-
-                            return;
-                        }
-                        if (mimeEnabled && !urlEnabled) {
-                            return;
-                        }
-
-                    }
-                }
+                if (!(urlEnabled && urlMatches)) return;
 
                 const cachedBody = temporaryRequestBodyMap.get(details.requestId) || null;
                 const metadata = details.tabId >= 0 ? tabMetadata.get(details.tabId) : null;
@@ -359,7 +344,7 @@ function initListener(skipCacheReset = false) {
 
                         if (isDrmMedia) {
                             browser.storage.session.remove(details.url);
-                        } else {
+                        } else if (existingRequests.length > 0) {
                             let requestsObj = {};
                             requestsObj[details.url] = existingRequests;
                             browser.storage.session.set(requestsObj).then(() => {
