@@ -168,6 +168,14 @@ mdui-tab-panel[value="settings"] {
     margin: 0 !important;
 }
 
+#history-controls {
+    background-color: rgb(var(--mdui-color-surface));
+    padding-bottom: 12px !important;
+    position: sticky;
+    top: 48px;
+    z-index: 90;
+}
+
 #search-bar,
 #golek-riwayat {
     --mdui-shape-corner-extra-small: 28px;
@@ -1426,6 +1434,7 @@ html.top-header-v1 mdui-tabs::part(container) {
 }
 
 html:not(.top-header-v1) #media-controls,
+html:not(.top-header-v1) #history-controls,
 html:not(.top-header-v1) .download-progress-container,
 html:not(.top-header-v1) .settings-tabs-header {
     top: 60px;
