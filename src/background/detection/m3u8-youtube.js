@@ -93,19 +93,51 @@ if (typeof YoutubeMultiTrack === 'undefined' && typeof importScripts !== 'undefi
 let youtubeExtractor = null;
 const simpenanExtractYoutube = new Map();
 const extractYoutubeMlaku = new Map();
+const jenengClientYt = ['VISIONOS', 'ANDROID_VR', 'WEB', 'ANDROID', 'IOS', 'TVHTML5'];
 function getYoutubeExtractor() {
     if (!youtubeExtractor && typeof YoutubeMultiTrack !== 'undefined') {
         youtubeExtractor = new YoutubeMultiTrack({ useCookies: true });
+        let rampungnoMuatClient;
+        const janjiMuatClient = new Promise(rampung => { rampungnoMuatClient = rampung; });
+        try {
+            chrome.storage.local.get(['yt-client-kasil'], asil => {
+                const jeneng = asil?.['yt-client-kasil'];
+                if (jenengClientYt.includes(jeneng) && !youtubeExtractor.clientKasilPungkasan) youtubeExtractor.clientKasilPungkasan = jeneng;
+                rampungnoMuatClient();
+            });
+            setTimeout(rampungnoMuatClient, 500);
+        } catch (_) { rampungnoMuatClient(); }
         const extractAsli = youtubeExtractor.extractAllStreams.bind(youtubeExtractor);
-        youtubeExtractor.extractAllStreams = (videoId) => {
+        youtubeExtractor.extractAllStreams = async (videoId, segerno = false) => {
+            await janjiMuatClient;
+            if (segerno) {
+                simpenanExtractYoutube.delete(videoId);
+                youtubeExtractor.visitorData = null;
+                youtubeExtractor.apiKey = null;
+                youtubeExtractor.clientKasilPungkasan = null;
+                try { chrome.storage.local.remove('yt-client-kasil'); } catch (_) {}
+            }
             const kesimpen = simpenanExtractYoutube.get(videoId);
-            if (kesimpen && Date.now() - kesimpen.wektu < 300000) return Promise.resolve(kesimpen.data);
+            if (kesimpen && Date.now() - kesimpen.wektu < 300000) return kesimpen.data;
             if (extractYoutubeMlaku.has(videoId)) return extractYoutubeMlaku.get(videoId);
-            const janji = extractAsli(videoId).then((data) => {
+            let timerEntuk;
+            const janjiWektu = new Promise((_, tolak) => {
+                timerEntuk = setTimeout(() => tolak(new Error('Extract YouTube ora rampung 20 detik')), 20000);
+            });
+            const janji = Promise.race([extractAsli(videoId), janjiWektu]).then((data) => {
+                if (!data || !((data.muxed || []).length || (data.video || []).length || (data.audio || []).length)) {
+                    throw new Error('Extract YouTube asile kosong');
+                }
+                if (youtubeExtractor.clientKasilPungkasan) {
+                    try { chrome.storage.local.set({ 'yt-client-kasil': youtubeExtractor.clientKasilPungkasan }); } catch (_) {}
+                }
                 simpenanExtractYoutube.set(videoId, { wektu: Date.now(), data });
                 if (simpenanExtractYoutube.size > 20) simpenanExtractYoutube.delete(simpenanExtractYoutube.keys().next().value);
                 return data;
-            }).finally(() => extractYoutubeMlaku.delete(videoId));
+            }).finally(() => {
+                clearTimeout(timerEntuk);
+                if (extractYoutubeMlaku.get(videoId) === janji) extractYoutubeMlaku.delete(videoId);
+            });
             extractYoutubeMlaku.set(videoId, janji);
             return janji;
         };

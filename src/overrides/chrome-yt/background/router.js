@@ -100,7 +100,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
             }
             const extractor = getYoutubeExtractor();
             if (extractor) {
-                extractor.extractAllStreams(message.videoId)
+                extractor.extractAllStreams(message.videoId, !!message.segerno)
                     .then(data => sendResponse({ success: true, data }))
                     .catch(err => sendResponse({ success: false, error: err.message }));
             } else {

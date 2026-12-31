@@ -19,8 +19,14 @@
 let youtubeDetectionEnabled = true;
 let youtubeDetectionTimer = null;
 let lastVideoId = '';
-let extractLagiMlaku = false;
-let onoVideoNgenteni = false;
+let debugYtUrip = false;
+const extractYtMlaku = new Set();
+const cacahGagalYt = new Map();
+let timerNyobaManehYt = null;
+
+function cathetYt(...bagean) {
+    if (debugYtUrip) console.log('[WMD-YT]', Date.now(), ...bagean);
+}
 
 const flagEnabled = (value, fallback = true) => value == null ? fallback : value === '1' || value === true;
 
@@ -115,29 +121,62 @@ function reportYoutubeData(data, isManualScan = false) {
         pageUrl: location.href, is_youtube: false, isManualScan: !!isManualScan });
 }
 
+function onoFormatYt(data) {
+    return !!(data && ((data.muxed || []).length || (data.video || []).length || (data.audio || []).length));
+}
+
+function jadwalNyobaManehYt(videoId) {
+    const cacah = cacahGagalYt.get(videoId) || 0;
+    if (cacah > 6 || timerNyobaManehYt) return;
+    const jeda = Math.min(800 * Math.pow(2, Math.max(0, cacah - 1)), 8000);
+    cathetYt('jadwal nyoba maneh', videoId, cacah, jeda);
+    timerNyobaManehYt = setTimeout(() => {
+        timerNyobaManehYt = null;
+        if (youtubeDetectionEnabled && getYoutubeVideoId() === videoId && lastVideoId !== videoId) checkForVideoChange(false);
+    }, jeda);
+}
+
 function checkForVideoChange(forceManual = false) {
     if (!youtubeDetectionEnabled) return;
     const videoId = getYoutubeVideoId();
     if (!videoId || (!forceManual && videoId === lastVideoId)) return;
-    if (extractLagiMlaku) { onoVideoNgenteni = true; return; }
-    extractLagiMlaku = true;
-    const extractTimeout = setTimeout(() => {
-        extractLagiMlaku = false;
-        if (onoVideoNgenteni) { onoVideoNgenteni = false; checkForVideoChange(false); }
-    }, 10000);
+    if (extractYtMlaku.has(videoId)) { cathetYt('extract isih mlaku', videoId); return; }
     const videoIdDicoba = videoId;
-    chrome.runtime.sendMessage({ action: 'extract', videoId }, response => {
-        clearTimeout(extractTimeout);
-        extractLagiMlaku = false;
+    const segerno = (cacahGagalYt.get(videoId) || 0) > 0;
+    extractYtMlaku.add(videoId);
+    cathetYt('extract diwiwiti', videoId, segerno ? 'segerno' : 'biasa');
+    let wisDiwangsuli = false;
+    const timerEntuk = setTimeout(() => {
+        if (wisDiwangsuli) return;
+        extractYtMlaku.delete(videoIdDicoba);
+        cacahGagalYt.set(videoIdDicoba, (cacahGagalYt.get(videoIdDicoba) || 0) + 1);
+        cathetYt('extract ora diwangsuli 15 detik', videoIdDicoba);
+        jadwalNyobaManehYt(videoIdDicoba);
+    }, 15000);
+    chrome.runtime.sendMessage({ action: 'extract', videoId, segerno }, response => {
+        wisDiwangsuli = true;
+        clearTimeout(timerEntuk);
+        extractYtMlaku.delete(videoIdDicoba);
+        void chrome.runtime.lastError;
         if (!youtubeDetectionEnabled) return;
-        if (response?.success) {
-            lastVideoId = videoIdDicoba;
-            if (forceManual || getYoutubeVideoId() === videoIdDicoba) reportYoutubeData(response.data, forceManual);
-        } else if (!response?.disabled) {
-            if (lastVideoId === videoIdDicoba) lastVideoId = '';
-            console.error('[website-media-downloader] Extraction failed:', response?.error || 'No response');
+        if (response?.success && onoFormatYt(response.data)) {
+            cacahGagalYt.delete(videoIdDicoba);
+            if (getYoutubeVideoId() === videoIdDicoba) {
+                if (forceManual || lastVideoId !== videoIdDicoba) reportYoutubeData(response.data, forceManual);
+                lastVideoId = videoIdDicoba;
+                cathetYt('kedeteksi', videoIdDicoba);
+            } else {
+                cathetYt('asil kanggo video lawas, disimpen cache background', videoIdDicoba);
+                checkForVideoChange(false);
+            }
+        } else if (response?.disabled) {
+            cathetYt('deteksi dipateni', videoIdDicoba);
+        } else {
+            cacahGagalYt.set(videoIdDicoba, (cacahGagalYt.get(videoIdDicoba) || 0) + 1);
+            cathetYt('extract gagal utawa kosong', videoIdDicoba, response?.error || 'asil kosong');
+            if (getYoutubeVideoId() === videoIdDicoba) jadwalNyobaManehYt(videoIdDicoba);
+            else checkForVideoChange(false);
         }
-        if (onoVideoNgenteni) { onoVideoNgenteni = false; checkForVideoChange(false); }
     });
 }
 
@@ -145,24 +184,45 @@ function syncYoutubeDetection(ytValue) {
     if (ytValue !== undefined) youtubeDetectionEnabled = flagEnabled(ytValue);
     if (!youtubeDetectionEnabled) {
         if (youtubeDetectionTimer) clearInterval(youtubeDetectionTimer);
+        if (timerNyobaManehYt) clearTimeout(timerNyobaManehYt);
         youtubeDetectionTimer = null;
+        timerNyobaManehYt = null;
+        extractYtMlaku.clear();
         lastVideoId = '';
         return;
     }
-    if (!youtubeDetectionTimer) youtubeDetectionTimer = setInterval(() => checkForVideoChange(false), 5000);
+    if (!youtubeDetectionTimer) youtubeDetectionTimer = setInterval(() => checkForVideoChange(false), 1000);
     checkForVideoChange(false);
 }
 
 for (const jenengAcara of ['yt-navigate-finish', 'yt-page-data-updated']) {
     document.addEventListener(jenengAcara, () => checkForVideoChange(false), true);
 }
+document.addEventListener('yt-navigate-start', acara => {
+    if (!youtubeDetectionEnabled) return;
+    cathetYt('yt-navigate-start');
+    let videoId = null;
+    try {
+        const pungkasan = acara.detail?.endpoint || acara.detail?.[0]?.endpoint;
+        videoId = pungkasan?.watchEndpoint?.videoId || pungkasan?.reelWatchEndpoint?.videoId;
+    } catch (_) {}
+    if (videoId && videoId !== lastVideoId) chrome.runtime.sendMessage({ action: 'extract', videoId }, () => void chrome.runtime.lastError);
+    setTimeout(() => checkForVideoChange(false), 300);
+    setTimeout(() => checkForVideoChange(false), 900);
+}, true);
 window.addEventListener('popstate', () => checkForVideoChange(false));
+window.addEventListener('hashchange', () => checkForVideoChange(false));
+window.addEventListener('focus', () => checkForVideoChange(false));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForVideoChange(false); });
 
-chrome.storage.local.get(['youtube-detection'], result => syncYoutubeDetection(result['youtube-detection']));
+chrome.storage.local.get(['youtube-detection', 'yt-debug'], result => {
+    debugYtUrip = flagEnabled(result['yt-debug'], false);
+    syncYoutubeDetection(result['youtube-detection']);
+});
 chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes['youtube-detection']) {
-        syncYoutubeDetection(changes['youtube-detection'].newValue);
-    }
+    if (area !== 'local') return;
+    if (changes['yt-debug']) debugYtUrip = flagEnabled(changes['yt-debug'].newValue, false);
+    if (changes['youtube-detection']) syncYoutubeDetection(changes['youtube-detection'].newValue);
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
