@@ -17,55 +17,6 @@
 */
 
 
-function gawePemeriksaMp4() {
-    let sisaKothak = 0;
-    let sirah = new Uint8Array(0);
-    let onoMoov = false;
-    let onoMdat = false;
-    let rusak = false;
-    return {
-        tambah(data) {
-            let pos = 0;
-            while (pos < data.length && !rusak) {
-                if (sisaKothak > 0) {
-                    const jupuk = Math.min(sisaKothak, data.length - pos);
-                    sisaKothak -= jupuk;
-                    pos += jupuk;
-                    continue;
-                }
-                const butuh = sirah.length < 8 ? 8 : 16;
-                const jupuk = Math.min(butuh - sirah.length, data.length - pos);
-                const gabung = new Uint8Array(sirah.length + jupuk);
-                gabung.set(sirah);
-                gabung.set(data.subarray(pos, pos + jupuk), sirah.length);
-                sirah = gabung;
-                pos += jupuk;
-                if (sirah.length < 8) break;
-                let ukuran = new DataView(sirah.buffer).getUint32(0);
-                const jinis = String.fromCharCode(sirah[4], sirah[5], sirah[6], sirah[7]);
-                if (ukuran === 1) {
-                    if (sirah.length < 16) break;
-                    ukuran = Number(new DataView(sirah.buffer).getBigUint64(8));
-                }
-                if (ukuran === 0) {
-                    sisaKothak = Infinity;
-                } else if (ukuran < sirah.length) {
-                    rusak = true;
-                    return;
-                } else {
-                    sisaKothak = ukuran - sirah.length;
-                }
-                if (jinis === 'moov') onoMoov = true;
-                if (jinis === 'mdat') onoMdat = true;
-                sirah = new Uint8Array(0);
-            }
-        },
-        utuh() {
-            return !rusak && onoMoov && onoMdat && sirah.length === 0 && (sisaKothak === 0 || sisaKothak === Infinity);
-        }
-    };
-}
-
 async function handleFetchDownload(url, filename, originalRequest = null, providedId = null, isResuming = false, isManualResume = false, providedResumeOffset = null, providedMediaType = null, percobaanOtomatis = 0) {
     providedResumeOffset = parseInt(providedResumeOffset) || 0;
     const settings = await browser.storage.local.get(['speed-boost', 'speed-boost-resume', 'connections', 'fetch-notification']);
@@ -130,10 +81,18 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             const saved = activeDownloads.get(downloadId);
             if (saved) saved.loaded = resumeOffset;
             if (saved?.total > 0 && resumeOffset === Number(saved.total)) {
-                await storeInCache(downloadId, null, 'application/octet-stream');
-                pendingSaveQueue.push({ id: downloadId, url, filename });
-                processSaveQueue();
-                return;
+                if (await mp4KesimpenUtuh(downloadId, filename, url, null)) {
+                    await storeInCache(downloadId, null, 'application/octet-stream');
+                    pendingSaveQueue.push({ id: downloadId, url, filename });
+                    processSaveQueue();
+                    return;
+                }
+                await cleanupDownload(downloadId);
+                resumeOffset = 0;
+                isByteOffsetMode = true;
+                nextChunkIndex = 0;
+                saved.loaded = 0;
+                saved.total = 0;
             }
         } else {
             isByteOffsetMode = true;
@@ -229,7 +188,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             const parallelOptions = { ...fetchOptions };
             delete parallelOptions.signal;
 
-            return handleParallelFetchDownload(url, filename, total, connections, parallelOptions, downloadId, contentType, currentResumeOffset, isManualResume, providedMediaType);
+            return handleParallelFetchDownload(url, filename, total, connections, parallelOptions, downloadId, contentType, currentResumeOffset, isManualResume, providedMediaType, percobaanOtomatis);
         }
 
         const cleanOriginalRequest = { ...fetchOptions };
@@ -265,7 +224,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         await saveDownloadState(downloadId, activeDownloads.get(downloadId));
 
         const infoBeforeLoop = activeDownloads.get(downloadId);
-        const pemeriksaMp4 = currentResumeOffset === 0 && (/\.(mp4|m4v|m4a|mov)(?:$|[?#])/i.test(filename || url) || /video\/mp4|audio\/mp4|video\/quicktime/.test(contentType || '')) ? gawePemeriksaMp4() : null;
+        const pemeriksaMp4 = currentResumeOffset === 0 && mp4Katon(filename, url, contentType) ? gawePemeriksaMp4() : null;
         const reader = response.body.getReader();
         let loaded = currentResumeOffset;
         let lastReportTime = 0;
@@ -361,7 +320,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             galatOraFull.oraFull = true;
             throw galatOraFull;
         }
-        if (pemeriksaMp4 && !pemeriksaMp4.utuh()) {
+        if (pemeriksaMp4 ? !pemeriksaMp4.utuh() : !(await mp4KesimpenUtuh(downloadId, filename, url, contentType))) {
             const galatOraFull = new Error('Download incomplete: MP4 index is missing or truncated');
             galatOraFull.oraFull = true;
             throw galatOraFull;

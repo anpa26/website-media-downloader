@@ -16,7 +16,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-async function handleParallelFetchDownload(url, filename, total, connections, baseOptions, downloadId, providedContentType = null, startOffset = 0, isManualResume = false, providedMediaType = null) {
+async function handleParallelFetchDownload(url, filename, total, connections, baseOptions, downloadId, providedContentType = null, startOffset = 0, isManualResume = false, providedMediaType = null, percobaanOtomatis = 0) {
     total = parseInt(total) || 0;
     startOffset = parseInt(startOffset) || 0;
     connections = parseInt(connections) || 1;
@@ -265,6 +265,12 @@ async function handleParallelFetchDownload(url, filename, total, connections, ba
         const itemSakwiseParalel = activeDownloads.get(downloadId);
         if (!itemSakwiseParalel || itemSakwiseParalel.isPaused) return;
 
+        if (!(await mp4KesimpenUtuh(downloadId, filename, url, providedContentType))) {
+            const galatOraFull = new Error('Download incomplete: MP4 index is missing or truncated');
+            galatOraFull.oraFull = true;
+            throw galatOraFull;
+        }
+
         browser.runtime.sendMessage({
             action: 'downloadProgress',
             id: downloadId,
@@ -324,6 +330,30 @@ async function handleParallelFetchDownload(url, filename, total, connections, ba
             });
             activeDownloads.delete(downloadId);
             cleanupDownload(downloadId);
+            return;
+        }
+        const butirGagal = activeDownloads.get(downloadId);
+        if (error.oraFull && percobaanOtomatis < 3 && butirGagal && !butirGagal.isPaused) {
+            await cleanupDownload(downloadId);
+            butirGagal.loaded = 0;
+            butirGagal.total = 0;
+            butirGagal.isParallel = false;
+            butirGagal.isPaused = true;
+            butirGagal.recoveryState = 'retrying';
+            butirGagal.status = 'retrying';
+            await saveDownloadState(downloadId, butirGagal).catch(() => {});
+            browser.runtime.sendMessage({ action: 'downloadProgress', id: downloadId, url: url, loaded: 0, total: 0, isParallel: false, isPaused: false, status: 'downloading' }).catch(() => {});
+            const pilihanBaleni = { ...baseOptions, headers: { ...(baseOptions.headers || {}) } };
+            delete pilihanBaleni.signal;
+            delete pilihanBaleni.headers.Range;
+            delete pilihanBaleni.headers.range;
+            setTimeout(() => {
+                const butir = activeDownloads.get(downloadId);
+                if (!butir || !butir.isPaused || butir.recoveryState !== 'retrying') return;
+                butir.isPaused = false;
+                butir.recoveryState = 'downloading';
+                handleFetchDownload(url, filename, pilihanBaleni, downloadId, false, false, 0, providedMediaType, percobaanOtomatis + 1);
+            }, 1000 * (percobaanOtomatis + 1));
             return;
         }
         console.error("Parallel download error:", error);

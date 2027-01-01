@@ -21,6 +21,99 @@ const pendingSaveQueue = [];
 let activeBridgeTabId = null;
 const downloadTabs = new Map(); // tabId -> downloadId
 
+function gawePemeriksaMp4() {
+    let sisaKothak = 0;
+    let sirah = new Uint8Array(0);
+    let onoMoov = false;
+    let onoMdat = false;
+    let rusak = false;
+    return {
+        tambah(data) {
+            let pos = 0;
+            while (pos < data.length && !rusak) {
+                if (sisaKothak > 0) {
+                    const jupuk = Math.min(sisaKothak, data.length - pos);
+                    sisaKothak -= jupuk;
+                    pos += jupuk;
+                    continue;
+                }
+                const butuh = sirah.length < 8 ? 8 : 16;
+                const jupuk = Math.min(butuh - sirah.length, data.length - pos);
+                const gabung = new Uint8Array(sirah.length + jupuk);
+                gabung.set(sirah);
+                gabung.set(data.subarray(pos, pos + jupuk), sirah.length);
+                sirah = gabung;
+                pos += jupuk;
+                if (sirah.length < 8) break;
+                let ukuran = new DataView(sirah.buffer).getUint32(0);
+                const jinis = String.fromCharCode(sirah[4], sirah[5], sirah[6], sirah[7]);
+                if (ukuran === 1) {
+                    if (sirah.length < 16) break;
+                    ukuran = Number(new DataView(sirah.buffer).getBigUint64(8));
+                }
+                if (ukuran === 0) {
+                    sisaKothak = Infinity;
+                } else if (ukuran < sirah.length) {
+                    rusak = true;
+                    return;
+                } else {
+                    sisaKothak = ukuran - sirah.length;
+                }
+                if (jinis === 'moov') onoMoov = true;
+                if (jinis === 'mdat') onoMdat = true;
+                sirah = new Uint8Array(0);
+            }
+        },
+        utuh() {
+            return !rusak && onoMoov && onoMdat && sirah.length === 0 && (sisaKothak === 0 || sisaKothak === Infinity);
+        }
+    };
+}
+
+
+function mp4Katon(filename, url, contentType) {
+    return /\.(mp4|m4v|m4a|mov)(?:$|[?#])/i.test(filename || '')
+        || /\.(mp4|m4v|m4a|mov)(?:$|[?#])/i.test(url || '')
+        || /video\/mp4|audio\/mp4|video\/quicktime/.test(contentType || '');
+}
+
+async function mp4KesimpenUtuh(downloadId, filename, url, contentType) {
+    try {
+        const db = await getDB();
+        const kunciChunk = await new Promise((resolve, reject) => {
+            const tx = db.transaction([CHUNK_STORE_NAME], 'readonly');
+            const range = IDBKeyRange.bound([downloadId, 0], [downloadId, Infinity]);
+            const request = tx.objectStore(CHUNK_STORE_NAME).getAllKeys(range);
+            request.onsuccess = () => resolve(request.result || []);
+            request.onerror = () => reject(request.error);
+        });
+        let katon = mp4Katon(filename, url, contentType);
+        const pemeriksa = gawePemeriksaMp4();
+        for (const kunci of kunciChunk) {
+            const chunk = await new Promise((resolve, reject) => {
+                const tx = db.transaction([CHUNK_STORE_NAME], 'readonly');
+                const request = tx.objectStore(CHUNK_STORE_NAME).get(kunci);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+            let data = chunk?.data;
+            if (data && !(data instanceof Uint8Array)) {
+                data = data instanceof ArrayBuffer ? new Uint8Array(data) : new Uint8Array(await data.arrayBuffer());
+            }
+            if (!katon) {
+                if (!data || data.length < 8) return true;
+                const jinisWiwitan = String.fromCharCode(data[4], data[5], data[6], data[7]);
+                if (jinisWiwitan !== 'ftyp' && jinisWiwitan !== 'styp') return true;
+                katon = true;
+            }
+            if (data) pemeriksa.tambah(data);
+        }
+        return !katon || pemeriksa.utuh();
+    } catch (_) {
+        return false;
+    }
+}
+
 async function cleanupDownload(id) {
     if (!id) return;
     try {
