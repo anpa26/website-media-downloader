@@ -40,9 +40,14 @@ async function maybeAutoDownloadMedia(details, settings, requestItem = null) {
 
     let pageUrl = requestItem?.pageUrl || details.pageUrl || tabMetadata.get(details.tabId)?.url || '';
     let pageTitle = requestItem?.pageTitle || details.pageTitle || tabMetadata.get(details.tabId)?.title || '';
-    if (!pageUrl) {
-        try { const tab = await browser.tabs.get(details.tabId); pageUrl = tab?.url || ''; pageTitle = tab?.title || pageTitle; } catch (_) {}
-    }
+    try {
+        const tabSaiki = await browser.tabs.get(details.tabId);
+        if (tabSaiki?.url && (!pageUrl || tabSaiki.url.split('#')[0] === pageUrl.split('#')[0])) {
+            pageUrl = tabSaiki.url;
+            if (tabSaiki.title) pageTitle = tabSaiki.title;
+            tabMetadata.set(details.tabId, { title: pageTitle, url: pageUrl });
+        }
+    } catch (_) {}
     if (pageUrl.startsWith('chrome-extension://') || pageUrl.startsWith('moz-extension://')) return;
     let pageHost = '';
     try { pageHost = new URL(pageUrl).hostname.toLowerCase().replace(/^www\./, ''); } catch (_) { return; }
@@ -89,7 +94,7 @@ async function maybeAutoDownloadMedia(details, settings, requestItem = null) {
     try {
         const stored = await browser.storage.local.get(['download-method', 'stream-download', 'audio-to-mp3']);
         let filename = await getAutomaticFilename(details.url, details.tabId, { ...(requestItem || {}), ...details, pageTitle });
-        if (settings.filenameTemplate) filename = await generateTemplateName(settings.filenameTemplate, details.url, filename, details.tabId);
+        if (settings.filenameTemplate) filename = mediaFilename.template(settings.filenameTemplate, details.url, filename, pageTitle);
         if (mediaType === 'stream') {
             if (!filename.toLowerCase().endsWith('.mp4')) filename = filename.replace(/\.[^.]+$/, '') + '.mp4';
             await addToHistory({ url: details.url, filename, timestamp: Date.now(), pageUrl, pageTitle, mediaType });
