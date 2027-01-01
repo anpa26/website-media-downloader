@@ -227,7 +227,7 @@ async function handleParallelFetchDownload(url, filename, total, connections, ba
                             }
                         }
                         await flushPartBuffer(true);
-                        if (currentPos > pEnd && NggonKesimpen <= pEnd) {
+                        if (currentPos <= pEnd || NggonKesimpen <= pEnd) {
                             throw new Error(`Part ${pIdx} incomplete: stored up to ${NggonKesimpen}, expected ${pEnd + 1}`);
                         }
                         break;

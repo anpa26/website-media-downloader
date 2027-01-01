@@ -82,7 +82,22 @@ async function askZipUserToContinue(filename, error) {
 
 const runningStreamJobs = new Map();
 const runningZipJobs = new Map();
-let streamJobQueue = Promise.resolve();
+let cacahJobMlaku = 0;
+const antreanJobProsesor = [];
+function mlakoknoAntreanJob() {
+    while (cacahJobMlaku < 2 && antreanJobProsesor.length > 0) {
+        const garapan = antreanJobProsesor.shift();
+        cacahJobMlaku++;
+        Promise.resolve().then(garapan).catch(error => console.error('Processor job queue failed:', error)).finally(() => {
+            cacahJobMlaku--;
+            mlakoknoAntreanJob();
+        });
+    }
+}
+function antreJobProsesor(garapan) {
+    antreanJobProsesor.push(garapan);
+    mlakoknoAntreanJob();
+}
 let routeStreamToDownloadManager = false;
 let capturedStreamFiles = null;
 const originalFinalizeDownload = globalThis.finalizeDownload;
@@ -92,12 +107,14 @@ const originalFinalizeDownload = globalThis.finalizeDownload;
 // Chrome's offscreen document keeps the native offscreen save path because
 // transferring large ArrayBuffers through runtime messaging is less reliable.
 globalThis.finalizeDownload = async function(blob, filename, downloadMethod, loadingBar) {
-    if (capturedStreamFiles && blob) {
+    const jobKonteks = loadingBar?.__wmdJob;
+    const berkasKacekel = jobKonteks?.__captured || capturedStreamFiles;
+    if (berkasKacekel && blob) {
         if (typeof ensureFileExtension === 'function') filename = ensureFileExtension(filename, blob.type);
-        capturedStreamFiles.push({ filename, blob });
+        berkasKacekel.push({ filename, blob });
         return;
     }
-    if (routeStreamToDownloadManager && blob) {
+    if ((jobKonteks ? jobKonteks.__routeManager : routeStreamToDownloadManager) && blob) {
         if (typeof ensureFileExtension === 'function') filename = ensureFileExtension(filename, blob.type);
         const cacheId = 'processed_' + Date.now() + '_' + Math.random().toString(36).slice(2);
         await storeCompletedDownloadBlob(cacheId, blob, blob.type);
@@ -131,6 +148,7 @@ function createStreamProgressReporter(job) {
         get textContent() { return text; }
     };
     return {
+        __wmdJob: job,
         parentNode: { querySelector: selector => selector === '.download-status-info' ? statusInfo : null },
         setAttribute(name) { if (name === 'indeterminate') report(true); },
         removeAttribute() {},
@@ -163,7 +181,7 @@ async function runPersistentStreamJob(jobId, options = {}) {
         if (!claim?.allowed) { await tutupTabProsesor(options.offscreen); return; }
     }
     runningStreamJobs.set(jobId, job);
-    routeStreamToDownloadManager = !options.offscreen;
+    job.__routeManager = !options.offscreen;
     activeCancellations.delete(job.url);
     if (job.isPaused) activePauses.add(job.url);
 
@@ -184,9 +202,9 @@ async function runPersistentStreamJob(jobId, options = {}) {
             text: 'Preparing stream...', percent: undefined, indeterminate: true
         });
         if (job.streamType === 'hls' || job.url.toLowerCase().includes('.m3u8')) {
-            await downloadM3U8Offline(job.url, headers, job.downloadMethod || 'browser', loadingBar, request, job.filename, !!job.audioOnly, undefined, job.subData || null);
+            await downloadM3U8Offline(job.url, headers, job.downloadMethod || 'browser', loadingBar, request, job.filename, !!job.audioOnly, quality, job.subData || null);
         } else if (job.streamType === 'dash' || job.url.toLowerCase().includes('.mpd')) {
-            await downloadMPDOffline(job.url, headers, job.downloadMethod || 'browser', loadingBar, request, job.filename, !!job.audioOnly, undefined, job.subData || null);
+            await downloadMPDOffline(job.url, headers, job.downloadMethod || 'browser', loadingBar, request, job.filename, !!job.audioOnly, quality, job.subData || null);
         } else {
             throw new Error('Unsupported stream format');
         }
@@ -210,8 +228,7 @@ async function runPersistentStreamJob(jobId, options = {}) {
         });
     } finally {
         activeCancellations.delete(job.url);
-        routeStreamToDownloadManager = false;
-        capturedStreamFiles = null;
+        delete job.__routeManager;
         activePauses.delete(job.url);
         runningStreamJobs.delete(jobId);
         if (!keepRecoveryJob) await browser.storage.local.remove(key);
@@ -268,26 +285,24 @@ async function runPersistentZipJob(jobId, options = {}) {
             report('downloading', { loaded: index, total: items.length, currentFile: item.filename });
 
             if (/\.(m3u8|mpd)(?:$|[?#])/i.test(item.url)) {
-                capturedStreamFiles = [];
-                history.replaceState(null, '', `${location.pathname}?quality=${encodeURIComponent(item.quality || 'highest')}`);
                 const streamJob = {
                     jobId, url: item.url, filename: item.filename,
-                    request: item.request || item.originalRequest || {}, zipBatch: true
+                    request: item.request || item.originalRequest || {}, zipBatch: true,
+                    __captured: []
                 };
                 const loadingBar = createStreamProgressReporter(streamJob);
                 const request = streamJob.request;
                 const headers = request.requestHeaders || [];
                 activeCancellations.delete(item.url);
                 if (item.url.toLowerCase().includes('.mpd')) {
-                    await downloadMPDOffline(item.url, headers, 'browser', loadingBar, request, item.filename, false);
+                    await downloadMPDOffline(item.url, headers, 'browser', loadingBar, request, item.filename, false, item.quality || 'highest');
                 } else {
-                    await downloadM3U8Offline(item.url, headers, 'browser', loadingBar, request, item.filename, false);
+                    await downloadM3U8Offline(item.url, headers, 'browser', loadingBar, request, item.filename, false, item.quality || 'highest');
                 }
                 throwIfCancelled();
-                for (const file of capturedStreamFiles || []) {
+                for (const file of streamJob.__captured || []) {
                     entries.push({ name: uniqueZipFilename(file.filename, usedNames), input: file.blob });
                 }
-                capturedStreamFiles = null;
             } else {
                 const request = item.request || item.originalRequest || {};
                 const headers = {};
@@ -382,7 +397,6 @@ async function runPersistentZipJob(jobId, options = {}) {
         }).catch(() => {});
     } finally {
         if (state.currentUrl) activeCancellations.delete(state.currentUrl);
-        capturedStreamFiles = null;
         runningZipJobs.delete(jobId);
         if (!keepRecoveryJob) await browser.storage.local.remove(key);
         await tutupTabProsesor(options.offscreen);
@@ -398,9 +412,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }
         sendResponse({ success: true });
     } else if (message.action === 'startOffscreenStreamJob') {
-        streamJobQueue = streamJobQueue
-            .then(() => runPersistentStreamJob(message.jobId, { offscreen: true }))
-            .catch(error => console.error('Stream job queue failed:', error));
+        antreJobProsesor(() => runPersistentStreamJob(message.jobId, { offscreen: true }));
         sendResponse({ success: true });
     } else if (message.action === 'pausePersistentStreamJob' || message.action === 'resumePersistentStreamJob') {
         const paused = message.action === 'pausePersistentStreamJob';
@@ -416,9 +428,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (job) activeCancellations.add(job.url);
         sendResponse({ success: true });
     } else if (message.action === 'startOffscreenZipJob') {
-        streamJobQueue = streamJobQueue
-            .then(() => runPersistentZipJob(message.jobId, { offscreen: true }))
-            .catch(error => console.error('ZIP job queue failed:', error));
+        antreJobProsesor(() => runPersistentZipJob(message.jobId, { offscreen: true }));
         sendResponse({ success: true });
     } else if (message.action === 'pausePersistentZipJob' || message.action === 'resumePersistentZipJob') {
         const paused = message.action === 'pausePersistentZipJob';

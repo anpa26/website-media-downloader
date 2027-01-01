@@ -16,7 +16,57 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-async function handleFetchDownload(url, filename, originalRequest = null, providedId = null, isResuming = false, isManualResume = false, providedResumeOffset = null, providedMediaType = null) {
+
+function gawePemeriksaMp4() {
+    let sisaKothak = 0;
+    let sirah = new Uint8Array(0);
+    let onoMoov = false;
+    let onoMdat = false;
+    let rusak = false;
+    return {
+        tambah(data) {
+            let pos = 0;
+            while (pos < data.length && !rusak) {
+                if (sisaKothak > 0) {
+                    const jupuk = Math.min(sisaKothak, data.length - pos);
+                    sisaKothak -= jupuk;
+                    pos += jupuk;
+                    continue;
+                }
+                const butuh = sirah.length < 8 ? 8 : 16;
+                const jupuk = Math.min(butuh - sirah.length, data.length - pos);
+                const gabung = new Uint8Array(sirah.length + jupuk);
+                gabung.set(sirah);
+                gabung.set(data.subarray(pos, pos + jupuk), sirah.length);
+                sirah = gabung;
+                pos += jupuk;
+                if (sirah.length < 8) break;
+                let ukuran = new DataView(sirah.buffer).getUint32(0);
+                const jinis = String.fromCharCode(sirah[4], sirah[5], sirah[6], sirah[7]);
+                if (ukuran === 1) {
+                    if (sirah.length < 16) break;
+                    ukuran = Number(new DataView(sirah.buffer).getBigUint64(8));
+                }
+                if (ukuran === 0) {
+                    sisaKothak = Infinity;
+                } else if (ukuran < sirah.length) {
+                    rusak = true;
+                    return;
+                } else {
+                    sisaKothak = ukuran - sirah.length;
+                }
+                if (jinis === 'moov') onoMoov = true;
+                if (jinis === 'mdat') onoMdat = true;
+                sirah = new Uint8Array(0);
+            }
+        },
+        utuh() {
+            return !rusak && onoMoov && onoMdat && sirah.length === 0 && (sisaKothak === 0 || sisaKothak === Infinity);
+        }
+    };
+}
+
+async function handleFetchDownload(url, filename, originalRequest = null, providedId = null, isResuming = false, isManualResume = false, providedResumeOffset = null, providedMediaType = null, percobaanOtomatis = 0) {
     providedResumeOffset = parseInt(providedResumeOffset) || 0;
     const settings = await browser.storage.local.get(['speed-boost', 'speed-boost-resume', 'connections', 'fetch-notification']);
     const speedBoostEnabled = settings['speed-boost'] === '1';
@@ -215,6 +265,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         await saveDownloadState(downloadId, activeDownloads.get(downloadId));
 
         const infoBeforeLoop = activeDownloads.get(downloadId);
+        const pemeriksaMp4 = currentResumeOffset === 0 && (/\.(mp4|m4v|m4a|mov)(?:$|[?#])/i.test(filename || url) || /video\/mp4|audio\/mp4|video\/quicktime/.test(contentType || '')) ? gawePemeriksaMp4() : null;
         const reader = response.body.getReader();
         let loaded = currentResumeOffset;
         let lastReportTime = 0;
@@ -259,6 +310,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
                 reader.cancel();
                 break;
             }
+            if (pemeriksaMp4) pemeriksaMp4.tambah(value);
             currentBuffer.push(value);
             currentBufferSize += value.length;
             loaded += value.length;
@@ -304,6 +356,16 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
         const itemSakwiseLoop = activeDownloads.get(downloadId);
         if (!itemSakwiseLoop || itemSakwiseLoop.isPaused) return;
 
+        if (total > 0 && loaded !== total) {
+            const galatOraFull = new Error(`Download incomplete: ${loaded} of ${total} bytes`);
+            galatOraFull.oraFull = true;
+            throw galatOraFull;
+        }
+        if (pemeriksaMp4 && !pemeriksaMp4.utuh()) {
+            const galatOraFull = new Error('Download incomplete: MP4 index is missing or truncated');
+            galatOraFull.oraFull = true;
+            throw galatOraFull;
+        }
         if (total <= 0) total = loaded;
 
 
@@ -364,6 +426,23 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             }
         }
     } catch (error) {
+        const butirSaiki = activeDownloads.get(downloadId);
+        const isoBaleni = percobaanOtomatis < 3 && butirSaiki && !butirSaiki.isPaused && error.message !== 'Cancelled' && (error.oraFull || error.name === 'TypeError' || butirSaiki.gagalKarenaMacet || /Server error: (408|425|429|5\d\d)/.test(error.message || ''));
+        if (isoBaleni) {
+            butirSaiki.isPaused = true;
+            butirSaiki.recoveryState = 'retrying';
+            butirSaiki.status = 'retrying';
+            await saveDownloadState(downloadId, butirSaiki).catch(() => {});
+            browser.runtime.sendMessage({ action: 'downloadProgress', id: downloadId, url: url, loaded: parseInt(butirSaiki.loaded) || 0, total: parseInt(butirSaiki.total) || 0, isParallel: false, isPaused: false, status: 'downloading' }).catch(() => {});
+            setTimeout(() => {
+                const butir = activeDownloads.get(downloadId);
+                if (!butir || !butir.isPaused || butir.recoveryState !== 'retrying') return;
+                butir.isPaused = false;
+                butir.recoveryState = 'downloading';
+                handleFetchDownload(url, filename, originalRequest, downloadId, true, false, 0, providedMediaType, percobaanOtomatis + 1);
+            }, 1000 * (percobaanOtomatis + 1));
+            return;
+        }
         if (showNotif) {
             try {
                 browser.notifications.clear(downloadId);
@@ -405,7 +484,7 @@ async function handleFetchDownload(url, filename, originalRequest = null, provid
             return;
         }
 
-        if (isResuming && activeDownloads.has(downloadId)) {
+        if (isResuming && percobaanOtomatis === 0 && activeDownloads.has(downloadId)) {
             const item = activeDownloads.get(downloadId);
             item.isPaused = true;
             updateActiveDownloadsBadge().catch(() => {});

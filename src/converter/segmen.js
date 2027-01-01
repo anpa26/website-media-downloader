@@ -82,7 +82,31 @@ async function waitForSegmentPause(pauseKey, checkCancel) {
   }
 }
 
-async function fetchSegmentWithRetry(url, options, checkCancel, pauseKey = null, maxAttempts = 6) {
+
+function gawePengawasSegmen(signalNjaba, watesMacet = 10000) {
+  const pengawas = new AbortController();
+  let wektu = null;
+  const uripno = () => {
+    clearTimeout(wektu);
+    wektu = setTimeout(() => pengawas.abort(new Error("Segment download stalled")), watesMacet);
+  };
+  const terusno = () => pengawas.abort(signalNjaba.reason);
+  if (signalNjaba) {
+    if (signalNjaba.aborted) terusno();
+    else signalNjaba.addEventListener("abort", terusno, { once: true });
+  }
+  uripno();
+  return {
+    signal: pengawas.signal,
+    onoData: uripno,
+    rampung: () => {
+      clearTimeout(wektu);
+      if (signalNjaba) signalNjaba.removeEventListener("abort", terusno);
+    }
+  };
+}
+
+async function fetchSegmentWithRetry(url, options, checkCancel, pauseKey = null, maxAttempts = 3) {
   throwIfSegmentFatal(pauseKey);
   let lastError;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -90,14 +114,20 @@ async function fetchSegmentWithRetry(url, options, checkCancel, pauseKey = null,
     try {
       await waitForSegmentPause(pauseKey, checkCancel);
       await waitForStreamCooldown(checkCancel, pauseKey);
-      const response = await fetchWithCache(url, { ...options, signal: options?.signal || AbortSignal.timeout(60000) });
+      const pengawas = gawePengawasSegmen(options?.signal, 15000);
+      let response;
+      try {
+        response = await fetchWithCache(url, { ...options, signal: pengawas.signal });
+      } finally {
+        pengawas.rampung();
+      }
       if (response.ok) return response;
       const error = new Error(`HTTP ${response.status} while downloading segment: ${url}`);
       error.status = response.status;
       error.response = response;
       throw error;
     } catch (error) {
-      if (error?.message === "Cancelled" || error?.name === "AbortError" || checkCancel?.()) {
+      if (error?.message === "Cancelled" || checkCancel?.() || (error?.name === "AbortError" && options?.signal?.aborted)) {
         throw new Error("Cancelled");
       }
       lastError = error;
@@ -114,36 +144,58 @@ async function fetchSegmentWithRetry(url, options, checkCancel, pauseKey = null,
   throw lastError || new Error(`Failed to download segment: ${url}`);
 }
 
-async function fetchSegmentBufferWithRetry(url, options, checkCancel, pauseKey = null, maxAttempts = 6) {
+async function fetchSegmentBufferWithRetry(url, options, checkCancel, pauseKey = null, maxAttempts = 3) {
   throwIfSegmentFatal(pauseKey);
   let lastError;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     if (checkCancel?.()) throw new Error("Cancelled");
+    let pengawas = null;
     try {
       await waitForStreamCooldown(checkCancel, pauseKey);
-      const response = await fetchWithCache(url, { ...options, signal: options?.signal || AbortSignal.timeout(60000) });
+      pengawas = gawePengawasSegmen(options?.signal, 10000);
+      let response;
+      try {
+        response = await fetchWithCache(url, { ...options, signal: pengawas.signal });
+      } catch (galatFetch) {
+        pengawas.rampung();
+        throw galatFetch;
+      }
       if (!response.ok) {
         const error = new Error(`HTTP ${response.status} while downloading segment: ${url}`);
         error.status = response.status;
         error.response = response;
         throw error;
       }
-      if (!response.body) return await response.arrayBuffer();
+      const dikarepno = Number(response.headers.get("content-length")) || 0;
+      if (!response.body) {
+        try {
+          const kabeh = await response.arrayBuffer();
+          if (dikarepno > 0 && kabeh.byteLength !== dikarepno) throw new Error(`Segment incomplete: ${kabeh.byteLength} of ${dikarepno} bytes: ${url}`);
+          return kabeh;
+        } finally {
+          pengawas.rampung();
+        }
+      }
       const reader = response.body.getReader();
       const chunks = [];
       let total = 0;
       while (true) {
         await waitForSegmentPause(pauseKey, checkCancel);
+        pengawas.onoData();
         const { done, value } = await reader.read();
         if (done) break;
+        pengawas.onoData();
         chunks.push(value); total += value.byteLength;
       }
+      pengawas.rampung();
+      if (dikarepno > 0 && total !== dikarepno) throw new Error(`Segment incomplete: ${total} of ${dikarepno} bytes: ${url}`);
       const result = new Uint8Array(total);
       let offset = 0;
       for (const chunk of chunks) { result.set(chunk, offset); offset += chunk.byteLength; }
       return result.buffer;
     } catch (error) {
-      if (error?.message === "Cancelled" || error?.name === "AbortError" || checkCancel?.()) throw new Error("Cancelled");
+      try { pengawas?.rampung(); } catch (_) {}
+      if (error?.message === "Cancelled" || checkCancel?.() || (error?.name === "AbortError" && options?.signal?.aborted)) throw new Error("Cancelled");
       lastError = error;
       const status = Number(error?.status || 0);
       const retryable = status === 0 || status === 408 || status === 425 || status === 429 || status >= 500;

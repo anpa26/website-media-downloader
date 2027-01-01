@@ -228,7 +228,7 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
 
   const mpdBase = mpdUrl.substring(0, mpdUrl.lastIndexOf("/") + 1);
   const mpdFilename = customFilename || getFileName(mpdUrl);
-  const baseName = mpdFilename.replace(/\.mpd$/i, "");
+  const baseName = mpdFilename.replace(/\.(mpd|mp4|m4a|mp3|webm|mkv|mov)$/i, "");
 
   const isSegmentBaseOnly =
   (!!chosenVideoRep || !!chosenAudioRep) &&
@@ -296,6 +296,9 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
       try { reader.cancel(); } catch (e) { }
       if (err?.message === "Cancelled") throw err;
       throw new Error(`Error reading response stream: ${err?.message || err}`);
+    }
+    if (contentLength > 0 && received !== contentLength) {
+      throw new Error(`Segment incomplete: ${received} of ${contentLength} bytes: ${url}`);
     }
 
     return new Blob(chunks);
