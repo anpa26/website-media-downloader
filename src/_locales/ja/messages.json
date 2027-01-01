@@ -48,22 +48,6 @@
     "message": "再インストール済み",
     "description": "Button to confirm reinstallation"
   },
-  "welcomeTitle": {
-    "message": "この拡張機能を初めて使いますか？",
-    "description": "Welcome popup title"
-  },
-  "welcomeDescription": {
-    "message": "メディアを正しく検出できるよう、この拡張機能の使い方を学んで、何も表示されないときに困らないようにしましょう。",
-    "description": "Welcome popup description text"
-  },
-  "welcomeLearnBtn": {
-    "message": "機能を学ぶ",
-    "description": "Welcome popup learn button"
-  },
-  "welcomeDismissBtn": {
-    "message": "スキップ",
-    "description": "Welcome popup dismiss button"
-  },
   "embedSubtitlesMkvTitle": {
     "message": "字幕の埋め込み (YouTube)",
     "description": "Setting title for embedding all subtitle tracks"

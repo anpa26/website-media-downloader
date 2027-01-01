@@ -48,22 +48,6 @@
     "message": "Sudah Reinstall",
     "description": "Button to confirm reinstallation"
   },
-  "welcomeTitle": {
-    "message": "Baru menggunakan extension ini?",
-    "description": "Welcome popup title"
-  },
-  "welcomeDescription": {
-    "message": "Pelajari cara menggunakan extension ini dengan benar agar media dapat terdeteksi dan tidak bingung saat tidak ada yang muncul.",
-    "description": "Welcome popup description text"
-  },
-  "welcomeLearnBtn": {
-    "message": "Pelajari Fitur Sekarang",
-    "description": "Welcome popup learn button"
-  },
-  "welcomeDismissBtn": {
-    "message": "Lewati",
-    "description": "Welcome popup dismiss button"
-  },
   "actionTitle": {
     "message": "Unduh media",
     "description": "The contents of the context menu when hovering over the extension icon."

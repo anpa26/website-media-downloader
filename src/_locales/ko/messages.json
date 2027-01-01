@@ -48,22 +48,6 @@
     "message": "이미 재설치함",
     "description": "Button to confirm reinstallation"
   },
-  "welcomeTitle": {
-    "message": "이 확장 프로그램이 처음이신가요?",
-    "description": "Welcome popup title"
-  },
-  "welcomeDescription": {
-    "message": "미디어가 제대로 감지되고 아무것도 표시되지 않을 때 당황하지 않도록 이 확장 프로그램의 올바른 사용법을 배워보세요.",
-    "description": "Welcome popup description text"
-  },
-  "welcomeLearnBtn": {
-    "message": "기능 알아보기",
-    "description": "Welcome popup learn button"
-  },
-  "welcomeDismissBtn": {
-    "message": "건너뛰기",
-    "description": "Welcome popup dismiss button"
-  },
   "embedSubtitlesMkvTitle": {
     "message": "자막 삽입 (YouTube)",
     "description": "Setting title for embedding all subtitle tracks"

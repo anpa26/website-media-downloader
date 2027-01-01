@@ -48,22 +48,6 @@
     "message": "Bereits neu installiert",
     "description": "Button to confirm reinstallation"
   },
-  "welcomeTitle": {
-    "message": "Neu bei dieser Erweiterung?",
-    "description": "Welcome popup title"
-  },
-  "welcomeDescription": {
-    "message": "Lerne, wie du diese Erweiterung richtig verwendest, damit Medien erkannt werden und du nicht verwirrt bist, wenn nichts angezeigt wird.",
-    "description": "Welcome popup description text"
-  },
-  "welcomeLearnBtn": {
-    "message": "Funktionen entdecken",
-    "description": "Welcome popup learn button"
-  },
-  "welcomeDismissBtn": {
-    "message": "Überspringen",
-    "description": "Welcome popup dismiss button"
-  },
   "embedSubtitlesMkvTitle": {
     "message": "Untertitel einbetten (YouTube)",
     "description": "Setting title for embedding all subtitle tracks"

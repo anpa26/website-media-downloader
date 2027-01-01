@@ -656,7 +656,6 @@
             '#history-list',
             '#settings-container',
             '#downloads-list',
-            '#welcome-overlay',
             '#reinstall-overlay'
         ];
         for (const sel of keySelectors) {
@@ -789,7 +788,6 @@
                     'history-list',
                     'settings-container',
                     'downloads-list',
-                    'welcome-overlay',
                     'reinstall-overlay',
                     'update-notification',
                     'settings-apply-bar'

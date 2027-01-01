@@ -48,22 +48,6 @@
     "message": "تمت إعادة التثبيت بالفعل",
     "description": "Button to confirm reinstallation"
   },
-  "welcomeTitle": {
-    "message": "هل أنت جديد على هذا الامتداد؟",
-    "description": "Welcome popup title"
-  },
-  "welcomeDescription": {
-    "message": "تعلم كيفية استخدام هذا الامتداد بشكل صحيح حتى يمكن اكتشاف الوسائط ولا تشعر بالحيرة عندما لا يظهر شيء.",
-    "description": "Welcome popup description text"
-  },
-  "welcomeLearnBtn": {
-    "message": "تعلم الميزات",
-    "description": "Welcome popup learn button"
-  },
-  "welcomeDismissBtn": {
-    "message": "تخطي",
-    "description": "Welcome popup dismiss button"
-  },
   "embedSubtitlesMkvTitle": {
     "message": "دمج الترجمات (يوتيوب)",
     "description": "Setting title for embedding all subtitle tracks"
