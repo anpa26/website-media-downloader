@@ -627,7 +627,7 @@
     "message": "Einstellungskonfiguration"
   },
   "settingsBackupExplain": {
-    "message": "Exportieren oder importieren Sie Ihre Erweiterungseinstellungen. Konten, Downloadverlauf und temporäre Daten sind nicht enthalten."
+    "message": "Exportieren, importieren oder setzen Sie Ihre Erweiterungseinstellungen zurück. Konten, Downloadverlauf und temporäre Daten sind nicht enthalten."
   },
   "exportSettingsButton": {
     "message": "Exportieren"
@@ -662,6 +662,26 @@
   },
   "settingsImportNoSettings": {
     "message": "Die Datei enthält keine unterstützten Einstellungen"
+  },
+  "resetSettingsButton": {
+    "message": "Auf Standard zurücksetzen"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "Einstellungen zurücksetzen?"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "Alle Einstellungen werden auf ihre Standardwerte zurückgesetzt. Dies kann nicht rückgängig gemacht werden."
+  },
+  "settingsResetSuccess": {
+    "message": "Einstellungen auf Standard zurückgesetzt!"
+  },
+  "settingsResetError": {
+    "message": "Einstellungen konnten nicht zurückgesetzt werden: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "Löschen",
@@ -984,6 +1004,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "Das ausgewählte Medium ist ein MPEG-DASH-Stream. Die Video- und Audiospuren werden heruntergeladen und in einer einzigen MP4-Datei zusammengeführt.",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "Das ausgewählte Medium ist ein MPEG-DASH-Stream. Die Video- und Audiospuren werden heruntergeladen und in einer einzigen TS-Datei zusammengeführt.",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "Getrennte Audio- und Videodateien für \"$BASENAME$\" heruntergeladen.",

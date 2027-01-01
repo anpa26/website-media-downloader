@@ -627,7 +627,7 @@
     "message": "設定の構成"
   },
   "settingsBackupExplain": {
-    "message": "拡張機能の設定をエクスポートまたはインポートします。アカウント、ダウンロード履歴、一時データは含まれません。"
+    "message": "拡張機能の設定をエクスポート、インポート、またはリセットします。アカウント、ダウンロード履歴、一時データは含まれません。"
   },
   "exportSettingsButton": {
     "message": "エクスポート"
@@ -662,6 +662,26 @@
   },
   "settingsImportNoSettings": {
     "message": "ファイルに対応する設定が含まれていません"
+  },
+  "resetSettingsButton": {
+    "message": "デフォルトに戻す"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "設定をリセットしますか？"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "すべての設定がデフォルトに戻ります。この操作は元に戻せません。"
+  },
+  "settingsResetSuccess": {
+    "message": "設定をデフォルトに戻しました！"
+  },
+  "settingsResetError": {
+    "message": "設定のリセットに失敗しました: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "消去",
@@ -984,6 +1004,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "選択されたメディアはMPEG-DASHストリームです。ビデオとオーディオのトラックがダウンロードされ、単一のMP4ファイルに結合されます。",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "選択されたメディアはMPEG-DASHストリームです。ビデオとオーディオのトラックがダウンロードされ、単一のTSファイルに結合されます。",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "\"$BASENAME$\" の個別のオーディオおよびビデオファイルをダウンロードしました。",

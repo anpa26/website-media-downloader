@@ -622,7 +622,7 @@
     "message": "إعدادات التكوين"
   },
   "settingsBackupExplain": {
-    "message": "تصدير إعدادات الإضافة أو استيرادها. لا يتم تضمين الحسابات وسجل التنزيل والبيانات المؤقتة."
+    "message": "تصدير إعدادات الإضافة أو استيرادها أو إعادة تعيينها. لا يتم تضمين الحسابات وسجل التنزيل والبيانات المؤقتة."
   },
   "exportSettingsButton": {
     "message": "تصدير"
@@ -657,6 +657,26 @@
   },
   "settingsImportNoSettings": {
     "message": "لا يحتوي الملف على إعدادات مدعومة"
+  },
+  "resetSettingsButton": {
+    "message": "إعادة تعيين الإعدادات"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "إعادة تعيين الإعدادات؟"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "ستعود جميع الإعدادات إلى قيمها الافتراضية. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "settingsResetSuccess": {
+    "message": "تمت إعادة تعيين الإعدادات إلى القيم الافتراضية!"
+  },
+  "settingsResetError": {
+    "message": "فشل إعادة تعيين الإعدادات: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "مسح",
@@ -979,6 +999,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "الوسائط المحددة هي بث MPEG-DASH. سيتم تنزيل مسارات الفيديو والصوت ودمجها في ملف MP4 واحد.",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "الوسائط المحددة هي بث MPEG-DASH. سيتم تنزيل مسارات الفيديو والصوت ودمجها في ملف TS واحد.",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "تم تنزيل ملفات الصوت والفيديو المنفصلة لـ \"$BASENAME$\".",

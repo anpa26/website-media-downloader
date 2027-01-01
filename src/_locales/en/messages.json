@@ -627,7 +627,7 @@
     "message": "Settings configuration"
   },
   "settingsBackupExplain": {
-    "message": "Export or import your extension settings. Accounts, download history, and temporary data are not included."
+    "message": "Export, import, or reset your extension settings. Accounts, download history, and temporary data are not included."
   },
   "exportSettingsButton": {
     "message": "Export"
@@ -662,6 +662,26 @@
   },
   "settingsImportNoSettings": {
     "message": "The file contains no supported settings"
+  },
+  "resetSettingsButton": {
+    "message": "Reset to defaults"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "Reset settings?"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "All settings will return to their defaults. This cannot be undone."
+  },
+  "settingsResetSuccess": {
+    "message": "Settings reset to defaults!"
+  },
+  "settingsResetError": {
+    "message": "Failed to reset settings: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "Clear",
@@ -984,6 +1004,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "Selected media is an MPEG-DASH stream. The video and audio tracks will be downloaded and merged into a single MP4 file.",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "Selected media is an MPEG-DASH stream. The video and audio tracks will be downloaded and merged into a single TS file.",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "Downloaded separate audio and video files for \"$BASENAME$\".",

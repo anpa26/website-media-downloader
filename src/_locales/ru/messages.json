@@ -622,7 +622,7 @@
     "message": "Конфигурация настроек"
   },
   "settingsBackupExplain": {
-    "message": "Экспортируйте или импортируйте настройки расширения. Учётные записи, история загрузок и временные данные не включаются."
+    "message": "Экспортируйте, импортируйте или сбрасывайте настройки расширения. Учётные записи, история загрузок и временные данные не включаются."
   },
   "exportSettingsButton": {
     "message": "Экспортировать"
@@ -657,6 +657,26 @@
   },
   "settingsImportNoSettings": {
     "message": "Файл не содержит поддерживаемых настроек"
+  },
+  "resetSettingsButton": {
+    "message": "Сбросить настройки"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "Сбросить настройки?"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "Все настройки вернутся к значениям по умолчанию. Это действие нельзя отменить."
+  },
+  "settingsResetSuccess": {
+    "message": "Настройки сброшены к значениям по умолчанию!"
+  },
+  "settingsResetError": {
+    "message": "Не удалось сбросить настройки: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "Очистить",
@@ -979,6 +999,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "Выбранный медиафайл представляет собой поток MPEG-DASH. Видео- и аудиодорожки будут загружены и объединены в один файл MP4.",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "Выбранный медиафайл представляет собой поток MPEG-DASH. Видео- и аудиодорожки будут загружены и объединены в один файл TS.",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "Скачаны отдельные файлы аудио и видео для «$BASENAME$».",

@@ -599,7 +599,7 @@
     "message": "Konfigurasi pengaturan"
   },
   "settingsBackupExplain": {
-    "message": "Ekspor atau impor pengaturan ekstensi Anda. Akun, riwayat unduhan, dan data sementara tidak disertakan."
+    "message": "Ekspor, impor, atau reset pengaturan ekstensi Anda. Akun, riwayat unduhan, dan data sementara tidak disertakan."
   },
   "exportSettingsButton": {
     "message": "Ekspor"
@@ -634,6 +634,26 @@
   },
   "settingsImportNoSettings": {
     "message": "File tidak berisi pengaturan yang didukung"
+  },
+  "resetSettingsButton": {
+    "message": "Reset ke bawaan"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "Reset pengaturan?"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "Semua pengaturan akan kembali ke nilai bawaan. Tindakan ini tidak dapat dibatalkan."
+  },
+  "settingsResetSuccess": {
+    "message": "Pengaturan berhasil direset ke bawaan!"
+  },
+  "settingsResetError": {
+    "message": "Gagal mereset pengaturan: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "Hapus",
@@ -956,6 +976,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "Media yang dipilih adalah stream MPEG-DASH. Aliran video dan audio akan diunduh dan digabungkan menjadi file MP4 tunggal.",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "Media yang dipilih adalah stream MPEG-DASH. Aliran video dan audio akan diunduh dan digabungkan menjadi file TS tunggal.",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "Berhasil mengunduh file audio dan video terpisah untuk \"$BASENAME$\".",

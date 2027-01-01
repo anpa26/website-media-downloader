@@ -627,7 +627,7 @@
     "message": "Configuration des paramètres"
   },
   "settingsBackupExplain": {
-    "message": "Exportez ou importez les paramètres de l’extension. Les comptes, l’historique des téléchargements et les données temporaires ne sont pas inclus."
+    "message": "Exportez, importez ou réinitialisez les paramètres de l’extension. Les comptes, l’historique des téléchargements et les données temporaires ne sont pas inclus."
   },
   "exportSettingsButton": {
     "message": "Exporter"
@@ -662,6 +662,26 @@
   },
   "settingsImportNoSettings": {
     "message": "Le fichier ne contient aucun paramètre pris en charge"
+  },
+  "resetSettingsButton": {
+    "message": "Réinitialiser"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "Réinitialiser les paramètres ?"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "Tous les paramètres reviendront à leurs valeurs par défaut. Cette action est irréversible."
+  },
+  "settingsResetSuccess": {
+    "message": "Paramètres réinitialisés !"
+  },
+  "settingsResetError": {
+    "message": "Échec de la réinitialisation des paramètres : $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "Effacer",
@@ -984,6 +1004,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "Le média sélectionné est un flux MPEG-DASH. Les pistes vidéo et audio seront téléchargées et fusionnées dans un seul fichier MP4.",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "Le média sélectionné est un flux MPEG-DASH. Les pistes vidéo et audio seront téléchargées et fusionnées dans un seul fichier TS.",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "Fichiers audio et vidéo séparés téléchargés pour \"$BASENAME$\".",

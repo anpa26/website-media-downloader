@@ -639,7 +639,7 @@
     "message": "Configuración de ajustes"
   },
   "settingsBackupExplain": {
-    "message": "Exporta o importa los ajustes de tu extensión. No se incluyen las cuentas, el historial de descargas ni los datos temporales."
+    "message": "Exporta, importa o restablece los ajustes de tu extensión. No se incluyen las cuentas, el historial de descargas ni los datos temporales."
   },
   "exportSettingsButton": {
     "message": "Exportar"
@@ -674,6 +674,26 @@
   },
   "settingsImportNoSettings": {
     "message": "El archivo no contiene ajustes compatibles"
+  },
+  "resetSettingsButton": {
+    "message": "Restablecer ajustes"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "¿Restablecer los ajustes?"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "Todos los ajustes volverán a sus valores predeterminados. Esta acción no se puede deshacer."
+  },
+  "settingsResetSuccess": {
+    "message": "¡Ajustes restablecidos!"
+  },
+  "settingsResetError": {
+    "message": "No se pudieron restablecer los ajustes: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "Limpiar",
@@ -996,6 +1016,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "El medio seleccionado es una transmisión MPEG-DASH. Las pistas de video y audio se descargarán y se unirán en un solo archivo MP4.",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "El medio seleccionado es una transmisión MPEG-DASH. Las pistas de video y audio se descargarán y se unirán en un solo archivo TS.",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "Se descargaron archivos de audio y video por separado para \"$BASENAME$\".",

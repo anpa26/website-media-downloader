@@ -55,13 +55,83 @@ async function importSettingsConfiguration(event) {
     }
 }
 
+function takonKonfirmasiResetSetelan() {
+    return new Promise((rampung) => {
+        let wisDiputus = false;
+        const putus = (asil) => {
+            if (wisDiputus) return;
+            wisDiputus = true;
+            rampung(asil);
+        };
+        const dialog = document.createElement('mdui-dialog');
+        dialog.headline = browser.i18n.getMessage('settingsResetConfirmTitle') || 'Reset settings?';
+        dialog.closeOnOverlayClick = true;
+        dialog.closeOnEsc = true;
+        const katrangan = document.createElement('div');
+        katrangan.setAttribute('slot', 'description');
+        katrangan.style.whiteSpace = 'pre-wrap';
+        katrangan.textContent = browser.i18n.getMessage('settingsResetConfirmMessage') || 'All settings will return to their defaults. This cannot be undone.';
+        dialog.appendChild(katrangan);
+        const tombolBatal = document.createElement('mdui-button');
+        tombolBatal.variant = 'text';
+        tombolBatal.slot = 'action';
+        tombolBatal.textContent = browser.i18n.getMessage('confirmCancelButton') || 'Cancel';
+        tombolBatal.addEventListener('click', () => {
+            putus(false);
+            dialog.open = false;
+        });
+        dialog.appendChild(tombolBatal);
+        const tombolReset = document.createElement('mdui-button');
+        tombolReset.variant = 'tonal';
+        tombolReset.slot = 'action';
+        tombolReset.id = 'reset-settings-confirm';
+        tombolReset.textContent = browser.i18n.getMessage('resetSettingsButton') || 'Reset to defaults';
+        tombolReset.addEventListener('click', () => {
+            putus(true);
+            dialog.open = false;
+        });
+        dialog.appendChild(tombolReset);
+        dialog.addEventListener('closed', () => {
+            putus(false);
+            dialog.remove();
+        });
+        document.body.appendChild(dialog);
+        dialog.open = true;
+    });
+}
+
+async function resetSetelanMenyangBawaan() {
+    const wisYakin = await takonKonfirmasiResetSetelan();
+    if (!wisYakin) return;
+    await browser.storage.local.remove([...SETTINGS_KEYS, 'clean-view']);
+    pendingChanges = {};
+    const applyBar = document.getElementById('settings-apply-bar');
+    if (applyBar) applyBar.style.display = 'none';
+    await initializeSettings();
+    if (typeof applySettingsLayout === 'function' && typeof bacaTataLetakTersimpen === 'function') {
+        const tataLetakBawaan = await bacaTataLetakTersimpen();
+        applySettingsLayout(tataLetakBawaan);
+        window.tataLetakSetelanAktif = tataLetakBawaan;
+    }
+    if (typeof initTheme === 'function') await initTheme();
+    if (typeof applyHeaderAndBottomBarDesign === 'function') {
+        applyHeaderAndBottomBarDesign(NILAI_BAWAAN_PILIHAN['top-header-design'], NILAI_BAWAAN_PILIHAN['bottom-bar-design']);
+    }
+    document.documentElement.style.zoom = NILAI_BAWAAN_PILIHAN['ui-scale'];
+    showSettingsMessage('settingsResetSuccess', 'Settings reset to defaults!');
+}
+
 function setupSettingsConfigurationControls() {
     const exportButton = document.getElementById('export-settings');
     const importButton = document.getElementById('import-settings');
     const importInput = document.getElementById('import-settings-input');
+    const resetButton = document.getElementById('reset-settings');
     if (!exportButton || !importButton || !importInput || exportButton.dataset.ready === '1') return;
     exportButton.dataset.ready = '1';
     exportButton.addEventListener('click', () => exportSettingsConfiguration().catch(error => showSettingsMessage('settingsExportError', `Failed to export settings: ${error.message}`, [error.message])));
     importButton.addEventListener('click', () => importInput.click());
     importInput.addEventListener('change', importSettingsConfiguration);
+    if (resetButton) {
+        resetButton.addEventListener('click', () => resetSetelanMenyangBawaan().catch(error => showSettingsMessage('settingsResetError', `Failed to reset settings: ${error.message}`, [error.message])));
+    }
 }

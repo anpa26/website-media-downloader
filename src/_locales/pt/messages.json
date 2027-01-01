@@ -627,7 +627,7 @@
     "message": "Configuração das definições"
   },
   "settingsBackupExplain": {
-    "message": "Exporte ou importe as definições da extensão. Contas, histórico de downloads e dados temporários não são incluídos."
+    "message": "Exporte, importe ou reponha as definições da extensão. Contas, histórico de downloads e dados temporários não são incluídos."
   },
   "exportSettingsButton": {
     "message": "Exportar"
@@ -662,6 +662,26 @@
   },
   "settingsImportNoSettings": {
     "message": "O ficheiro não contém definições suportadas"
+  },
+  "resetSettingsButton": {
+    "message": "Repor predefinições"
+  },
+  "settingsResetConfirmTitle": {
+    "message": "Repor as definições?"
+  },
+  "settingsResetConfirmMessage": {
+    "message": "Todas as definições voltarão aos valores predefinidos. Esta ação não pode ser anulada."
+  },
+  "settingsResetSuccess": {
+    "message": "Definições repostas!"
+  },
+  "settingsResetError": {
+    "message": "Falha ao repor as definições: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
   },
   "clearHistoryButton": {
     "message": "Limpar",
@@ -984,6 +1004,10 @@
   "mpdDownloadMergeExplainSnackbar": {
     "message": "A mídia selecionada é uma transmissão MPEG-DASH. As faixas de vídeo e áudio serão baixadas e mescladas em um único arquivo MP4.",
     "description": "Explanation shown in a snackbar when starting an MPD download to be merged into MP4."
+  },
+  "mpdDownloadMergeTsExplainSnackbar": {
+    "message": "A mídia selecionada é uma transmissão MPEG-DASH. As faixas de vídeo e áudio serão baixadas e mescladas em um único arquivo TS.",
+    "description": "Explanation shown in a snackbar when starting an MPD download to be merged into TS."
   },
   "splitAudioVideoDownloadCompleteSuccess": {
     "message": "Arquivos de áudio e vídeo separados baixados para \\\"$BASENAME$\\\".",
