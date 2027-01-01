@@ -342,7 +342,9 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
 
       let finalResult;
       if (container === 'fmp4') {
-        finalResult = { blob: new Blob(filteredChunks, { type: "video/mp4" }), ext: '.mp4' };
+        const blobMentah = new Blob(filteredChunks, { type: "video/mp4" });
+        const blobRapi = typeof rapiknoMp4Seek === 'function' ? await rapiknoMp4Seek(blobMentah) : blobMentah;
+        finalResult = { blob: blobRapi || blobMentah, ext: '.mp4' };
       } else {
         const convertPref = await browser.storage.local.get('stream-to-mp4');
         const shouldConvert = convertPref['stream-to-mp4'] !== '0' && !tanpaTransmux;

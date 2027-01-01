@@ -350,7 +350,7 @@ async function downloadAndMuxYoutube(videoUrl, audioUrl, filename, downloadMetho
             }
         }
 
-        ffmpegArgs.push(outputFile);
+        ffmpegArgs.push("-movflags", "+faststart", outputFile);
 
         const exitCode = await libav.ffmpeg(ffmpegArgs);
 

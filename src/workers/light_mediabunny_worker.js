@@ -48,7 +48,7 @@ function createProgressReporter(conversions) {
 async function runMux(message) {
     const { ALL_FORMATS, BlobSource, BufferTarget, Conversion, Input, Mp4OutputFormat, Output } = Mediabunny;
     const inputs = [];
-    const output = new Output({ format: new Mp4OutputFormat(), target: new BufferTarget() });
+    const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
     activeOutputs.add(output);
     try {
         const videoInput = new Input({ source: new BlobSource(new Blob([message.videoBuffer])), formats: ALL_FORMATS });
@@ -87,7 +87,7 @@ async function runMux(message) {
 async function runEmbed(message) {
     const { ALL_FORMATS, BlobSource, BufferTarget, Conversion, Input, Mp4OutputFormat, Output } = Mediabunny;
     const input = new Input({ source: new BlobSource(new Blob([message.videoBuffer])), formats: ALL_FORMATS });
-    const output = new Output({ format: new Mp4OutputFormat(), target: new BufferTarget() });
+    const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
     activeOutputs.add(output);
     try {
         const conversion = await Conversion.init({

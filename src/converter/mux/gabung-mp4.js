@@ -76,12 +76,13 @@ async function gabungkanVideoAudioKeMp4(vBlob, aBlob, extVideo, extAudio) {
         if (aBlob) ffmpegArgs.push("-i", berkasAudio);
 
         if (vBlob && aBlob) {
-            ffmpegArgs.push("-c:v", "copy", "-c:a", "copy", "output.mp4");
+            ffmpegArgs.push("-c:v", "copy", "-c:a", "copy");
         } else if (vBlob) {
-            ffmpegArgs.push("-c:v", "copy", "output.mp4");
+            ffmpegArgs.push("-c:v", "copy");
         } else if (aBlob) {
-            ffmpegArgs.push("-c:a", "copy", "output.mp4");
+            ffmpegArgs.push("-c:a", "copy");
         }
+        ffmpegArgs.push("-movflags", "+faststart", "output.mp4");
 
         const exitCode = await libavInstance.ffmpeg(ffmpegArgs);
         console.log("gabungkanVideoAudioKeMp4 LibAV ffmpeg exit code:", exitCode);
@@ -107,6 +108,66 @@ async function gabungkanVideoAudioKeMp4(vBlob, aBlob, extVideo, extAudio) {
             } catch (e) {
                 console.warn("gabungkanVideoAudioKeMp4: Failed to terminate LibAV:", e);
             }
+        }
+    }
+}
+
+async function wisRapiSeek(blob) {
+    try {
+        let posisi = 0;
+        let moovNangNgarep = false;
+        while (posisi + 8 <= blob.size) {
+            const sirah = new DataView(await blob.slice(posisi, posisi + 16).arrayBuffer());
+            let ukuran = sirah.getUint32(0);
+            const jinis = String.fromCharCode(sirah.getUint8(4), sirah.getUint8(5), sirah.getUint8(6), sirah.getUint8(7));
+            if (ukuran === 1) ukuran = sirah.getUint32(8) * 0x100000000 + sirah.getUint32(12);
+            else if (ukuran === 0) ukuran = blob.size - posisi;
+            if (!Number.isSafeInteger(ukuran) || ukuran < 8) return false;
+            if (jinis === 'moof') return false;
+            if (jinis === 'moov') moovNangNgarep = true;
+            if (jinis === 'mdat') return moovNangNgarep;
+            posisi += ukuran;
+        }
+        return false;
+    } catch (e) {
+        return false;
+    }
+}
+
+async function rapiknoMp4Seek(blob) {
+    if (!blob || !blob.size) return blob;
+    if (await wisRapiSeek(blob)) return blob;
+    let contoMesin = null;
+    try {
+        const jenengVar = 'LibAV_h264';
+        const skripMesin = 'libraries/libav.js';
+        if (!window[jenengVar] || !window[jenengVar].LibAV) {
+            const skrip = document.createElement('script');
+            skrip.src = browser.runtime.getURL(skripMesin);
+            document.head.appendChild(skrip);
+            await new Promise((tampa, tolak) => {
+                skrip.onload = () => tampa();
+                skrip.onerror = () => tolak(new Error('Mesin ora iso dimuat.'));
+            });
+        }
+        if (!window[jenengVar] || !window[jenengVar].LibAV) return blob;
+        contoMesin = await window[jenengVar].LibAV({
+            noworker: false,
+            base: browser.runtime.getURL('libraries'),
+            toImport: browser.runtime.getURL('libraries/libav.js')
+        });
+        await contoMesin.writeFile('input.mp4', new Uint8Array(await blob.arrayBuffer()));
+        const kodeMetu = await contoMesin.ffmpeg(['-y', '-i', 'input.mp4', '-map', '0', '-c', 'copy', '-movflags', '+faststart', 'output.mp4']);
+        if (kodeMetu !== 0) return blob;
+        const dataMetu = await contoMesin.readFile('output.mp4');
+        if (!dataMetu || dataMetu.byteLength < 1024) return blob;
+        return new Blob([dataMetu.buffer], { type: 'video/mp4' });
+    } catch (e) {
+        console.warn('Rapikno index MP4 gagal, berkas asli tetep disimpen:', e);
+        return blob;
+    } finally {
+        if (contoMesin) {
+            try { await contoMesin.terminate(); } catch (e) {}
         }
     }
 }

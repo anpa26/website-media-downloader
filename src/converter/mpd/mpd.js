@@ -880,7 +880,7 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
                 return;
             }
         } else if (videoBlob) {
-            finalBlob = videoBlob;
+            finalBlob = typeof rapiknoMp4Seek === 'function' ? await rapiknoMp4Seek(videoBlob) || videoBlob : videoBlob;
         } else {
             finalBlob = audioBlob;
             finalFilename = baseName + ".m4a";

@@ -18,13 +18,22 @@
 
 
 
+async function rapiknoHasilTransmux(blob) {
+  if (typeof rapiknoMp4Seek !== 'function') return blob;
+  try {
+    return await rapiknoMp4Seek(blob) || blob;
+  } catch (e) {
+    return blob;
+  }
+}
+
 async function transmuxToMp4(tsBlobs, onProgress = null) {
   console.log("Starting transmuxing with mux.js. Segments count:", tsBlobs.length);
   if (globalThis.mediaCompute?.run) {
     try {
       onProgress?.(0);
       const output = await globalThis.mediaCompute.run('transmux', { inputs: tsBlobs }, [], onProgress);
-      if (output) return { blob: new Blob([output], { type: 'video/mp4' }), ext: '.mp4' };
+      if (output) return { blob: await rapiknoHasilTransmux(new Blob([output], { type: 'video/mp4' })), ext: '.mp4' };
     } catch (error) {
       console.warn('Worker transmux failed; using the compatible fallback.', error);
     }
@@ -94,7 +103,7 @@ async function transmuxToMp4(tsBlobs, onProgress = null) {
         durationFinalizer.finish();
         console.log("Transmuxing complete. Total chunks:", mp4Chunks.length);
         onProgress?.(100);
-        resolve({ blob: new Blob(mp4Chunks, { type: 'video/mp4' }), ext: '.mp4' });
+        resolve({ blob: await rapiknoHasilTransmux(new Blob(mp4Chunks, { type: 'video/mp4' })), ext: '.mp4' });
       }
     } catch (err) {
       console.error("Transmuxing error:", err);

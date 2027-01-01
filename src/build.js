@@ -450,6 +450,11 @@ function stripLibAvCode(outDir) {
         'gabungkanVideoAudioKeMp4',
         'async function gabungkanVideoAudioKeMp4() { throw new Error("Muxing is not available in the light edition."); }'
     ).source;
+    gabung = replaceNamedFunction(
+        gabung,
+        'rapiknoMp4Seek',
+        'async function rapiknoMp4Seek(blob) { return blob; }'
+    ).source;
     fs.writeFileSync(gabungPath, gabung, 'utf8');
 
     fs.copyFileSync(

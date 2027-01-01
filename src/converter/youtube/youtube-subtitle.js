@@ -108,7 +108,9 @@ async function embedSubtitlesWithLibAV(videoBlob, subData, containerFormat, file
 
         // YouTube captions can contain a final cue with an invalid/open-ended
         // duration. Never let that subtitle extend muxing past the media input.
-        ffmpegArgs.push("-shortest", outputFile);
+        ffmpegArgs.push("-shortest");
+        if (isMp4) ffmpegArgs.push("-movflags", "+faststart");
+        ffmpegArgs.push(outputFile);
 
         if (statusInfo) statusInfo.textContent = "Embedding subtitles with LibAV...";
         const exitCode = await libav.ffmpeg(ffmpegArgs);
