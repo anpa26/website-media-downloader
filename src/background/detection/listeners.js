@@ -162,6 +162,7 @@ function initListener(skipCacheReset = false) {
             try {
                 const mType = getMediaType(details.url);
                 if (isMediaTypeDisabled(mType, cachedSettings)) return;
+                if (checkIsSegment(details.url, '', null, cachedSettings)) return;
 
                 if (details.requestHeaders) {
                     temporaryHeaderMap.set(details.requestId, details.requestHeaders);
@@ -169,7 +170,7 @@ function initListener(skipCacheReset = false) {
 
                 if (details.url.toLowerCase().includes('googlevideo.com/videoplayback')) return;
 
-                const urlMatches = detectionRegex.test(decodeURI(details.url));
+                const urlMatches = urlCocokEkstensiMedia(details.url);
 
                 if (!(urlEnabled && urlMatches)) return;
 
@@ -252,7 +253,7 @@ function initListener(skipCacheReset = false) {
                     contentType === 'application/octet-stream'
                 );
 
-                const urlMatches = detectionRegex.test(decodeURI(details.url));
+                const urlMatches = urlCocokEkstensiMedia(details.url) || urlCocokEkstensiQueryMedia(details.url, contentType);
 
                 antreTulisSession(async () => {
                     const result = await browser.storage.session.get(details.url);

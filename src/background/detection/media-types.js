@@ -26,6 +26,28 @@ const allExtensions = videoExtensions.concat(audioExtensions, streamExtensions, 
 
 const extPattern = allExtensions.map(e => e.replace(/^\./, '').replace(/\+/g, '\\+')).join('|');
 const detectionRegex = new RegExp('\\.(?:' + extPattern + ')\\b', 'i');
+const regexEkstensiQueryMedia = new RegExp('\\.(?:' + extPattern + ')(?:[&#]|$)', 'i');
+
+function urlCocokEkstensiMedia(url) {
+    if (!url || typeof url !== 'string') return false;
+    if (/#(?:video|audio|stream|image|subtitle|file)\./i.test(url)) return true;
+    let dalan = url.split('?')[0].split('#')[0];
+    try { dalan = decodeURI(dalan); } catch (_) {}
+    return detectionRegex.test(dalan);
+}
+
+function urlCocokEkstensiQueryMedia(url, contentType) {
+    if (!url || typeof url !== 'string') return false;
+    const mime = (contentType || '').toLowerCase();
+    if (mime.startsWith('text/html') || mime.startsWith('application/xhtml')) return false;
+    const dalan = url.split('?')[0].split('#')[0].toLowerCase();
+    if (/\.(?:html?|shtml|php|asp|aspx|jsp|cfm)$/.test(dalan)) return false;
+    const query = url.split('#')[0].split('?').slice(1).join('?');
+    if (!query) return false;
+    let queryResik = query;
+    try { queryResik = decodeURI(query); } catch (_) {}
+    return regexEkstensiQueryMedia.test(queryResik);
+}
 const temporaryHeaderMap = new Map();
 const temporaryRequestBodyMap = new Map();
 const temporaryCookieMap = new Map();
