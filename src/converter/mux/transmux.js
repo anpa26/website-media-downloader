@@ -111,3 +111,73 @@ async function transmuxToMp4(tsBlobs, onProgress = null) {
     }
   });
 }
+
+async function gabungkanVideoAudioKeTs(vBlob, aBlob, extVideo, extAudio) {
+  let contoMesin = null;
+  const logAsli = console.log;
+  const errAsli = console.error;
+  let logFfmpeg = "";
+  const tebakExt = async (blob, jatuh) => {
+    try {
+      const awal = new Uint8Array(await blob.slice(0, 32).arrayBuffer());
+      if (awal[0] === 0x47) return '.ts';
+      const hex = Array.from(awal).map(b => b.toString(16).padStart(2, '0')).join('');
+      if (hex.includes('66747970') || hex.includes('73747970')) return '.mp4';
+      if (awal[0] === 0xFF && (awal[1] & 0xF6) === 0xF0) return '.aac';
+      if (awal[0] === 0xFF && (awal[1] & 0xE0) === 0xE0) return '.mp3';
+      if (awal[0] === 0x49 && awal[1] === 0x44 && awal[2] === 0x33) return '.mp3';
+    } catch (e) {}
+    return jatuh || '.mp4';
+  };
+  try {
+    console.log = function(...args) {
+      logFfmpeg += args.join(" ") + "\n";
+      logAsli.apply(console, args);
+    };
+    console.error = function(...args) {
+      logFfmpeg += args.join(" ") + "\n";
+      errAsli.apply(console, args);
+    };
+    const jenengVar = 'LibAV_h264';
+    if (!window[jenengVar] || !window[jenengVar].LibAV) {
+      const skrip = document.createElement('script');
+      skrip.src = browser.runtime.getURL('libraries/libav.js');
+      document.head.appendChild(skrip);
+      await new Promise((tampa, tolak) => {
+        skrip.onload = () => tampa();
+        skrip.onerror = () => tolak(new Error('Mesin mux ora iso dimuat.'));
+      });
+    }
+    if (!window[jenengVar] || !window[jenengVar].LibAV) throw new Error('Mesin mux ora kasedhiya.');
+    contoMesin = await window[jenengVar].LibAV({
+      noworker: false,
+      base: browser.runtime.getURL('libraries'),
+      toImport: browser.runtime.getURL('libraries/libav.js')
+    });
+    const berkasVideo = 'input_video' + (vBlob ? await tebakExt(vBlob, extVideo) : (extVideo || '.mp4'));
+    const berkasAudio = 'input_audio' + (aBlob ? await tebakExt(aBlob, extAudio) : (extAudio || '.mp4'));
+    if (vBlob) await contoMesin.writeFile(berkasVideo, new Uint8Array(await vBlob.arrayBuffer()));
+    if (aBlob) await contoMesin.writeFile(berkasAudio, new Uint8Array(await aBlob.arrayBuffer()));
+    const argumen = ["-y"];
+    if (vBlob) argumen.push("-i", berkasVideo);
+    if (aBlob) argumen.push("-i", berkasAudio);
+    if (vBlob && aBlob) argumen.push("-map", "0:v:0", "-map", "1:a:0");
+    else argumen.push("-map", "0");
+    argumen.push("-c", "copy", "-muxdelay", "0", "-muxpreload", "0", "output.ts");
+    const kodeMetu = await contoMesin.ffmpeg(argumen);
+    let dataMetu = null;
+    try {
+      dataMetu = await contoMesin.readFile("output.ts");
+    } catch (e) {}
+    if (kodeMetu !== 0 || !dataMetu || dataMetu.byteLength < 188) {
+      throw new Error("Muxing menyang TS gagal. Exit code: " + kodeMetu + "\n" + logFfmpeg.substring(logFfmpeg.length - 2000));
+    }
+    return new Blob([dataMetu.buffer], { type: 'video/mp2t' });
+  } finally {
+    console.log = logAsli;
+    console.error = errAsli;
+    if (contoMesin) {
+      try { await contoMesin.terminate(); } catch (e) {}
+    }
+  }
+}

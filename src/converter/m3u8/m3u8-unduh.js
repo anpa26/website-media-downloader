@@ -431,8 +431,8 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
     }
   }
 
-  const pengaturanGabungAwal = await browser.storage.local.get("mpd-to-mp4");
-  const akanGabung = !audioOnly && audioUrl && pengaturanGabungAwal["mpd-to-mp4"] === "1";
+  const pengaturanGabungAwal = await browser.storage.local.get(["gabung-stream", "mpd-to-mp4"]);
+  const akanGabung = !audioOnly && !!audioUrl && pengaturanGabungAwal["gabung-stream"] !== "0";
   let videoBlob, ext;
   if (!audioOnly) {
     const videoResult = await downloadSegments(videoUrl, false, customFilename, akanGabung);
@@ -466,16 +466,19 @@ async function downloadM3U8Offline(m3u8Url, headers, downloadMethod, loadingBar,
 
 
     if (!audioOnly && videoBlob && audioBlob) {
-        const pengaturanGabung = await browser.storage.local.get("mpd-to-mp4");
-        if (pengaturanGabung["mpd-to-mp4"] === "1") {
+        const pengaturanGabung = await browser.storage.local.get(["gabung-stream", "mpd-to-mp4"]);
+        if (pengaturanGabung["gabung-stream"] !== "0") {
+            const dadiMp4 = pengaturanGabung["mpd-to-mp4"] === "1";
             try {
                 if (loadingBar) {
                     const infoGabung = loadingBar.parentNode.querySelector('.download-status-info');
                     if (infoGabung) infoGabung.textContent = "Merging video and audio...";
                 }
-                const blobGabung = await gabungkanVideoAudioKeMp4(videoBlob, audioBlob, ext, extAudio);
+                const blobGabung = dadiMp4
+                    ? await gabungkanVideoAudioKeMp4(videoBlob, audioBlob, ext, extAudio)
+                    : await gabungkanVideoAudioKeTs(videoBlob, audioBlob, ext, extAudio);
                 if (checkCancel()) throw new Error("Cancelled");
-                await finalizeDownload(blobGabung, `${baseFileName}.mp4`, downloadMethod, loadingBar);
+                await finalizeDownload(blobGabung, `${baseFileName}${dadiMp4 ? '.mp4' : '.ts'}`, downloadMethod, loadingBar);
                 mdui.alert({
                     headline: browser.i18n.getMessage("streamDownloadCompleteTitle") || "Download Complete",
                     description: browser.i18n.getMessage("streamDownloadSaved") || "File has been saved.",

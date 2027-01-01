@@ -462,6 +462,17 @@ function stripLibAvCode(outDir) {
         path.join(outDir, 'workers', 'light_mediabunny_worker.js')
     );
 
+    const transmuxPath = path.join(outDir, 'converter', 'mux', 'transmux.js');
+    if (fs.existsSync(transmuxPath)) {
+        let transmux = fs.readFileSync(transmuxPath, 'utf8');
+        transmux = replaceNamedFunction(
+            transmux,
+            'gabungkanVideoAudioKeTs',
+            'async function gabungkanVideoAudioKeTs() { throw new Error("Muxing menyang TS ora kasedhiya nang edisi Light."); }'
+        ).source;
+        fs.writeFileSync(transmuxPath, transmux, 'utf8');
+    }
+
     const mpdPath = path.join(outDir, 'converter', 'mpd', 'mpd.js');
     let mpd = fs.readFileSync(mpdPath, 'utf8');
     const mpdFlag = 'if (mpdToMp4Enabled) {';

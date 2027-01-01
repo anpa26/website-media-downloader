@@ -384,12 +384,13 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
     return;
   }
 
-  const mpdToMp4Settings = await browser.storage.local.get(["gabung-stream", "mpd-to-mp4"]);
-  const mpdToMp4Enabled = audioOnly || (mpdToMp4Settings["gabung-stream"] !== "0");
+  const setelanGabungWiwit = await browser.storage.local.get(["gabung-stream", "mpd-to-mp4"]);
+  const gabungWiwit = audioOnly || setelanGabungWiwit["gabung-stream"] !== "0";
+  const dadiMp4Wiwit = audioOnly || setelanGabungWiwit["mpd-to-mp4"] === "1";
 
-  tampilnoNotif(mpdToMp4Enabled
-    ? browser.i18n.getMessage("mpdDownloadMergeExplainSnackbar")
-    : browser.i18n.getMessage("mpdDownloadExplainSnackbar"), { durasi: 10000 });
+  tampilnoNotif(!gabungWiwit
+    ? browser.i18n.getMessage("mpdDownloadExplainSnackbar")
+    : browser.i18n.getMessage(dadiMp4Wiwit ? "mpdDownloadMergeExplainSnackbar" : "mpdDownloadMergeTsExplainSnackbar"), { durasi: 10000 });
 
   function substituteVars(path, rep, extra = {}) {
     const nilaiVariabel = {
@@ -828,6 +829,7 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
 
     const mpdToMp4Settings = await browser.storage.local.get(["gabung-stream", "mpd-to-mp4"]);
     const mpdToMp4Enabled = audioOnly || (mpdToMp4Settings["gabung-stream"] !== "0");
+    const dadiMp4 = mpdToMp4Settings["mpd-to-mp4"] === "1";
 
     if (mpdToMp4Enabled) {
         const concatenateChunks = async (dbInstance, sessId, indices) => {
@@ -869,11 +871,13 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
         }
 
         let finalBlob;
-        let finalFilename = baseName + ".mp4";
+        let finalFilename = baseName + (dadiMp4 ? ".mp4" : ".ts");
 
         if (videoBlob && audioBlob) {
             try {
-                finalBlob = await gabungkanVideoAudioKeMp4(videoBlob, audioBlob, '.mp4', '.mp4');
+                finalBlob = dadiMp4
+                    ? await gabungkanVideoAudioKeMp4(videoBlob, audioBlob, '.mp4', '.mp4')
+                    : await gabungkanVideoAudioKeTs(videoBlob, audioBlob, '.mp4', '.mp4');
                 throwIfCancelled();
             } catch (muxErr) {
                 console.error("Failed to mux MPD tracks, falling back to ZIP:", muxErr);
@@ -883,7 +887,20 @@ async function downloadMPDOffline(mpdUrl, headers, downloadMethod, loadingBar, r
                 return;
             }
         } else if (videoBlob) {
-            finalBlob = typeof rapiknoMp4Seek === 'function' ? await rapiknoMp4Seek(videoBlob) || videoBlob : videoBlob;
+            if (dadiMp4) {
+                finalBlob = typeof rapiknoMp4Seek === 'function' ? await rapiknoMp4Seek(videoBlob) || videoBlob : videoBlob;
+            } else {
+                try {
+                    finalBlob = await gabungkanVideoAudioKeTs(videoBlob, null, '.mp4', null);
+                    throwIfCancelled();
+                } catch (muxErr) {
+                    console.error("Failed to mux MPD track to TS, falling back to ZIP:", muxErr);
+                    const zipBlob = await downloadZip(zipEntriesGenerator()).blob();
+                    throwIfCancelled();
+                    await finalizeDownload(zipBlob, zipName, downloadMethod, loadingBar);
+                    return;
+                }
+            }
         } else {
             finalBlob = audioBlob;
             finalFilename = baseName + ".m4a";
